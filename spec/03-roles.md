@@ -2,6 +2,8 @@
 
 ## Product Owner — client side
 
+The name is borrowed from Scrum. Here, the Product Owner sits on the client side and owns business decisions.
+
 - Highly available throughout the project (order of magnitude: **half-time**, to be adjusted per project).
 - Holds business knowledge, needs, constraints and functional dependencies; decides on expected behavior.
 - Works regularly, almost as *product pair programming*, with the product engineer on the V0: "is this what you wanted?", "which edge cases are missing?", "why this rule?".

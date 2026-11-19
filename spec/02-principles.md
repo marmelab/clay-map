@@ -6,11 +6,13 @@ Clients often arrive with a detailed requirements document, sometimes AI-generat
 
 ## Ambition
 
+The method shifts the steering: **make the product explorable very early, organize the acquisition and validation of human comprehension, keep the remaining work visible, and proceed at a pace the team can sustain**. Its center of gravity is a [comprehension map](05-comprehension-map.md) rather than a backlog.
+
 Get **very quickly to a V0 application**, not to declare the product almost done, but to materialize the requirements, reveal their inconsistencies and speed up discussions.
 
 The real capital accumulated during the project consists of **understood business rules, explained decisions, verified assumptions, behavior tests and technical knowledge**. This capital must make it possible, if needed, to **rebuild the application from scratch** with agents. The V0 can also be kept and gradually become the final product if its quality allows: rewriting is not mandatory.
 
-The method combines fast AI-driven exploration with human validation and steering by uncertainty reduction, inspired by Lean Startup, without giving up what agile brings: closeness with the Product Owner, continuous adaptation, user testing and a sustainable pace. Agents adapt to the human rhythm, not the other way around (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
+The method combines fast AI-driven exploration with human validation and steering by uncertainty reduction, inspired by Lean Startup, without giving up what agile brings: closeness with the Product Owner, continuous adaptation, experimentation, coordination, visibility and user testing. Agents adapt to the human rhythm, not the other way around (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
 
 ## Founding ideas
 
