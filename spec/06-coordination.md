@@ -13,7 +13,7 @@ Assignment rules:
 
 - A role routes a request; an **identified person** owns it.
 - If the owner is not known yet, the request remains visible as "to be assigned".
-- A request addressed to a silo, a supplier or end users includes a contact or an internal relay.
+- A request addressed to a silo, a supplier, an outside specialist or end users includes a contact or an internal relay.
 - A person holding several roles can check each of them or a consolidated view, without duplicating requests.
 - The views are **pull-based**: people consult them during their decision windows. Only explicitly urgent requests interrupt (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
 

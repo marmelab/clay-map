@@ -11,7 +11,7 @@ The target is **the set of required validations over an identified, versioned sc
 - Criteria and validators are explicit.
 - A validation only counts if its evidence and the version it applies to are recorded and remain valid.
 
-This target means neither absolute knowledge of the product nor an automatic go-live date. Production requirements (see [Phase E](04-process.md#phase-e--consolidation-quality-and-possible-rebuild)) keep their own criteria; if they are part of the tracked target, they appear explicitly in the map. Unknowns discovered along the way can change the scope and push back its completion.
+This target means neither absolute knowledge of the product nor an automatic go-live date. Production requirements (see [Deployment](04-process.md#deployment)) keep their own criteria; if they are part of the tracked target, they appear explicitly in the map. Unknowns discovered along the way can change the scope and push back its completion.
 
 ## Remaining effort per feature and per role
 
