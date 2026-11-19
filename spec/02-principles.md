@@ -18,19 +18,16 @@ The method combines fast AI-driven exploration with human validation and steerin
 
 These principles express the spirit of the method, in the manner of the agile principles. Their wording is open to challenge.
 
-1. **Human comprehension sets the pace.** Progress is measured by knowledge that is understood, discussed and validated, not by the amount of code produced.
-2. **Make it tangible to understand it better.** An early V0 turns intentions into explorable situations and surfaces the questions that text does not reveal.
-3. **Explore fast, validate explicitly.** Agents multiply proposals and experiments; humans own business and technical trade-offs and their consequences.
-4. **Make knowledge outlive the code.** Rules, decisions, evidence and behavior tests are the project's capital; the implementation can evolve or be rebuilt.
-5. **Make uncertainty visible and achievements revisable.** An untested assumption remains an assumption; a validation can be called into question by a discovery or a change.
-6. **Organize the flow of comprehension.** A functional map and a technical map, synchronized through Git, let each role move forward without waiting for the other, while tracing what the other changed, dependencies and expected interventions.
-7. **Forecast from achievements and remaining work.** Human effort, observed validations, capacities and scope changes feed a revisable forecast whose uncertainty stays visible.
-8. **Agents adapt to the human rhythm, not the other way around.** Human attention is the scarcest resource. The method optimizes the quality of human decisions, not how fast humans answer agents.
+1. **Human comprehension sets the pace.** Progress is measured by knowledge that is understood and validated, not by the amount of code produced. Agents adapt to the human rhythm, not the other way around.
+2. **Explore on tangible software, validate explicitly.** An early V0 turns intentions into explorable situations; agents multiply proposals and experiments; humans own business and technical trade-offs.
+3. **Make knowledge outlive the code.** Rules, decisions, evidence and behavior tests are the project's capital; the implementation can evolve or be rebuilt.
+4. **Keep uncertainty visible.** An untested assumption remains an assumption, a validation can be called into question, and the forecast shows its own uncertainty.
+5. **A two-person team, synchronized by Git.** A product engineer and a developer, assisted by agents, each steer their share of the product on their own map, without waiting for the other. Every intervention lands as a commit; the maps, their drift and the deployable features are computed from Git.
 
 ## Working rules
 
 1. **V0 from day one, over the full announced scope.** From the requirements and architecture assumptions, one or more agents running a *night shift* implement a broad first version. Its low cost is a starting hypothesis to be tested, not a promise of quality or completeness.
-2. **The V0 is a living specification and an exploration medium.** It shows what the text really implies, prompts questions and tests decisions. It is modifiable and potentially disposable.
+2. **The app is a living specification and an exploration medium.** It shows what the text really implies, prompts questions and tests decisions. It is modifiable and potentially disposable.
 3. **Implicit decisions matter as much as code.** Agents surface the questions, choices, assumptions and alternatives they encounter during generation, especially those with business or technical consequences.
 4. **A coded feature is not a finished feature, and a feature validated twice is deployable.** A feature progresses when it has been reworked, examined and validated by the people concerned. Once the product engineer has validated it functionally and the developer technically, it is ready to deploy, behind a feature flag; the method does not set the deployment pace (see [Deployment](04-process.md#deployment)).
 5. **Knowledge outlives code.** Structured documentation, decisions, the map and functional or contract tests must be able to guide a reimplementation. Unit tests coupled to an implementation are more easily disposable.
