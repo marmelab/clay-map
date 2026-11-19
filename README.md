@@ -10,8 +10,8 @@ The method is still being designed: it is not final yet.
 
 ## Contents
 
-1. [Diagnosis and ambition](spec/01-diagnosis.md) — why a new method
-2. [Principles](spec/02-principles.md) — founding ideas and working rules
+1. [Diagnosis](spec/01-diagnosis.md) — why a new method
+2. [Ambition and principles](spec/02-principles.md) — target situation, ambition, founding ideas and working rules
 3. [Roles and responsibilities](spec/03-roles.md) — Product Owner, product engineer, developer, agents, end users
 4. [Process](spec/04-process.md) — phases, comprehension loop, overall flow
 5. [Comprehension map](spec/05-comprehension-map.md) — the core of the method and its visualization
