@@ -32,6 +32,7 @@ These steps form a comprehension cycle, **not** a mandatory per-sprint delivery 
 
 ### Coordination and forecasting in each loop
 
+- **Sessions** take place in the participants' decision windows and cover one coherent topic, opened by a re-entry briefing (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
 - **Before** choosing topics: check blockers and expected interventions to select work that is actually accessible, or an action that unblocks other elements.
 - **After** the session: record decisions and evidence, update pending requests, log time spent and re-estimate remaining effort if needed.
 - Then refresh indicators and the forecast, without imposing a sprint or an extra ceremony.

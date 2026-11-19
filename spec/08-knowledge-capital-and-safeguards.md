@@ -18,7 +18,11 @@
 
 ## Attention economics
 
-The main operational risk is moving the bottleneck from writing code to **reading and validating**.
+The main operational risk is moving the bottleneck from writing code to **reading and validating**. The risk is not only volume: agents work around the clock at an unbounded pace, and each of them produces questions, diffs and validation requests. Without a rule, everyone in the team, Product Owner included, ends up interrupted all day and constantly switching context. Judging, arbitrating and validating are the activities that suffer most from fragmentation, and a validation given out of fatigue looks just like a real one.
+
+Hence the principle: **agents adapt to the human rhythm, not the other way around.** Waiting a few hours for a human answer is acceptable; a hasty decision is not.
+
+### Decision-oriented summaries
 
 Humans see decision-oriented summaries first:
 
@@ -27,4 +31,18 @@ Humans see decision-oriented summaries first:
 - what is the impact?
 - who needs to decide?
 
-Granularity, alert triage and escalation thresholds remain to be defined (see [Open questions — Attention management](10-open-questions.md#attention-management)).
+### Mechanisms
+
+> **Proposal to be tested** for the settings (cadence, thresholds, budgets); the mechanisms themselves are adopted.
+
+- **Decision windows.** Each person chooses fixed time slots to process what is waiting for them. Agents accumulate their requests and deliver them in batches for the next window.
+- **Explicit urgency.** Outside decision windows, only a request meeting an explicit urgency criterion, agreed by the team, interrupts someone. Urgency should remain rare; its use is tracked.
+- **Non-blocking agents.** An agent waiting for a human does not chase them. It continues on a documented assumption, flagged as such in the map, or moves on to another topic. The assumption is reviewed in the next window.
+- **Grouping by topic.** Agents group requests by area of the map, not by order of arrival. A human session covers one coherent topic.
+- **Re-entry briefings.** When a person comes back to a topic, an agent prepares a short briefing: where we were, what changed since, what is expected from them. Agents bear the cost of restoring context.
+- **Attention budgets.** Each person has a cap on topics in progress and on requests per window. Once it is reached, agents stop producing items to validate for that person and work elsewhere, or the excess becomes visible as a bottleneck in the [forecast](07-progress-and-forecasting.md).
+- **Protected focus blocks.** People can block uninterrupted time. These blocks appear as unavailability in the map and are respected by agents and humans alike.
+- **Pull-based coordination views.** The "others are waiting on me" view is consulted during decision windows; it does not push continuous notifications (see [Coordination](06-coordination.md)).
+- **Measuring fragmentation.** Requests received, topic switches, urgent interruptions and overflowing windows are recorded alongside the [lightweight time logging](07-progress-and-forecasting.md#lightweight-time-logging). They are a team health indicator, never an individual productivity measure.
+
+Remaining questions: see [Open questions — Attention management](10-open-questions.md#attention-management).

@@ -11,6 +11,7 @@ These principles express the spirit of the method, in the manner of the agile pr
 5. **Make uncertainty visible and achievements revisable.** An untested assumption remains an assumption; a validation can be called into question by a discovery or a change.
 6. **Organize the flow of comprehension.** A shared map links business and technical viewpoints, dependencies and expected interventions so that everyone can unblock the others.
 7. **Forecast from achievements and remaining work.** Human effort, observed validations, capacities and scope changes feed a revisable forecast whose uncertainty stays visible.
+8. **Agents adapt to the human rhythm, not the other way around.** Human attention is the scarcest resource. The method optimizes the quality of human decisions, not how fast humans answer agents.
 
 ## Working rules
 
@@ -26,9 +27,10 @@ These principles express the spirit of the method, in the manner of the agile pr
 10. **Validations are revisable.** A change to a dependent element can weaken an earlier achievement; the map flags it and may call the status into question.
 11. **Blockers and pending requests are part of the map.** Each role sees what prevents them from moving forward and the interventions others expect from them, with owners, actions and resolution conditions (see [Coordination](06-coordination.md)).
 12. **Progress and completion are forecast from validated comprehension.** Remaining effort per feature and role, human time spent, actual validation pace, capacities and dependencies feed charts and a revisable completion window. Reopenings, uncertainty and scope changes stay explicit (see [Progress and forecasting](07-progress-and-forecasting.md)).
+13. **Human attention is protected.** Agents batch their requests for the decision windows each person chooses, keep working on documented assumptions instead of waiting, and stop producing items to validate when a person's attention budget is reached. Only explicitly urgent matters interrupt (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
 
 ## Adopted functions and mechanisms to test
 
-The following functions are part of the method: the two coordination views per role, lightweight time logging, revisable estimation of remaining effort, and forecasting with uncertainty.
+The following functions are part of the method: the two coordination views per role, lightweight time logging, revisable estimation of remaining effort, forecasting with uncertainty, and the protection of human attention (decision windows, non-blocking agents, attention budgets).
 
-However, the data schemas, precise states, aggregation formulas and forecasting models described in chapters [5](05-comprehension-map.md), [6](06-coordination.md) and [7](07-progress-and-forecasting.md) are **proposals** to be tested, not settled specifications.
+However, the data schemas, precise states, aggregation formulas, forecasting models and attention settings described in chapters [5](05-comprehension-map.md), [6](06-coordination.md), [7](07-progress-and-forecasting.md) and [8](08-knowledge-capital-and-safeguards.md) are **proposals** to be tested, not settled specifications.

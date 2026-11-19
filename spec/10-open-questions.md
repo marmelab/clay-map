@@ -8,7 +8,9 @@ Node types, relations, maturity dimensions, evidence level, traceability to test
 
 ## Attention management
 
-What format for the comprehension diff? Who triggers reviews? What thresholds for escalating to a human? How to check that an agent has not omitted a structural decision?
+What format for the comprehension diff? Who triggers reviews? How to check that an agent has not omitted a structural decision?
+
+Settings of the [attention mechanisms](08-knowledge-capital-and-safeguards.md#attention-economics): which urgency criterion, which default cadence for decision windows, which attention budgets per role? How far can a non-blocking agent go on an assumption before the rework risk outweighs the wait? How to keep the added latency from stalling sessions that need several participants?
 
 ## Test validation
 

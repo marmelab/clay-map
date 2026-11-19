@@ -29,7 +29,8 @@
 
 Each human participant:
 
-- checks their two waiting views (see [Coordination](06-coordination.md)), takes on the requests assigned to them and makes their availability visible;
+- checks their two waiting views (see [Coordination](06-coordination.md)) during their decision windows, takes on the requests assigned to them and makes their availability visible;
+- chooses their decision windows, attention budget and focus blocks (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics));
 - contributes lightweight time logging and re-estimation of their remaining effort; the product engineer facilitates consolidation (see [Progress and forecasting](07-progress-and-forecasting.md));
 - explicitly redirects a request that belongs to someone else, without it disappearing from the map.
 
@@ -41,6 +42,7 @@ Agents prepare updates and computations; humans remain responsible for the estim
 - Surface assumptions and decisions; propose targeted experiments, tests and map updates.
 - Some can play an **adversarial role**: hunting for inconsistencies, reasoning gaps, regressions and hidden impacts. Their agreement is not proof: they may share the same biases.
 - Prepare concise **comprehension diffs** for humans.
+- Adapt to the human rhythm: deliver requests in batches for decision windows, grouped by topic; keep working on documented assumptions rather than waiting; respect attention budgets and focus blocks; prepare re-entry briefings.
 
 ## End users
 
