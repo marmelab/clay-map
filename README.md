@@ -1,0 +1,38 @@
+# Comprehension-Driven Development
+
+> In the age of coding agents, producing code becomes relatively cheap. The scarce resource is human comprehension of the product. A project moves at the pace of features that are **understood, discussed and validated**, not at the pace of generated lines of code.
+
+*We don't steer the production of code; we steer the progress of verified comprehension, which code makes explorable.*
+
+This repository is the living, collaborative specification of a digital project management method designed for agentic development. Its central artifact is the **comprehension map**.
+
+The method is still being designed: it is not final yet.
+
+## Contents
+
+1. [Diagnosis and ambition](spec/01-diagnosis.md) — why a new method
+2. [Principles](spec/02-principles.md) — founding ideas and working rules
+3. [Roles and responsibilities](spec/03-roles.md) — Product Owner, product engineer, developer, agents, end users
+4. [Process](spec/04-process.md) — phases, comprehension loop, overall flow
+5. [Comprehension map](spec/05-comprehension-map.md) — the core of the method and its visualization
+6. [Coordination and blockers](spec/06-coordination.md) — input requests, per-role views, propagation
+7. [Progress and forecasting](spec/07-progress-and-forecasting.md) — remaining effort, time spent, burndown/burnup, completion date
+8. [Knowledge capital and safeguards](spec/08-knowledge-capital-and-safeguards.md) — durable artifacts and human controls
+9. [Comparison with classic methods](spec/09-comparison.md)
+10. [Open questions](spec/10-open-questions.md) — what remains to be designed, and the next simulation
+
+## Maturity levels
+
+The spec distinguishes three levels, flagged in the text:
+
+- **Principle**: a direction adopted by the method. It can be challenged, but it shapes everything else.
+- **Proposal**: a concrete mechanism (schema, states, formula, visualization) to be tested on real cases before being settled.
+- **Open question**: a topic identified but not designed yet, listed in [Open questions](spec/10-open-questions.md).
+
+## Contributing
+
+Git carries the history of decisions: the spec describes the current state of thinking, without a changelog.
+
+- Changing a principle goes through an argued pull request.
+- A proposal that has been tested is updated with what the trial taught.
+- A new open question is added to [Open questions](spec/10-open-questions.md); once settled, it is removed from there and folded into the relevant chapter.

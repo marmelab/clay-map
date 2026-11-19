@@ -1,0 +1,34 @@
+# 2. Principles
+
+## Founding ideas
+
+These principles express the spirit of the method, in the manner of the agile principles. Their wording is open to challenge.
+
+1. **Human comprehension sets the pace.** Progress is measured by knowledge that is understood, discussed and validated, not by the amount of code produced.
+2. **Make it tangible to understand it better.** An early V0 turns intentions into explorable situations and surfaces the questions that text does not reveal.
+3. **Explore fast, validate explicitly.** Agents multiply proposals and experiments; humans own business and technical trade-offs and their consequences.
+4. **Make knowledge outlive the code.** Rules, decisions, evidence and behavior tests are the project's capital; the implementation can evolve or be rebuilt.
+5. **Make uncertainty visible and achievements revisable.** An untested assumption remains an assumption; a validation can be called into question by a discovery or a change.
+6. **Organize the flow of comprehension.** A shared map links business and technical viewpoints, dependencies and expected interventions so that everyone can unblock the others.
+7. **Forecast from achievements and remaining work.** Human effort, observed validations, capacities and scope changes feed a revisable forecast whose uncertainty stays visible.
+
+## Working rules
+
+1. **V0 from day one, over the full announced scope.** From the requirements and architecture assumptions, one or more agents running a *night shift* implement a broad first version. Its low cost is a starting hypothesis to be tested, not a promise of quality or completeness.
+2. **The V0 is a living specification and an exploration medium.** It shows what the text really implies, prompts questions and tests decisions. It is modifiable and potentially disposable.
+3. **Implicit decisions matter as much as code.** Agents surface the questions, choices, assumptions and alternatives they encounter during generation, especially those with business or technical consequences.
+4. **A coded feature is not a finished feature.** It progresses when it has been reworked, examined and validated by the people concerned.
+5. **Knowledge outlives code.** Structured documentation, decisions, the map and functional or contract tests must be able to guide a reimplementation. Unit tests coupled to an implementation are more easily disposable.
+6. **Validation is explicitly human.** Agents produce, critique, compare and prepare reviews; they cannot grant themselves a final business or technical validation.
+7. **Tests are protected.** Any test change proposed by an agent requires explicit validation by the product engineer. If it changes a business rule or a previously approved behavior, the Product Owner must also decide.
+8. **The comprehension map is central and alive.** It represents the product, the technology, uncertainties, dependencies and validations, and replaces the backlog as the main steering source.
+9. **The map is *as code*.** It relies on versioned data files in the repository, updated by agents following human discussions, just like documentation and tests.
+10. **Validations are revisable.** A change to a dependent element can weaken an earlier achievement; the map flags it and may call the status into question.
+11. **Blockers and pending requests are part of the map.** Each role sees what prevents them from moving forward and the interventions others expect from them, with owners, actions and resolution conditions (see [Coordination](06-coordination.md)).
+12. **Progress and completion are forecast from validated comprehension.** Remaining effort per feature and role, human time spent, actual validation pace, capacities and dependencies feed charts and a revisable completion window. Reopenings, uncertainty and scope changes stay explicit (see [Progress and forecasting](07-progress-and-forecasting.md)).
+
+## Adopted functions and mechanisms to test
+
+The following functions are part of the method: the two coordination views per role, lightweight time logging, revisable estimation of remaining effort, and forecasting with uncertainty.
+
+However, the data schemas, precise states, aggregation formulas and forecasting models described in chapters [5](05-comprehension-map.md), [6](06-coordination.md) and [7](07-progress-and-forecasting.md) are **proposals** to be tested, not settled specifications.
