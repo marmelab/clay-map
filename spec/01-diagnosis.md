@@ -1,20 +1,10 @@
 # 1. Diagnosis
 
-The problems described below apply both to new projects and to projects on an existing codebase (brownfield). On an existing product, they add to the weight of the legacy: undocumented rules, implicit behaviors and users who depend on what is already there.
+Scrum, Shape Up and Waterfall were designed in a world where turning an intention into software required a scarce, slow and expensive development capacity. Despite their differences, these frameworks organize the selection, slicing, hand-off and execution of work around that constraint: an **execution capacity with little autonomy**, which needs explicit instructions, clarifications, reviews and intermediate validations.
 
-## What has changed
+With agents, the capacity to produce, modify and regenerate code becomes abundant, fast, and able to propose solutions from still-imperfect intentions. Code becomes virtually free to produce, **relative** to the human cost of understanding the problem, discussing the rules, trying out the usages and validating the consequences. This statement is about the marginal cost of generating and modifying code; it assumes neither automatic quality nor the disappearance of compute, integration, verification or operating costs, and remains a hypothesis to be tested on real projects (see [Open questions](10-open-questions.md#testing-the-founding-diagnosis)).
 
-### The limiting factor has moved
-
-Scrum, Shape Up and Waterfall were designed in a world where turning an intention into software required a scarce, slow and expensive development capacity. Despite their differences, these frameworks organize the selection, slicing, hand-off and execution of work around that constraint. Production requires many clarifications, reviews and intermediate validations, because execution cannot absorb all the ambiguities of the need on its own.
-
-What is meant here is an **execution capacity with little autonomy**, which needs explicit instructions and back-and-forth. With agents, the capacity to produce, modify and regenerate code becomes abundant, fast, and able to propose solutions from still-imperfect intentions.
-
-### Code becomes virtually free
-
-Code becomes virtually free to produce, **relative** to the human cost of understanding the problem, discussing the rules, trying out the usages and validating the consequences.
-
-This statement is about the marginal cost of generating and modifying code. It assumes neither automatic quality nor the disappearance of compute, integration, verification or operating costs. It is a hypothesis to be tested on real projects (see [Open questions](10-open-questions.md#testing-the-founding-diagnosis)).
+This shift creates new problems, described below by area. They apply both to new projects and to projects on an existing codebase (brownfield). On an existing product, they add to the weight of the legacy: undocumented rules, implicit behaviors and users who depend on what is already there.
 
 ## The product
 
@@ -22,13 +12,19 @@ This statement is about the marginal cost of generating and modifying code. It a
 
 In Scrum, limited development capacity gave the Product Owner a strong argument to say no: every feature had to earn its place in the sprint. That constraint forced prioritization and kept the product focused.
 
-When a new feature costs a prompt, that argument disappears. Every request looks free, so everything gets built. Applications grow beyond reason, accumulate features that serve no clear objective, and lose their coherence. Yet each feature added still has to be understood, validated, secured and maintained.
+When a new feature costs a prompt, that argument disappears. Requests multiply too: clients, users and stakeholders draft them with AI, in volume and in detail, and every request looks free, so everything gets built. Applications grow beyond reason, accumulate features that serve no clear objective, and lose their coherence. Yet each feature added still has to be understood, validated, secured and maintained.
 
 ### Applications multiply their surfaces
 
 Since producing an interface costs almost nothing, it becomes tempting to ship a simple web application with a mobile app, a public API and an MCP server for agents. Each surface has its own usages, constraints and failure modes, and each business rule must behave consistently across all of them.
 
 The cost of acceptance testing explodes. Every change must be checked on every surface, by people who do not master all of them. What used to be one product to accept becomes several.
+
+### Applications become disposable
+
+Users increasingly start from their own agent rather than from an application. The agent fetches the tools and data it needs, and builds a temporary interface in the conversation when required (MCP Apps, generative UI). The application's screens may never be seen.
+
+What the product really delivers becomes its business rules, its data and the tools it exposes, combined by an agent that the team neither controls nor can predict. Yet teams still design, demonstrate and accept the product through its screens.
 
 ### The remaining work is invisible
 
@@ -48,11 +44,19 @@ XP addressed this risk with collective code ownership, so that anyone could work
 
 Agents tend to add code rather than restructure it. Early measurements point to [more duplication, more short-lived code and less refactoring](https://www.gitclear.com/ai_assistant_code_quality_2025_research) since AI assistants became widespread. Technical debt builds up faster, and nobody sees it, since nobody reads the code closely anymore.
 
+### Specifications drift from the code
+
+Agents are not deterministic: the same prompt does not produce the same code twice. Specifications, decision records and context files given to agents diverge from the code as it evolves, and nothing guarantees that an agent has loaded the context it was supposed to use (see [Context engineering for coding agents](https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html)).
+
+The documentation meant to describe the system becomes unreliable, and regenerating a component from it does not give back what was there before. Nobody knows anymore which source tells the truth: the specification, the context or the code.
+
 ### Security cannot keep pace
 
 Faster development means more changes reaching production, and more bugs with them. Generated code frequently reproduces known vulnerability patterns, and each new surface adds entry points. The attack surface grows with the pace of delivery.
 
-Security reviews, by contrast, still rely on scarce experts and on code that someone actually understands. Meanwhile, attackers are starting to automate the discovery and exploitation of flaws with agents.
+The agents themselves open new breaches. An agent that reads a web page, an issue or a document can follow the malicious instructions hidden in it, with the developer's permissions (prompt injection). An agent can suggest a package that does not exist, which an attacker then only has to publish under that name. And the team depends on model providers whose behavior, price or availability can change without notice.
+
+Security reviews, by contrast, still rely on scarce experts and on code that someone actually understands. Meanwhile, attackers are starting to automate the discovery and exploitation of flaws with agents, and generated vulnerability reports flood the triage queues: the curl project ended its bug bounty, overwhelmed by bogus AI-generated reports.
 
 ### The product changes too fast
 
