@@ -116,7 +116,7 @@ Teams that move to agentic development often drop their former method, and with 
 
 Software contracts are priced on effort, fixed-price or time and materials. Effort was already a poor proxy for value; agents break the link. When a solution can be vibe coded in a few hours, the client wonders what they are paying for.
 
-Yet the team remains essential to guarantee quality, compliance, security, maintainability and fitness for the real need. That work does not show in a demo, and neither supplier nor client knows how to measure, price or commit to it.
+Yet the team remains essential to guarantee quality, compliance, security, maintainability and fitness for the real need. That work does not show in a demo, and neither supplier nor client knows how to measure, price or commit to it. What the client pays for is comprehension, not code (see [Consequence](#consequence)).
 
 ### Agent costs are no longer negligible
 
@@ -127,5 +127,7 @@ Code is cheap compared with human time, but agents are not free. Tokens, subscri
 All these problems share a cause: code production has accelerated, while the human capacity to decide, understand, validate and absorb change has not. The scarce resource is no longer code, but human comprehension and the **attention and energy** that make it possible. A method that ignores them consumes them until they run out.
 
 Organizing a project around a limited coding capacity now optimizes a resource that is no longer the scarcest. Software can exist before humans have understood what needs to be built, and the risk is mistaking this abundance of code for a product that is right, under control and validated.
+
+Speed itself loses its value. Anyone, the client included, can now have agents generate a whole application from a specification in a day. That result is worth little. Anyone can produce it, so it sets no one apart. Nobody understands it, so it carries maximum risk: rules never decided, behaviors never checked, code no one can fix. When unlimited speed is within everyone's reach, it is no longer an advantage. What stays scarce, and therefore valuable, is the comprehension that lets a team take responsibility for the result.
 
 This diagnosis motivates the proposal in the next chapters; it does not prove that every Scrum, Shape Up or Waterfall practice has become useless.
