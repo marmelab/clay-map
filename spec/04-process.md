@@ -2,6 +2,8 @@
 
 ## Intake and light technical framing
 
+Clients often arrive with a detailed requirements document, sometimes AI-generated and barely proofread. It is **good raw material**, but it contains useless details, ambiguities, unverified assumptions and sometimes wrong directions. Treating it as a fixed truth would reproduce some of the V-model's flaws.
+
 - **Inputs:** requirements document, known business goals, initial constraints.
 - **Work:** a developer proposes an architecture and identifies the main risks, without freezing every choice before seeing the product.
 - **Output:** technical assumptions sufficient to start generation, with their uncertainties.

@@ -2,6 +2,8 @@
 
 This comparison is **conceptual**: it does not claim that all Scrum or V-model teams work the same way.
 
+The method combines fast AI-driven exploration with human validation and steering by uncertainty reduction, inspired by Lean Startup, without giving up what agile brings: closeness with the Product Owner, continuous adaptation, experimentation, coordination, visibility and user testing.
+
 | Dimension | V-model / documentation drift | Agile / Scrum | Comprehension-driven development |
 | --- | --- | --- | --- |
 | Starting point | Detailed specifications to freeze | Evolving backlog | Requirements treated as assumptions, then a fast V0 |
