@@ -6,8 +6,8 @@ The method combines fast AI-driven exploration with human validation and steerin
 
 | Dimension | V-model / documentation drift | Agile / Scrum | Comprehension-driven development |
 | --- | --- | --- | --- |
-| Starting point | Detailed specifications to freeze | Evolving backlog | Requirements treated as assumptions, then a fast V0 |
-| Code production | Built after framing | Product increments | Agents quickly produce a broad V0, then evolve it |
+| Starting point | Detailed specifications to freeze | Evolving backlog | Requirements treated as assumptions, then a fast V0 at the start of each cycle |
+| Code production | Built after framing | Product increments | Agents quickly produce a broad V0 of the cycle's scope, then evolve it |
 | Steering unit | Deliverables / milestones | Backlog items, increments | Understood elements, resolved uncertainties and human validations |
 | Client collaboration | Validations often deferred | PO regularly involved | PO very present, sessions on concrete software |
 | Central artifact | Specification document | Product backlog | Functional and technical maps, regenerated from tagged files in Git |

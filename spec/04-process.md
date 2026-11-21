@@ -1,40 +1,41 @@
 # 4. Process
 
-## Intake and light technical framing
+## Intake and light framing
 
-Clients often arrive with a detailed requirements document, sometimes AI-generated and barely proofread. It is **good raw material**, but it contains useless details, ambiguities, unverified assumptions and sometimes wrong directions. Treating it as a fixed truth would reproduce some of the V-model's flaws.
+Clients often arrive with a detailed requirements document, sometimes AI-generated and barely proofread. It is **good raw material**, but it contains useless details, ambiguities, unverified assumptions and sometimes wrong directions. Treating it as a fixed truth would reproduce some of the V-model's flaws. Others arrive with a vague brief that says little about the solution.
 
-- **Inputs:** requirements document, known business goals, initial constraints.
-- **Work:** a developer proposes an architecture and identifies the main risks, without freezing every choice before seeing the product.
-- **Output:** technical assumptions sufficient to start generation, with their uncertainties.
-
-## "Night shift" V0 generation
-
-One or more agents broadly implement the requirements, producing:
-
-- a first explorable application, not presumed production-ready;
-- a **V0 of both comprehension maps**: every file tagged functionally and technically, every known element **initially marked as uncertain and unvalidated**;
-- questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies);
-- a first set of tests whose expectations do not yet count as human validation.
-
-The goal is to quickly get a **discussion surface** and a more concrete view of the project's difficulties.
+- **Inputs:** requirements document or brief, known business goals, initial constraints.
+- **Work:** the product engineer and the developer each hold a conversation with an agent, whoever leads it, to quickly understand the project and sketch its main directions: actors, main rules, ambiguities and the **solution choices the brief leaves open** on the business side; architecture and main risks on the technical side. Nothing is frozen before seeing the product.
+- **Output:** functional and technical assumptions sufficient to start generation, with their uncertainties, the open choices the V0 must not settle alone and, for a large project, a first split into cycles.
 
 ## Comprehension cycles
 
-> **Proposal to be tested** for the duration; the time-box itself is adopted.
-
-Once the V0 exists, work runs in **comprehension cycles** of fixed length, in the order of two to three weeks, a bit like a sprint.
+Work runs in **comprehension cycles** of fixed length, in the order of two to three weeks, a bit like a sprint. Each cycle starts with a V0 of its scope, which the team then refines block by block until it is understood and validated. A small project can fit in a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
 
 - **Priority is decided before the cycle, not during it.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed, and where a [user testing](#user-testing) session is planned when enough user hypotheses are waiting. The cycle's limited human capacity gives back the argument to say no that cheap code took away (see [Nobody can say no anymore](01-diagnosis.md#nobody-can-say-no-anymore)).
 - **During the cycle, nobody reopens the priority question.** The maps are restricted to the cycle's scope, and participants pick their topics freely inside it. The map tools are not prioritization tools.
 - **The end of the cycle is a meeting point.** It brings a review of what was understood and validated, a retrospective on the way of working, and the next scope decision. The cadence gives the retrospective back its trigger (see [Continuous improvement is lost](01-diagnosis.md#continuous-improvement-is-lost)).
 - An urgent matter that cannot wait for the next cycle goes through the same arbitration, explicitly, and its effect on the scope stays visible in the forecast.
 
+## V0 generation
+
+At the start of each cycle, one or more agents broadly implement its scope. This work probably takes a long time but needs no human presence, so it can run overnight. It produces:
+
+- a first explorable application, not presumed production-ready;
+- **several variants** where the brief leaves the solution open, so that the V0 does not anchor the discussion on the agent's first choice;
+- a **V0 of both comprehension maps** for that scope: every file tagged functionally and technically, every known element **initially marked as uncertain and unvalidated**;
+- questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies);
+- a first set of tests whose expectations do not yet count as human validation.
+
+The goal is to quickly get a **discussion surface** and a more concrete view of the project's difficulties.
+
 ## Comprehension work, block by block
 
 Within the cycle's scope, each participant works on their own map, one block at a time. The product engineer and the developer do not wait for each other.
 
 **Choosing a block.** Each participant picks their next block **primarily by uncertainty, structural risk and dependencies**, not only by what is easy to code. They first look at the blocks that drifted since their validation (see [Two maps, one repository](05-comprehension-map.md#two-maps-one-repository)), then at blockers and expected interventions (see [Coordination](06-coordination.md)), to pick work that is actually accessible, or an action that unblocks others.
+
+**Explore or plan.** While a block is still exploratory, the agent changes it and humans look afterwards. Once the block is meant to last, the agent first submits a plan (decisions, assumptions, impacted blocks), reviewed in a decision window; the comprehension diff is then checked against it.
 
 **Working on a block of the functional map** (a feature or a journey):
 
@@ -101,10 +102,10 @@ Client requirements (assumptions, not truth)
                  +
          Architecture study
                  ↓
-     Agents: broad V0 + questions
-   + V0 maps (everything uncertain)
-                 ↓
   Cycle scope (priority decided here)
+                 ↓
+ Agents: broad V0 of the scope + questions
+   + V0 maps (everything uncertain)
                  ↓
   Functional map  ←  Git  →  Technical map
                  ↓
@@ -135,6 +136,7 @@ Client requirements (assumptions, not truth)
 
 ```text
 cycle scope
+  → V0 of the scope and its maps
   → regenerated maps + drift of each block since its validation
   → "I'm blocked" / "others are waiting on me" views
   → unblocking actions and explorations

@@ -14,7 +14,7 @@ Settings of the [attention mechanisms](08-knowledge-capital-and-safeguards.md#at
 
 ## Deliberate slowing down
 
-[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace?
+[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a block](04-process.md#comprehension-work-block-by-block) is a first answer. Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a block moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
 
 ## Test validation
 
@@ -30,7 +30,7 @@ How to represent direct and indirect links, technical and business dependencies,
 
 ## Prioritization and planning without a backlog
 
-Priority is set per [comprehension cycle](04-process.md#comprehension-cycles), outside the map tools. Still open: what material feeds the scope decision, what length of cycle, how to handle incidents and urgent matters within a cycle, and how to integrate cross-cutting work, purely technical or operational work, regulatory constraints, budget, deadlines and releases — without recreating a second backlog?
+Priority is set per [comprehension cycle](04-process.md#comprehension-cycles), outside the map tools. Still open: how to split a large requirements document into cycles, knowing that the split is already a prioritization? What material feeds the scope decision, what length of cycle, how to handle incidents and urgent matters within a cycle, and how to integrate cross-cutting work, purely technical or operational work, regulatory constraints, budget, deadlines and releases — without recreating a second backlog?
 
 ## File tagging
 
@@ -99,9 +99,9 @@ Goal: check at once the usefulness of the map, the human workload and whether it
 
 ## Events to simulate
 
-Apart from the V0 map creation, every event takes place inside a cycle whose scope the PO and the product engineer chose at its start; both maps are restricted to that scope.
+Every event takes place inside a cycle whose scope the PO and the product engineer chose at its start; both maps are restricted to that scope.
 
-1. **V0 map creation**: automatic tagging of every file and generation of both maps, with every element in the uncertain state.
+1. **V0 map creation**: automatic tagging of every file of the cycle's V0 and generation of both maps, with every element in the uncertain state.
 2. **Validation after a session**: business and technical validation of a feature after a session with the PO.
 3. **Cross-cutting rule change**: several validations called into question, with a comprehension diff.
 4. **Crossed wait**: the product engineer is waiting for a rule from the PO; the PO is waiting for a demo prepared by the product engineer. Check how it shows in both views, cycle detection and the decision needed.
