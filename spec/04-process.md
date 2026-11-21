@@ -12,10 +12,10 @@ Clients often arrive with a detailed requirements document, sometimes AI-generat
 
 Work runs in **comprehension cycles** of two or three weeks; the team picks one length at the start of the project and keeps it. The method imposes this rhythm because it sets how often the team starts from a new V0, holds a retrospective and meets as a whole: it fixes the ratio between meetings and production. It also gives the retrospective back its trigger (see [Continuous improvement is lost](01-diagnosis.md#continuous-improvement-is-lost)). Each cycle starts with a V0 of its scope, which the team then refines block by block until it is understood and validated. A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
 
-- **Priority is decided before the cycle, not during it.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed. The cycle's limited human capacity gives back the argument to say no that cheap code took away (see [Nobody can say no anymore](01-diagnosis.md#nobody-can-say-no-anymore)).
+- **Priority is decided before the cycle, not during it.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed, along with the acceptance the Product Owner will run during the cycle. The cycle's limited human capacity gives back the argument to say no that cheap code took away (see [Nobody can say no anymore](01-diagnosis.md#nobody-can-say-no-anymore)).
 - **During the cycle, nobody reopens the priority question.** The maps are restricted to the cycle's scope, and participants pick their topics freely inside it. The map tools are not prioritization tools.
 - **The cycle ends with a cooldown**, whose length the team chooses: one day in a two-week cycle, for instance. With agents, everything moves too fast, and the cooldown gives people room to breathe. Nobody starts a new block. Each person explores related topics of their choice. A developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests and do not generate the next V0 before the scope decision. What the cooldown teaches feeds that decision.
-- **The end of the cycle is a meeting point.** It brings a review of what was understood and validated, a retrospective on the way of working, and the next scope decision.
+- **The end of the cycle is a meeting point.** It brings a review of what was understood and validated, the results of the previous cycle's [acceptance](#acceptance), a retrospective on the way of working, and the next scope decision.
 - An urgent matter that cannot wait for the next cycle goes through the same arbitration, explicitly, and its effect on the scope stays visible in the forecast.
 
 ## V0 generation
@@ -75,15 +75,30 @@ User testing is **planned, not continuous**. End users' time is scarce, and a se
 - **The session is decided with a cycle's scope**, like any other priority (see [Comprehension cycles](#comprehension-cycles)). Its preparation (recruiting users, writing scenarios, stabilizing the tested journeys) is part of the cycle.
 - **Its results update the map**: hypotheses confirmed or refuted, blocks marked user-tested or sent back to "uncertain / to revisit", rules and tests revised.
 
+## Acceptance
+
+**Acceptance runs one cycle behind.** At the end of each cycle, the features validated twice form a batch, frozen by a Git tag. During the next cycle, the client accepts that batch on the frozen state, at its own rhythm, while the team works on the new scope. The Product Owner leads the acceptance and involves whoever it requires: internal testers, stakeholders, management.
+
+```text
+Team:        [ cycle 1 ][ cycle 2 ][ cycle 3 ]
+Acceptance:             [ batch 1  ][ batch 2  ]
+```
+
+**Its results arrive in one batch, at the end.** Accepted features are ready for production. Each **comprehension gap** sends the blocks concerned back to "uncertain / to revisit", with the gap explained, and enters the next scope decision like any other topic. Nothing reaches the team during its cycle.
+
+**Validation and acceptance are distinct.** The product engineer and the developer validate during the cycle; the client accepts after it. During the cycle, the Product Owner accepts nothing: they work on comprehension with the product engineer, which is where most gaps surface early.
+
+When the context requires it, for contractual or regulatory reasons, acceptance can cover several cycles at once, as a release acceptance, with the same offset.
+
 ## Deployment
 
-**A feature validated twice goes to the client.** Once the product engineer has validated it on the functional map, and the developer has validated the technical blocks it relies on with no drift since, the functional map shows the Product Owner that it awaits their validation, which is the client's validation. The Product Owner tries it, then either validates it, which makes it ready for production, or declares a **comprehension gap**, which sends the block back to "uncertain / to revisit" with the gap explained. A drift that later calls one of these validations into question makes the feature wait for a new one.
+**An accepted feature is ready for production**, provided its validations still hold: a drift that later calls one of them into question makes the feature wait for a new validation.
 
 **Production requirements** (security, performance, observability, compliance, reliability) are part of the developer's validation criteria. Cross-cutting ones are technical blocks of their own: a feature that depends on a production block not yet validated is not deployable.
 
-**The method does not set how features reach the client and production.** The team chooses what suits the project: a staging environment, continuous deployment, a release per cycle, or a **formal acceptance** for legal or contractual reasons. In that last case, the map provides the list of features to accept, and the acceptance result counts as the Product Owner's validation on each of them.
+**The method does not set how accepted features reach production.** The team chooses what suits the project: continuous deployment, a release per cycle or a release after a multi-cycle acceptance.
 
-**Suggestion: feature flags.** If every feature ships behind a flag, code can reach production continuously while only the features validated by the Product Owner are active. The flag state can then be derived from the map, which becomes the list of active features. Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing).
+**Suggestion: feature flags.** If every feature ships behind a flag, code can reach production continuously while only accepted features are active. The flag state can then be derived from the map, which becomes the list of active features. Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing).
 
 ## Consolidation and possible rebuild
 
@@ -99,12 +114,11 @@ intake (once)
   → "I'm blocked" / "others are waiting on me" views
   → block work: explore, or plan before building; unblocking actions
   → human validations
-  → features validated twice: tried by the PO
-  → PO validation: ready for production, or comprehension gap
+  → features validated twice: tagged for acceptance during the next cycle
   → time spent and revised remaining effort
   → burndown/burnup and completion window
   → new topic selection
-  → end of cycle: cooldown, review, retrospective, next scope
+  → end of cycle: cooldown, review, previous cycle's acceptance results, retrospective, next scope
 ```
 
 Every scope or validation change goes back into this loop and stays recorded in history.

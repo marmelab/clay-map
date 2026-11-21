@@ -13,7 +13,7 @@ The method is still being designed: it is not final yet.
 1. [Diagnosis](spec/01-diagnosis.md) — why a new method
 2. [Ambition and principles](spec/02-principles.md) — ambition, founding ideas and working rules
 3. [Roles and responsibilities](spec/03-roles.md) — Product Owner, product engineer, developer, agents, outside specialists, end users
-4. [Process](spec/04-process.md) — from intake to consolidation, time-boxed cycles, block-by-block comprehension work with experiments and outside expertise, planned user testing, deployment, steering loop
+4. [Process](spec/04-process.md) — from intake to consolidation, time-boxed cycles, block-by-block comprehension work with experiments and outside expertise, planned user testing, acceptance one cycle behind, deployment, steering loop
 5. [Comprehension map](spec/05-comprehension-map.md) — the core of the method: two maps, one repository, and their visualization
 6. [Coordination and blockers](spec/06-coordination.md) — input requests, per-role views, propagation
 7. [Progress and forecasting](spec/07-progress-and-forecasting.md) — remaining effort, time spent, burndown/burnup, completion date

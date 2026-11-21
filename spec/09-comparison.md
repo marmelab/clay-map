@@ -18,7 +18,7 @@ The vocabulary follows the same shift. The method speaks of cycles rather than s
 | Tests | Verification of a build | Regression / acceptance criteria | Durable behavior contracts, kept through rewrites |
 | Architecture | Often defined early | Evolving | Initial assumptions + experiments + technical validation |
 | End users | Acceptance testing / milestones | Variable reviews and tests | Planned user tests, triggered by the number of user hypotheses waiting |
-| Deployment | After acceptance testing of the whole build | Increment at the end of the sprint | Each feature validated twice is tried and validated by the PO before production; mode and pace set by the project |
+| Deployment | After acceptance testing of the whole build | Increment at the end of the sprint | Features validated twice are accepted by the client during the next cycle, then deployed; deployment mode set by the project |
 | Outside expertise | Audits at milestones | Variable, often outside the sprint | Occasional specialist on a precise block, continuously, through an input request |
 | Blocker coordination | Dependencies and decisions tracked in plans and milestones | Blockers made visible in work tracking | Two views per role: "I'm blocked" / "others are waiting on me", linked to map elements |
 | Completion forecasting | Forecast by deliverables, workload and milestones | Depending on teams: remaining work, burndown/burnup, projections | Remaining human effort and actual validations, capacity per role, uncertainty and versioned scope |

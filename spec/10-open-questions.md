@@ -52,7 +52,7 @@ When to keep the V0, when to throw it away? How to measure business equivalence 
 
 Define explicit criteria for security, performance, observability, accessibility, compliance, migrations and go-live responsibility.
 
-How to deploy technical changes that sit behind no flag (refactoring, migrations, dependency upgrades)? When to remove a flag once the feature is stable? How to handle a feature that depends on another one not yet active? How to fit the Product Owner's validation with a formal acceptance that the client runs on its own terms?
+How to deploy technical changes that sit behind no flag (refactoring, migrations, dependency upgrades)? When to remove a flag once the feature is stable? How to handle a feature that depends on another one not yet active? How to size acceptance so that it fits in one cycle, and what to do when it does not?
 
 ## User testing triggers and format
 
