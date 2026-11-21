@@ -1,6 +1,6 @@
 # 7. Progress and forecasting
 
-The map comes with an instrument for forecasting completion. It covers the human comprehension that remains to be acquired and validated, with lightweight time logging, revisable estimates and observation of the actual validation pace. It complements the map and the coordination views.
+The map comes with an instrument for forecasting completion. It covers the human comprehension that remains to be acquired and validated, with lightweight time logging, revisable estimates and observation of the actual validation rate. It complements the map and the coordination views.
 
 The formulas and models in this chapter are **proposals to be tested**.
 
@@ -47,7 +47,7 @@ The goal is to understand available capacity and bottlenecks, then recalibrate e
 | --- | --- | --- |
 | Human time spent, per element and role | Effort actually invested, comparison with estimates, better knowledge of capacity | Is not proof of acquired comprehension |
 | Re-estimated remaining effort, per element and role | Workload still expected to reach the required validations | Can increase without regression of completed work, through discovery or re-estimation |
-| Human validations obtained and still valid | Verified progress, with evidence and actual acquisition pace | Depends on scope, element granularity and reopenings |
+| Human validations obtained and still valid | Verified progress, with evidence and actual acquisition rate | Depends on scope, element granularity and reopenings |
 
 ### Weighted progress percentage
 
@@ -61,17 +61,17 @@ progress = weight of elements with all their required validations
 - Partial dimensions remain visible separately.
 - Reference weights are kept to compare periods; they are not silently replaced by remaining-effort estimates.
 
-### Actual validation pace
+### Actual validation rate
 
-The pace measures elements or reference weight validated per period, also showing validations called into question and the **net pace**. It is measured on comparable elements and over an explicit window. This prevents slicing into small tiles, removing scope or arbitrarily lowering an estimate from creating an illusion of acceleration.
+The rate measures elements or reference weight validated per period, also showing validations called into question and the **net rate**. It is measured on comparable elements and over an explicit window. This prevents slicing into small tiles, removing scope or arbitrarily lowering an estimate from creating an illusion of acceleration.
 
 ## Completion date forecast
 
-The forecast combines remaining effort, realistic availability per role, sessions requiring several participants, blocking prerequisites and the observed validation pace. It is recomputed after significant validations, re-estimations, a capacity change, a blocker release or a scope change.
+The forecast combines remaining effort, realistic availability per role, sessions requiring several participants, blocking prerequisites and the observed validation rate. It is recomputed after significant validations, re-estimations, a capacity change, a blocker release or a scope change.
 
 **Capacity check.** For each role, divide its remaining effort by its actually available weekly capacity. The maximum of these durations is only a **lower bound**, before accounting for sequencing, shared slots and external waits. Summing all availabilities would hide, for example, a PO who has become the limiting factor.
 
-**Pace check.** Project the remaining reference weight to validate at the recent net validation pace, in the same unit. Remaining hours are never divided by a number of validated features.
+**Rate check.** Project the remaining reference weight to validate at the recent net validation rate, in the same unit. Remaining hours are never divided by a number of validated features.
 
 A gap between the two approaches is a prompt to revisit assumptions, capacity, rework and bottlenecks. Time spent helps explain and recalibrate these models; it is not enough to produce a date.
 

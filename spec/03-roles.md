@@ -10,7 +10,7 @@ The name is borrowed from Scrum. Here, the Product Owner sits on the client side
 - Decides the scope of each [comprehension cycle](04-process.md#comprehension-cycles) with the product engineer; arranges access to end users.
 - Validates each feature before it goes to production, or declares a comprehension gap; validates behavior changes and tests that express business rules.
 
-## Product engineer — delivery side
+## Product engineer — provider side
 
 - Drives the agents to build and then transform the V0.
 - Facilitates **understanding of the real need**, rather than literal execution of the requirements.
@@ -19,7 +19,7 @@ The name is borrowed from Scrum. Here, the Product Owner sits on the client side
 - Oversees updates to the map, decisions and tests; explicitly validates every change to tests.
 - Prepares human decisions without having to read tons of Markdown.
 
-## Developer — delivery side
+## Developer — provider side
 
 - Carries out the initial study and proposes **target architecture assumptions**.
 - Steers technical soundness: layer choices (frontend, backend, database), performance, number of queries, security, technical debt, quality and production operability.

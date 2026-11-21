@@ -4,6 +4,8 @@ This comparison is **conceptual**: it does not claim that all Scrum or V-model t
 
 The method combines fast AI-driven exploration with human validation and steering by uncertainty reduction, inspired by Lean Startup, without giving up what agile brings: closeness with the Product Owner, continuous adaptation, experimentation, coordination, visibility and user testing.
 
+The vocabulary follows the same shift. The method speaks of cycles rather than sprints, of a validation rate rather than velocity, and of maps rather than a backlog. It values what comes early over what comes fast. Speed remains welcome on the agents' side: a V0 should take hours, not days.
+
 | Dimension | V-model / documentation drift | Agile / Scrum | Comprehension-driven development |
 | --- | --- | --- | --- |
 | Starting point | Detailed specifications to freeze | Evolving backlog | Requirements treated as assumptions, then a fast V0 at the start of each cycle |

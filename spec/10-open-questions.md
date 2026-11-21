@@ -76,7 +76,7 @@ Choose the effort unit, the granularity of lightweight logging, the re-estimatio
 
 ## Forecasting and history
 
-Test the model on remaining effort, actual validation pace and dependencies; choose the observation window, uncertainty scenarios, rebaselining rules and handling of insufficient history. Under what conditions can a date probability be announced? How to present a date change without hiding a scope change?
+Test the model on remaining effort, actual validation rate and dependencies; choose the observation window, uncertainty scenarios, rebaselining rules and handling of insufficient history. Under what conditions can a date probability be announced? How to present a date change without hiding a scope change?
 
 ## Testing the founding diagnosis
 

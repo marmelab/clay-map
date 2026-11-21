@@ -5,17 +5,17 @@
 Clients often arrive with a detailed requirements document, sometimes AI-generated and barely proofread. It is **good raw material**, but it contains useless details, ambiguities, unverified assumptions and sometimes wrong directions. Treating it as a fixed truth would reproduce some of the V-model's flaws. Others arrive with a vague brief that says little about the solution.
 
 - **Inputs:** requirements document or brief, known business goals, initial constraints.
-- **Work:** the product engineer and the developer each hold a conversation with an agent, whoever leads it, to quickly understand the project and sketch its main directions: actors, main rules, ambiguities and the **solution choices the brief leaves open** on the business side; architecture and main risks on the technical side. Nothing is frozen before seeing the product.
-- **Output:** functional and technical assumptions sufficient to start generation, with their uncertainties, the open choices the V0 must not settle alone and, for a large project, a first split into cycles.
+- **Work:** the product engineer and the developer each hold a conversation with an agent, whoever leads it, to understand the project and sketch its main directions before the V0: actors, main rules, ambiguities and the **solution choices the brief leaves open** on the business side; architecture and main risks on the technical side. Nothing is frozen before seeing the product.
+- **Output:** functional and technical assumptions sufficient to start generation, with their uncertainties, and the open choices the V0 must not settle alone.
 
 ## Comprehension cycles
 
-Work runs in **comprehension cycles** of two or three weeks; the team picks one length at the start of the project and keeps it. The method imposes this rhythm because it sets how often the team starts from a new V0, holds a retrospective and meets as a whole: it fixes the ratio between meetings and production. Each cycle starts with a V0 of its scope, which the team then refines block by block until it is understood and validated, and ends with a cooldown. A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
+Work runs in **comprehension cycles** of two or three weeks; the team picks one length at the start of the project and keeps it. The method imposes this rhythm because it sets how often the team starts from a new V0, holds a retrospective and meets as a whole: it fixes the ratio between meetings and production. It also gives the retrospective back its trigger (see [Continuous improvement is lost](01-diagnosis.md#continuous-improvement-is-lost)). Each cycle starts with a V0 of its scope, which the team then refines block by block until it is understood and validated. A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
 
-- **Priority is decided before the cycle, not during it.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed, and where a [user testing](#user-testing) session is planned when enough user hypotheses are waiting. The cycle's limited human capacity gives back the argument to say no that cheap code took away (see [Nobody can say no anymore](01-diagnosis.md#nobody-can-say-no-anymore)).
+- **Priority is decided before the cycle, not during it.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed. The cycle's limited human capacity gives back the argument to say no that cheap code took away (see [Nobody can say no anymore](01-diagnosis.md#nobody-can-say-no-anymore)).
 - **During the cycle, nobody reopens the priority question.** The maps are restricted to the cycle's scope, and participants pick their topics freely inside it. The map tools are not prioritization tools.
-- **The cycle ends with a cooldown**, whose length the team chooses, for instance one day in a two-week cycle. With agents, everything moves too fast, and the cooldown gives people room to breathe. Nobody starts a new block. Each person explores related topics of their choice: for instance, a developer who lacks the background to decide on real-time features takes a day to explore those technologies. Agents hold their requests and do not generate the next V0 before the scope decision. What the cooldown teaches feeds that decision.
-- **The end of the cycle is a meeting point.** It brings a review of what was understood and validated, a retrospective on the way of working, and the next scope decision. The cadence gives the retrospective back its trigger (see [Continuous improvement is lost](01-diagnosis.md#continuous-improvement-is-lost)).
+- **The cycle ends with a cooldown**, whose length the team chooses: one day in a two-week cycle, for instance. With agents, everything moves too fast, and the cooldown gives people room to breathe. Nobody starts a new block. Each person explores related topics of their choice. A developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests and do not generate the next V0 before the scope decision. What the cooldown teaches feeds that decision.
+- **The end of the cycle is a meeting point.** It brings a review of what was understood and validated, a retrospective on the way of working, and the next scope decision.
 - An urgent matter that cannot wait for the next cycle goes through the same arbitration, explicitly, and its effect on the scope stays visible in the forecast.
 
 ## V0 generation
@@ -28,7 +28,7 @@ At the start of each cycle, one or more agents broadly implement its scope. This
 - questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies);
 - a first set of tests whose expectations do not yet count as human validation.
 
-The goal is to quickly get a **discussion surface** and a more concrete view of the project's difficulties.
+The goal is to get a **discussion surface** early and a more concrete view of the project's difficulties.
 
 ## Comprehension work, block by block
 
@@ -89,55 +89,15 @@ User testing is **planned, not continuous**. End users' time is scarce, and a se
 
 Once comprehension is stable enough, the team decides whether the V0 is a maintainable base or whether to **rebuild from scratch** with agents, from the validated specifications, the map, decisions and behavior tests. A rebuilt block must be validated again before its feature is deployed.
 
-A rebuild is expensive, but if it's successful, it shows that the validated knowledge and tests are sufficient to reconstruct the system correctly, providing confidence in the stability and completeness of the comprehension achieved.
-
-## Overall flow
-
-```text
-Client requirements (assumptions, not truth)
-                 +
-         Architecture study
-                 ↓
-  Cycle scope (priority decided here)
-                 ↓
- Agents: broad V0 of the scope + questions
-   + V0 maps (everything uncertain)
-                 ↓
-  Functional map  ←  Git  →  Technical map
-                 ↓
-   Functional block      Technical block
-   (risk, uncertainty,   (risk, uncertainty,
-    drift)                drift)
-         ↓                      ↓
- Product Engineer ↔ PO   Developer ↔ review
-   ↕ coding agents         agents ↕ coding
-         ↓                      ↓
-   Docs + decisions + tests + tags committed
-         ↓                      ↓
-  Validation of the      Validation of the
-  block                  block
-         ↓                      ↓
-     Drift shown on the other map
-            ↺ next block
-                 ↓
- Validated twice → tried by the PO
-                 ↓
- PO validates → production  OR  comprehension gap
-                 ↓
-         Planned user tests
-                 ↓
-   Keep/improve the V0 OR rebuild
-  from validated knowledge and tests
-```
-
 ## Steering loop
 
 ```text
-cycle scope
+intake (once)
+  → cycle scope
   → V0 of the scope and its maps
   → regenerated maps + drift of each block since its validation
   → "I'm blocked" / "others are waiting on me" views
-  → unblocking actions and explorations
+  → block work: explore, or plan before building; unblocking actions
   → human validations
   → features validated twice: tried by the PO
   → PO validation: ready for production, or comprehension gap
