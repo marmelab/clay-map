@@ -76,18 +76,13 @@ User testing is **planned, not continuous**. End users' time is scarce, and a se
 
 ## Deployment
 
-**A feature validated twice is ready to deploy.** As soon as the product engineer has validated it on the functional map, and the developer has validated the technical blocks it relies on with no drift since, it can go to production. No extra acceptance step is needed inside the method.
-
-> **Proposal to be tested:** couple the double validation with **feature flags**.
-
-- Every feature ships behind a flag. Code reaches production continuously; only features validated twice are active.
-- The flag state is derived from the maps: **the map is also the list of features activated at the next deployment**.
-- A drift that calls a validation into question takes the feature out of the next deployment until it is validated again. A feature already in production stays as it is until the next deployment.
-- Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing).
+**A feature validated twice goes to the client.** Once the product engineer has validated it on the functional map, and the developer has validated the technical blocks it relies on with no drift since, the functional map shows the Product Owner that it awaits their validation, which is the client's validation. The Product Owner tries it, then either validates it, which makes it ready for production, or declares a **comprehension gap**, which sends the block back to "uncertain / to revisit" with the gap explained. A drift that later calls one of these validations into question makes the feature wait for a new one.
 
 **Production requirements** (security, performance, observability, compliance, reliability) are part of the developer's validation criteria. Cross-cutting ones are technical blocks of their own: a feature that depends on a production block not yet validated is not deployable.
 
-**The method does not set the deployment pace.** It depends on the project: continuous deployment, a deployment per cycle, or a release after a **formal acceptance**, for instance for legal or contractual reasons. In that case, the map provides the list of features to accept, and the acceptance result is recorded as a validation on each of them.
+**The method does not set how features reach the client and production.** The team chooses what suits the project: a staging environment, continuous deployment, a release per cycle, or a **formal acceptance** for legal or contractual reasons. In that last case, the map provides the list of features to accept, and the acceptance result counts as the Product Owner's validation on each of them.
+
+**Suggestion: feature flags.** If every feature ships behind a flag, code can reach production continuously while only the features validated by the Product Owner are active. The flag state can then be derived from the map, which becomes the list of active features. Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing).
 
 ## Consolidation and possible rebuild
 
@@ -124,7 +119,9 @@ Client requirements (assumptions, not truth)
      Drift shown on the other map
             ↺ next block
                  ↓
- Validated twice → flag on at next deployment
+ Validated twice → tried by the PO
+                 ↓
+ PO validates → production  OR  comprehension gap
                  ↓
          Planned user tests
                  ↓
@@ -141,7 +138,8 @@ cycle scope
   → "I'm blocked" / "others are waiting on me" views
   → unblocking actions and explorations
   → human validations
-  → features validated twice: flag on at next deployment
+  → features validated twice: tried by the PO
+  → PO validation: ready for production, or comprehension gap
   → time spent and revised remaining effort
   → burndown/burnup and completion window
   → new topic selection

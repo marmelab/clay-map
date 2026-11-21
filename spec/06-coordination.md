@@ -17,13 +17,15 @@ Assignment rules:
 - A person holding several roles can check each of them or a consolidated view, without duplicating requests.
 - The views are **pull-based**: people consult them during their decision windows. Only explicitly urgent requests interrupt (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
 
+The views show what awaits whom; they are not a messaging channel. The method adds no communication tool: people settle requests by talking to each other.
+
 ## Examples of expected interventions
 
 These examples illustrate the responsibilities described in [Roles](03-roles.md); they do not make every role mandatory on every topic.
 
 | Active role | "I'm blocked by others" | "Others are waiting on me" |
 | --- | --- | --- |
-| Product Owner | Waiting for a demo from the product engineer, a feasibility study from the developer, or user feedback in order to decide | Clarify a business rule, settle an edge case, grant access to users, approve a behavior or a business change in a test |
+| Product Owner | Waiting for a demo from the product engineer, a feasibility study from the developer, or user feedback in order to decide | Validate a feature or declare a comprehension gap, clarify a business rule, settle an edge case, grant access to users, approve a behavior or a business change in a test |
 | Product engineer | Waiting for a business decision from the PO, a technical conclusion from the developer, or evidence needed for a review | Prepare an explorable journey and a comprehension diff, phrase a decidable question, coordinate a review, explicitly validate a test change |
 | Developer | Waiting for a rule to be clarified, a reference scenario from the product engineer, an access or an external decision | Review an architecture, resolve a technical uncertainty, provide an experiment or evidence, validate an important technical conclusion |
 

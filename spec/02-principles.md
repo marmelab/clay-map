@@ -12,6 +12,7 @@ They express the spirit of the method, in the manner of the agile principles.
 2. **Human slowness is a feature, not a bug.** Some problems only surface, and some solutions only take shape, through the slow work of human cognition: going back over a topic, letting an idea mature, noticing what feels off. The method does not try to bring humans up to machine speed; it looks for deliberate ways to slow down where it matters. It follows that the machine does not dictate the phases of human work: each person chooses the order and pace at which they tackle problems, because they are responsible for quality and know how to reach it.
 3. **Make knowledge outlive the code.** Understood rules, explained decisions, verified assumptions and behavior tests are the project's capital, and must be enough to rebuild the application from scratch. The code can evolve, be kept or be rebuilt.
 4. **Keep uncertainty visible.** An untested assumption remains an assumption, a validation can be called into question, and the forecast shows its own uncertainty.
+5. **Artifacts support conversations; they do not replace them.** Maps, decisions and summaries stay short. The method adds no communication tool between stakeholders: the map shows what awaits whom, and people talk to each other.
 
 ## Working rules
 
@@ -23,8 +24,7 @@ They derive from the founding ideas; the following chapters detail them.
 4. **Validation is explicitly human, and tests are protected.** Agents produce, critique and prepare reviews, but cannot validate. Any test change proposed by an agent requires explicit human validation (see [Human controls](08-knowledge-capital-and-safeguards.md#human-controls)).
 5. **A two-person team, out of sync.** A product engineer and a developer, assisted by agents, each steer their share of the product without waiting for the other (see [Roles](03-roles.md)).
 6. **Two comprehension maps, computed from Git.** A functional map and a technical map replace the backlog. Every intervention lands as a commit; the maps and the drift of each block since its last validation are computed from the repository (see [Two maps, one repository](05-comprehension-map.md#two-maps-one-repository)).
-7. **A feature validated twice is deployable.** Once the product engineer has validated it functionally and the developer technically, it can go to production (see [Deployment](04-process.md#deployment)).
-8. **Priority is decided per cycle, not continuously.** The scope is chosen at the start of each time-boxed cycle; inside it, nobody reopens the priority question (see [Comprehension cycles](04-process.md#comprehension-cycles)).
-9. **Blockers are visible.** Each role sees what blocks them and what others expect from them (see [Coordination](06-coordination.md)).
-10. **Completion is forecast from validated comprehension**, not from the code produced (see [Progress and forecasting](07-progress-and-forecasting.md)).
-11. **Human attention is protected.** Agents batch their requests, keep working on documented assumptions instead of waiting, and interrupt only for explicit urgencies (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
+7. **Priority is decided per cycle, not continuously.** The scope is chosen at the start of each time-boxed cycle; inside it, nobody reopens the priority question (see [Comprehension cycles](04-process.md#comprehension-cycles)).
+8. **Blockers are visible.** Each role sees what blocks them and what others expect from them (see [Coordination](06-coordination.md)).
+9. **Completion is forecast from validated comprehension**, not from the code produced (see [Progress and forecasting](07-progress-and-forecasting.md)).
+10. **Human attention is protected.** Agents batch their requests, keep working on documented assumptions instead of waiting, and interrupt only for explicit urgencies (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).

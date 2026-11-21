@@ -8,7 +8,7 @@ The name is borrowed from Scrum. Here, the Product Owner sits on the client side
 - Holds business knowledge, needs, constraints and functional dependencies; decides on expected behavior.
 - Works regularly, almost as *product pair programming*, with the product engineer on the V0: "is this what you wanted?", "which edge cases are missing?", "why this rule?".
 - Decides the scope of each [comprehension cycle](04-process.md#comprehension-cycles) with the product engineer; arranges access to end users.
-- Validates behavior changes and tests that express business rules.
+- Validates each feature before it goes to production, or declares a comprehension gap; validates behavior changes and tests that express business rules.
 
 ## Product engineer — delivery side
 
