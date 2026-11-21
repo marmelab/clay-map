@@ -10,10 +10,11 @@ Clients often arrive with a detailed requirements document, sometimes AI-generat
 
 ## Comprehension cycles
 
-Work runs in **comprehension cycles** of fixed length, in the order of two to three weeks, a bit like a sprint. Each cycle starts with a V0 of its scope, which the team then refines block by block until it is understood and validated. A small project can fit in a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
+Work runs in **comprehension cycles** of two or three weeks; the team picks one length at the start of the project and keeps it. The method imposes this rhythm because it sets how often the team starts from a new V0, holds a retrospective and meets as a whole: it fixes the ratio between meetings and production. Each cycle starts with a V0 of its scope, which the team then refines block by block until it is understood and validated, and ends with a cooldown. A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
 
 - **Priority is decided before the cycle, not during it.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed, and where a [user testing](#user-testing) session is planned when enough user hypotheses are waiting. The cycle's limited human capacity gives back the argument to say no that cheap code took away (see [Nobody can say no anymore](01-diagnosis.md#nobody-can-say-no-anymore)).
 - **During the cycle, nobody reopens the priority question.** The maps are restricted to the cycle's scope, and participants pick their topics freely inside it. The map tools are not prioritization tools.
+- **The cycle ends with a cooldown**, whose length the team chooses, for instance one day in a two-week cycle. With agents, everything moves too fast, and the cooldown gives people room to breathe. Nobody starts a new block. Each person explores related topics of their choice: for instance, a developer who lacks the background to decide on real-time features takes a day to explore those technologies. Agents hold their requests and do not generate the next V0 before the scope decision. What the cooldown teaches feeds that decision.
 - **The end of the cycle is a meeting point.** It brings a review of what was understood and validated, a retrospective on the way of working, and the next scope decision. The cadence gives the retrospective back its trigger (see [Continuous improvement is lost](01-diagnosis.md#continuous-improvement-is-lost)).
 - An urgent matter that cannot wait for the next cycle goes through the same arbitration, explicitly, and its effect on the scope stays visible in the forecast.
 
@@ -143,7 +144,7 @@ cycle scope
   → time spent and revised remaining effort
   → burndown/burnup and completion window
   → new topic selection
-  → end of cycle: review, retrospective, next scope
+  → end of cycle: cooldown, review, retrospective, next scope
 ```
 
 Every scope or validation change goes back into this loop and stays recorded in history.

@@ -11,7 +11,7 @@ The method combines fast AI-driven exploration with human validation and steerin
 | Steering unit | Deliverables / milestones | Backlog items, increments | Understood elements, resolved uncertainties and human validations |
 | Client collaboration | Validations often deferred | PO regularly involved | PO very present, sessions on concrete software |
 | Central artifact | Specification document | Product backlog | Functional and technical maps, regenerated from tagged files in Git |
-| Prioritization | Fixed upfront in the specification | Continuous backlog ordering, sprint selection | Scope chosen per time-boxed cycle; no priority debate inside the cycle |
+| Prioritization | Fixed upfront in the specification | Continuous backlog ordering, sprint selection | Scope chosen per cycle of two or three weeks, ending with a cooldown; no priority debate inside the cycle |
 | Role synchronization | Hand-offs between phases | Shared sprint, daily synchronization | Roles work out of sync; each sees, block by block, how much the other changed since their validation |
 | Tests | Verification of a build | Regression / acceptance criteria | Durable behavior contracts, kept through rewrites |
 | Architecture | Often defined early | Evolving | Initial assumptions + experiments + technical validation |

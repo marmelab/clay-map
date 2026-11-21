@@ -14,7 +14,7 @@ Settings of the [attention mechanisms](08-knowledge-capital-and-safeguards.md#at
 
 ## Deliberate slowing down
 
-[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a block](04-process.md#comprehension-work-block-by-block) is a first answer. Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a block moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
+[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a block](04-process.md#comprehension-work-block-by-block) and the [cooldown](04-process.md#comprehension-cycles) that ends each cycle are first answers. How long should the cooldown last? Does the Product Owner take it too, and can an urgent matter interrupt it? Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a block moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
 
 ## Test validation
 
@@ -30,7 +30,7 @@ How to represent direct and indirect links, technical and business dependencies,
 
 ## Prioritization and planning without a backlog
 
-Priority is set per [comprehension cycle](04-process.md#comprehension-cycles), outside the map tools. Still open: how to split a large requirements document into cycles, knowing that the split is already a prioritization? What material feeds the scope decision, what length of cycle, how to handle incidents and urgent matters within a cycle, and how to integrate cross-cutting work, purely technical or operational work, regulatory constraints, budget, deadlines and releases — without recreating a second backlog?
+Priority is set per [comprehension cycle](04-process.md#comprehension-cycles), outside the map tools. Still open: how to split a large requirements document into cycles, knowing that the split is already a prioritization? What material feeds the scope decision, how to handle incidents and urgent matters within a cycle, and how to integrate cross-cutting work, purely technical or operational work, regulatory constraints, budget, deadlines and releases — without recreating a second backlog?
 
 ## File tagging
 

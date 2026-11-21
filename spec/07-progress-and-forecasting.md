@@ -75,9 +75,11 @@ The forecast combines remaining effort, realistic availability per role, session
 
 A gap between the two approaches is a prompt to revisit assumptions, capacity, rework and bottlenecks. Time spent helps explain and recalibrate these models; it is not enough to produce a date.
 
+**In cycles.** Since cycles have a fixed length, the forecast window converts into a number of cycles, which is a range rather than a single figure. Available capacity leaves out cooldowns, which are not spent on the scope.
+
 The output shows:
 
-- **a forecast completion date or window**;
+- **a forecast completion date or window**, and the number of cycles it represents;
 - the computation date and the scope concerned;
 - availability assumptions and determining blockers;
 - optionally, optimistic, central and conservative scenarios.
