@@ -19,10 +19,11 @@ The method combines fast AI-driven exploration with human validation and steerin
 These principles express the spirit of the method, in the manner of the agile principles. Their wording is open to challenge.
 
 1. **Human comprehension sets the pace.** Progress is measured by knowledge that is understood and validated, not by the amount of code produced. Agents adapt to the human rhythm, not the other way around.
-2. **Explore on tangible software, validate explicitly.** An early V0 turns intentions into explorable situations; agents multiply proposals and experiments; humans own business and technical trade-offs.
-3. **Make knowledge outlive the code.** Rules, decisions, evidence and behavior tests are the project's capital; the implementation can evolve or be rebuilt.
-4. **Keep uncertainty visible.** An untested assumption remains an assumption, a validation can be called into question, and the forecast shows its own uncertainty.
-5. **A two-person team, synchronized by Git.** A product engineer and a developer, assisted by agents, each steer their share of the product on their own map, without waiting for the other. Every intervention lands as a commit; the maps, their drift and the deployable features are computed from Git.
+2. **Human slowness is a feature, not a bug.** Some problems only surface, and some solutions only take shape, through the slow work of human cognition: going back over a topic, letting an idea mature, noticing what feels off. The method does not try to bring humans up to machine speed; it looks for deliberate ways to slow down where it matters. It follows that the machine does not dictate the phases of human work: each person chooses the order and pace at which they tackle problems, because they are responsible for quality and know how to reach it.
+3. **Explore on tangible software, validate explicitly.** An early V0 turns intentions into explorable situations; agents multiply proposals and experiments; humans own business and technical trade-offs.
+4. **Make knowledge outlive the code.** Rules, decisions, evidence and behavior tests are the project's capital; the implementation can evolve or be rebuilt.
+5. **Keep uncertainty visible.** An untested assumption remains an assumption, a validation can be called into question, and the forecast shows its own uncertainty.
+6. **A two-person team, synchronized by Git.** A product engineer and a developer, assisted by agents, each steer their share of the product on their own map, without waiting for the other. Every intervention lands as a commit; the maps, their drift and the deployable features are computed from Git.
 
 ## Working rules
 
@@ -38,7 +39,7 @@ These principles express the spirit of the method, in the manner of the agile pr
 10. **Validations are revisable.** A change to a dependent element can weaken an earlier achievement; the map flags it and may call the status into question.
 11. **Blockers and pending requests are part of the map.** Each role sees what prevents them from moving forward and the interventions others expect from them, with owners, actions and resolution conditions (see [Coordination](06-coordination.md)).
 12. **Progress and completion are forecast from validated comprehension.** Remaining effort per feature and role, human time spent, actual validation pace, capacities and dependencies feed charts and a revisable completion window. Reopenings, uncertainty and scope changes stay explicit (see [Progress and forecasting](07-progress-and-forecasting.md)).
-13. **Priority is decided per cycle, not continuously.** Work runs in time-boxed comprehension cycles of a few weeks. The scope is chosen at the start of each cycle; inside it, nobody reopens the priority question and each participant chooses their topics freely (see [Comprehension cycles](04-process.md#comprehension-cycles)).
+13. **Priority is decided per cycle, not continuously.** Work runs in time-boxed comprehension cycles of a few weeks. The scope is chosen at the start of each cycle; inside it, nobody reopens the priority question and each participant freely chooses their topics, the order in which they tackle them and their pace (see [Comprehension cycles](04-process.md#comprehension-cycles)).
 14. **Human attention is protected.** Agents batch their requests for the decision windows each person chooses, keep working on documented assumptions instead of waiting, and stop producing items to validate when a person's attention budget is reached. Only explicitly urgent matters interrupt (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
 
 ## Adopted functions and mechanisms to test

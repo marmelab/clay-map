@@ -12,6 +12,10 @@ What format for the comprehension diff? Who triggers reviews? How to check that 
 
 Settings of the [attention mechanisms](08-knowledge-capital-and-safeguards.md#attention-economics): which urgency criterion, which default cadence for decision windows, which attention budgets per role? How far can a non-blocking agent go on an assumption before the rework risk outweighs the wait? How to keep the added latency from stalling sessions that need several participants?
 
+## Deliberate slowing down
+
+[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace?
+
 ## Test validation
 
 How to tell a simple selector or UI change apart from a change in business expectation? What workflow for explicit approval and audit?
