@@ -9,7 +9,7 @@
 > - **Code:** nobody can review what agents produce; quality degrades, documentation drifts, and nobody knows which source tells the truth.
 > - **Security:** generated code repeats known vulnerabilities, agents open new breaches, and reviews cannot keep up with automated attackers.
 >
-> Speed is now within everyone's reach, so it sets no one apart. What stays scarce is the human comprehension, attention and energy that let a team take responsibility for the result. The method must be organized around them.
+> Speed is now within everyone's reach, so it sets no one apart. What stays scarce is the human comprehension, attention and energy that let a team take responsibility for the result. We need a new approach to project management that prioritizes these human capacities.
 
 ## Methods built for another era
 
