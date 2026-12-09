@@ -1,62 +1,86 @@
 # 4. Process
 
-## Intake and light framing
-
-Clients often arrive with a detailed requirements document, sometimes AI-generated and barely proofread. It is **good raw material**, but it contains useless details, ambiguities, unverified assumptions and sometimes wrong directions. Treating it as a fixed truth would reproduce some of the V-model's flaws. Others arrive with a vague brief that says little about the solution.
-
-- **Inputs:** requirements document or brief, known business goals, initial constraints.
-- **Work:** the product engineer and the developer each hold a conversation with an agent, whoever leads it, to understand the project and sketch its main directions before the V0: actors, main rules, ambiguities and the **solution choices the brief leaves open** on the business side; architecture and main risks on the technical side. Nothing is frozen before seeing the product.
-- **Output:** functional and technical assumptions sufficient to start generation, with their uncertainties, and the open choices the V0 must not settle alone.
-
 ## Comprehension cycles
 
-Work runs in **comprehension cycles** of two or three weeks; the team picks one length at the start of the project and keeps it. The method imposes this rhythm because it sets how often the team starts from a new V0, holds a retrospective and meets as a whole: it fixes the ratio between meetings and production. It also gives the retrospective back its trigger (see [Continuous improvement is lost](01-diagnosis.md#continuous-improvement-is-lost)). Each cycle starts with a V0 of its scope, which the team then refines block by block until it is understood and validated. A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
+Work runs in **comprehension cycles** of two or three weeks (the team picks one length at the start of the project and keeps it). This rhythm sets how often the team agrees on a new draft, holds a retrospective and meets as a whole. It fixes the ratio between meetings and production. It also allows continuous improvement just like in Agile methodologies, as each cycle ends with a retrospective. 
 
-- **Priority is decided before the cycle, not during it.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed, along with the acceptance the Product Owner will run during the cycle. The cycle's limited human capacity gives back the argument to say no that cheap code took away (see [Nobody can say no anymore](01-diagnosis.md#nobody-can-say-no-anymore)).
-- **During the cycle, nobody reopens the priority question.** The maps are restricted to the cycle's scope, and participants pick their topics freely inside it. The map tools are not prioritization tools.
-- **The cycle ends with a cooldown**, whose length the team chooses: one day in a two-week cycle, for instance. With agents, everything moves too fast, and the cooldown gives people room to breathe. Nobody starts a new block. Each person explores related topics of their choice. A developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests and do not generate the next V0 before the scope decision. What the cooldown teaches feeds that decision.
+A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
+
+Each cycle starts with a V0 of its scope, which the team then refines block by block until it is understood and validated. 
+
+- **Priority is decided before the cycle.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed, along with the acceptance the Product Owner will run during the cycle. The cycle's limited human capacity gives back the argument to say "no" that cheap code took away.
+- **Every cycle begins with a framing and a v0.** The framing clarifies the initial understanding and assumptions, while the v0 is the first draft of the cycle's scope, generated based on that understanding.
+- **The progress is monitored via a functional and a technical map.** Two maps of the scope are generated at the start of the cycle and continuously updated as understanding progresses.
+- **During the cycle, all tasks share the same priority.** Priorities decide what goes into the next cycle and what doesn't. It does not mandate the order in which features are implemented within the cycle. Participants pick their topics freely inside it.
+- **An urgent matter that cannot wait for the next cycle is taken immediately**.
 - **The end of the cycle is a meeting point.** It brings a review of what was understood and validated, the results of the previous cycle's [acceptance](#acceptance), a retrospective on the way of working, and the next scope decision.
-- An urgent matter that cannot wait for the next cycle goes through the same arbitration, explicitly, and its effect on the scope stays visible in the forecast.
+- **A cooldown period after each cycle.** Its length is chosen by the team: one day in a two-week cycle, for instance. With agents, everything moves too fast, and the cooldown gives people room to breathe. Each person explores related topics of their choice. For example, a developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests and do not generate the next draft before the scope decision. What the cooldown teaches feeds that decision. The cooldown is not the right moment to fix bugs. 
+
+## Framing
+
+Clients often arrive with a detailed requirements document, sometimes AI-generated and barely proofread. It is **good raw material**, but it contains useless details, ambiguities, unverified assumptions and sometimes wrong directions. Treating it as a fixed truth would reproduce some of the waterfall's flaws. Others arrive with a vague brief that says little about the solution.
+
+Before starting a project, it is important to clarify the initial understanding and assumptions with the client and the team. This ensures that everyone is aligned on the goals, constraints, and open choices that will guide the first V0 generation.
+
+- **Inputs:** requirements document or brief, known business goals, initial constraints.
+- **Work:** the product engineer and the developer each hold a conversation with an agent, whoever leads it, to understand the project and sketch its main directions: actors, main rules, ambiguities and the **solution choices the brief leaves open** on the business side; architecture and main risks on the technical side. Nothing is frozen before seeing the product. They compare their conclusions, and optionally ask the Product Owner to fix any major conflicts or uncertainties.
+- **Output:** functional and technical assumptions sufficient to start generation, with their uncertainties, and the open choices the V0 must not settle alone.
+
+This phase routinely takes half a day and ends with a 1-hour meeting between the product engineer, the developer, and the Product Owner. 
+
+This phase does not aim to get a precise description of all requirements or the final solution. Just like Lean Startup, the Product Atlas postpones decisions until there is enough evidence and understanding to make them reliably. So the initial requirements or brief are considered good enough to start the project, even if they are incomplete or partially incorrect.
 
 ## V0 generation
 
-At the start of each cycle, one or more agents broadly implement its scope. This work probably takes a long time but needs no human presence, so it can run overnight. It produces:
+At the start of each cycle, one or more agents broadly implement its scope based on the framing. This work probably takes a long time but needs no human presence, so it can run overnight. It produces:
 
-- a first explorable application, not presumed production-ready;
-- **several variants** where the brief leaves the solution open, so that the V0 does not anchor the discussion on the agent's first choice;
-- a **V0 of both comprehension maps** for that scope: every file tagged functionally and technically, every known element **initially marked as uncertain and unvalidated**;
-- questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies);
-- a first set of tests whose expectations do not yet count as human validation.
+- A first explorable application, not presumed production-ready;
+- A first set of tests whose expectations do not yet count as human validation.
+- A list of questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies);
+- Both comprehension maps for that scope: every file tagged functionally and technically, every known element initially marked as uncertain and unvalidated;
+- Ideally, several variants where the brief leaves the solution open, so that the V0 does not anchor the discussion on the agent's first choice;
 
 The goal is to get a **discussion surface** early and a more concrete view of the project's difficulties.
+
+V0 shouldn't be high-fidelity or polished; its purpose is to provide a concrete basis for discussion and exploration rather than a finished product. Yet, it should cover the entire scope of the cycle sufficiently to allow meaningful comprehension and feedback.
 
 ## Comprehension work, block by block
 
 Within the cycle's scope, each participant works on their own map, one block at a time. The product engineer and the developer do not wait for each other.
 
-**Choosing a block.** Each participant picks their next block **primarily by uncertainty, structural risk and dependencies**, not only by what is easy to code. They first look at the blocks that drifted since their validation (see [Two maps, one repository](05-comprehension-map.md#two-maps-one-repository)), then at blockers and expected interventions (see [Coordination](06-coordination.md)), to pick work that is actually accessible, or an action that unblocks others.
-
-**Explore or plan.** While a block is still exploratory, the agent changes it and humans look afterwards. Once the block is meant to last, the agent first submits a plan (decisions, assumptions, impacted blocks), reviewed in a decision window; the comprehension diff is then checked against it.
+**Choosing a block.** Each participant picks their next block primarily by uncertainty, structural risk and dependencies. They should also look at the blocks that drifted since their validation (see [Two maps, one repository](05-comprehension-map.md#two-maps-one-repository)), then at blockers and expected interventions (see [Coordination](06-coordination.md)), to pick work that is actually accessible, or an action that unblocks others.
 
 **Working on a block of the functional map** (a feature or a journey):
 
-1. The product engineer and the Product Owner explore the V0 and confront its behavior with the real need, in sessions held during their decision windows and opened by a re-entry briefing (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
-2. They question implicit choices, edge cases, journeys, ergonomics, value and alternatives.
-3. The agent modifies the application, the relevant documentation, the proposed tests and the tags.
+1. The product engineer explores the block thoroughly and confronts its behavior with the real need.
+2. For important or uncertain blocks, they invite the Product Owner to "pair-review" with them.
+3. They test and question implicit choices, edge cases, journeys, ergonomics, value and alternatives. They can use agents to assist them (e.g. simulate user scenario on a browser). 
+4. When they detect alignment problems:
+   - For quick fixes, they ask the agent to implement them immediately.
+   - For more complex issues, they document the problem and plan a more thorough resolution in a written report.
+6. They pass the report to the agent to let them modify the application, the relevant documentation, the proposed tests and the functional map. 
+7. Once the agent has implemented the changes, the product engineer reviews them to ensure they align with the report and the intended behavior of the block.
 
 **Working on a block of the technical map** (a module or a component):
 
 1. The developer and their agents examine the architecture, performance, security and maintainability of the block.
-2. The agent modifies the code, the technical documentation, the tests and the tags.
+2. When they detect an alignment problem or a deviation from the intended architecture or quality standards:
+   - For quick fixes, they ask the agent to implement them immediately.
+   - For more complex issues, they document the problem and plan a more thorough resolution in a written report.
+3. They pass the report to the agent to let them modify the code, the technical documentation, the tests and the technical map.
+4. Once the agent has implemented the changes, the developer reviews them to ensure they align with the report and the intended architecture and quality standards.
 
 **Closing a block**, on either map:
 
-- Humans review a **comprehension diff**: changed assumptions, proposed decisions, affected tests, dependencies and impacted validations, including blocks of the other map.
-- Explicit validations of the block are recorded; a decision can also send it back to "uncertain / to revisit".
-- Decisions, evidence and tags are committed; pending requests are updated; time spent is logged and remaining effort re-estimated if needed (see [Progress and forecasting](07-progress-and-forecasting.md)).
+- Once humans are confident with a block, they record the alignment of the block with the requirements and constraints.
+- Time spent is logged and remaining effort re-estimated if needed (see [Progress and forecasting](07-progress-and-forecasting.md)).
+- This status change is recorded in the code repository.
 - The maps, indicators and forecast are regenerated from the repository, without any ceremony.
+- A decision can also send it back to "uncertain / to revisit".
 
 A block is never done once and for all: the other role's work can make it drift, and the drift brings it back to its owner's attention. The cycle ends on what was understood and validated, not on a promised increment.
+
+A section of the software is considered ready when both roles have reviewed and validated it.
 
 ### Experiments and outside expertise
 
@@ -107,7 +131,7 @@ Once comprehension is stable enough, the team decides whether the V0 is a mainta
 ## Steering loop
 
 ```text
-intake (once)
+framing (once)
   → cycle scope
   → V0 of the scope and its maps
   → regenerated maps + drift of each block since its validation
