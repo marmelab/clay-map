@@ -6,7 +6,7 @@
 > - **Framing and V0:** a short framing sets assumptions and open choices, then agents generate a first draft of the whole scope, with a functional map and a technical map.
 > - **Alignment:** for the rest of the cycle, which is most of its duration, the product engineer and the developer each refine the V0 zone by zone on their own map, without waiting for each other, at a review depth proportional to the cost of an error.
 > - **Validation:** a zone is validated on evidence (reviewed tests, recorded decisions, adversarial pass), not on confidence. A feature is ready when it is validated on both maps.
-> - **Acceptance:** the client accepts each cycle's ready features as a batch during the next cycle. Gaps return to the next scope decision.
+> - **Acceptance:** the client accepts each cycle's ready features, and the business decisions made without them, as a batch during the next cycle. The Product Owner never blocks the build. Gaps return to the next scope decision.
 > - **Users and production:** user testing happens when enough hypotheses are waiting, and deployment is not continuous.
 >
 > A cycle ends on what was understood and validated, not on a promised increment.
@@ -97,13 +97,13 @@ What differs is the entry point and the questions asked:
 | **Challenges** | Implicit choices, edge cases, journeys, ergonomics, value, compliance, alternatives, generated documentation | Architecture, performance, security, maintainability, test coverage, complexity, technical debt |
 | **Agents can help by** | Simulating a user scenario in a browser | Exploiting a spotted vulnerability |
 
-For important or uncertain zones, the product engineer invites the Product Owner to review the zone with them.
+**Business decisions.** The product engineer settles a business question alone when the answer follows from a source: the brief, the framing, an earlier decision or a user test. Otherwise, they ask the Product Owner and move on to other zones while waiting. The Product Owner never blocks the build: if the answer has not come by [stabilization](#converging), the product engineer decides provisionally and flags the decision for [acceptance](#acceptance).
 
 ## Validating a zone
 
 Feeling confident is not enough: a tired person validates without understanding, and that validation looks just like a real one. Validating a zone requires evidence, in proportion to its review depth:
 
-- **Tests:** the map owner reviews the zone's behavior tests and confirms they check the right expectations. Tests that express a business rule are confirmed by the Product Owner (see [Human controls](08-knowledge-capital-and-safeguards.md#human-controls)).
+- **Tests:** the map owner reviews the zone's behavior tests and confirms they check the right expectations. Tests that express a business rule are linked to the decision behind that rule (see [Human controls](08-knowledge-capital-and-safeguards.md#human-controls)).
 - **Decisions:** the choices made in the zone and the questions still open are recorded.
 - **Adversarial pass:** an adversarial agent has hunted for inconsistencies, regressions and hidden impacts. Each finding is fixed or explicitly accepted.
 
@@ -154,7 +154,9 @@ Acceptance:          [ batch 1 ][ batch 2 ][ batch 3 ]
 
 The Product Owner leads the acceptance and involves whoever it requires: internal testers, stakeholders, management.
 
-Accepted features are marked ready for production. The others are marked with a **comprehension gap**: the zones concerned go back to "uncertain / to revisit", with the gap explained, and enter the next scope decision like any other topic.
+The batch also lists the business decisions the product engineer made without the Product Owner, provisional ones first. The Product Owner reviews them along with the features and can overturn any of them.
+
+Accepted features are marked ready for production. Rejected features and overturned decisions are marked with a **comprehension gap**: the zones concerned go back to "uncertain / to revisit", with the gap explained, and enter the next scope decision like any other topic.
 
 The product engineer and the developer see the acceptance results arrive at the end of the batch. Nothing reaches them during their cycle.
 

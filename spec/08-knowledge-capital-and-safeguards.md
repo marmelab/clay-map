@@ -10,7 +10,7 @@
 
 ## Human controls
 
-- **No test change without explicit validation by the product engineer.** If the business meaning changes, the Product Owner decides.
+- **No test change without explicit validation by the product engineer.** If the business meaning changes, the product engineer records the decision, and the Product Owner reviews it at [acceptance](04-process.md#acceptance) (see [Business decisions](04-process.md#alignment-work-zone-by-zone)).
 - The **developer validates** architectural decisions and important technical guarantees.
 - **Regular checks** and **ad-hoc alerts** coexist; no agent should be able to silently pass off a significant change as a simple adjustment.
 - Adversarial agents can reduce the review load without eliminating it.

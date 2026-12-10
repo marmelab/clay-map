@@ -33,7 +33,7 @@ These examples illustrate the responsibilities described in [Roles](03-roles.md)
 
 | Active role | "I'm blocked by others" | "Others are waiting on me" |
 | --- | --- | --- |
-| Product Owner | Waiting for a demo from the product engineer, a feasibility study from the developer, or user feedback in order to decide | Run the acceptance of the previous cycle, clarify a business rule, settle an edge case, grant access to users, approve a behavior or a business change in a test |
+| Product Owner | Waiting for a demo from the product engineer, a feasibility study from the developer, or user feedback in order to decide | Run the acceptance of the previous cycle, clarify a business rule, settle an edge case, grant access to users, review the business decisions made without them |
 | Product engineer | Waiting for a business decision from the PO, a technical conclusion from the developer, or evidence needed for a review | Prepare an explorable journey and a comprehension diff, phrase a decidable question, coordinate a review, explicitly validate a test change |
 | Developer | Waiting for a rule to be clarified, a reference scenario from the product engineer, an access or an external decision | Review an architecture, resolve a technical uncertainty, provide an experiment or evidence, validate an important technical conclusion |
 

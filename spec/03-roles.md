@@ -11,8 +11,8 @@ Holds business knowledge, needs, constraints and functional dependencies, and ca
 - Talk to end users to gather feedback and understand their needs.
 - Decide on expected behavior, trade-offs and priorities.
 - Decide the scope of each [cycle](04-process.md#comprehension-cycles) with the product engineer.
-- Validate behavior changes and the tests that express business rules.
-- Lead the [acceptance](04-process.md#acceptance) of each cycle's features during the next cycle, with internal testers, stakeholders or management as needed, and report comprehension gaps.
+- Answer the business questions the product engineer cannot settle alone.
+- Lead the [acceptance](04-process.md#acceptance) of each cycle's features, and of the business decisions made without them, during the next cycle, with internal testers, stakeholders or management as needed. Report comprehension gaps and overturn decisions when needed.
 
 ## Product engineer — provider side
 
@@ -25,6 +25,7 @@ Owns the functional side of the software and drives agents to build and transfor
 - Explore journeys, ergonomics, design, edge cases, accessibility, compliance, missing or useless features; propose improvements.
 - Propose each cycle's scope based on risks and uncertainties, and confront it with business dependencies and priorities alongside the Product Owner.
 - Validate that features and documentation match the cycle scope.
+- Settle business questions when the answer follows from a source (brief, framing, earlier decision, user test); ask the Product Owner otherwise, without blocking the build (see [Business decisions](04-process.md#alignment-work-zone-by-zone)).
 - Maintain the [functional map](05-comprehension-map.md) without waiting for the developer; oversee updates to the map, decisions and tests, and explicitly validate every change to tests.
 - Prepare human decisions so they don't require reading tons of Markdown.
 
