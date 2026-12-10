@@ -42,7 +42,7 @@ Humans see decision-oriented summaries first:
 - **Re-entry briefings.** When a person comes back to a topic, an agent prepares a short briefing: where we were, what changed since, what is expected from them. Agents bear the cost of restoring context.
 - **Attention budgets.** Each person has a cap on topics in progress and on requests per window. Once it is reached, agents stop producing items to validate for that person and work elsewhere, or the excess becomes visible as a bottleneck in the [forecast](07-progress-and-forecasting.md).
 - **Protected focus blocks.** People can block uninterrupted time. These blocks appear as unavailability in the map and are respected by agents and humans alike.
-- **Pull-based coordination views.** The "others are waiting on me" view is consulted during decision windows; it does not push continuous notifications (see [Coordination](06-coordination.md)).
+- **Pull-based coordination views.** The "what others expect from me" view is consulted during decision windows; it does not push continuous notifications (see [Input requests](06-coordination.md#input-requests)).
 - **Measuring fragmentation.** Requests received, topic switches, urgent interruptions and overflowing windows are recorded alongside the [lightweight time logging](07-progress-and-forecasting.md#lightweight-time-logging). They are a team health indicator, never an individual productivity measure.
 
 Remaining questions: see [Open questions — Attention management](10-open-questions.md#attention-management).

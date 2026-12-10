@@ -37,7 +37,7 @@ The map measures how far comprehension has progressed. Each zone has two dimensi
 - **status**: how far its owner understands and vouches for the zone (see [Statuses](#statuses)). The maps above show it as color.
 - **review depth**: light, standard or deep, depending on the cost of an error (see [Review depth](04-process.md#review-depth)). The review depth is the zone's estimated comprehension effort, on a deliberately coarse scale: a deep zone takes more of its owner's time than a light one. The maps above show it as tile size.
 
-Around them, the map adds the links between zones (dependencies, drift since validation), blockers and input requests (see [Coordination](06-coordination.md)), and the remaining and spent comprehension effort (see [Progress and forecasting](07-progress-and-forecasting.md)).
+Around them, the map adds the links between zones (dependencies, drift since validation), open input requests (see [Input requests](06-coordination.md#input-requests)), and the remaining and spent comprehension effort (see [Progress and forecasting](07-progress-and-forecasting.md)).
 
 The map is not a specification. A zone holds none of what a user story usually holds: no persona, problem, solution, constraints or acceptance tests. Specs live in the repository, committed with the code they describe, in whatever format the team prefers, and tagged like any other file. A team can build an application with Product Atlas without ever writing a user story.
 
@@ -57,11 +57,12 @@ Both maps use the same statuses:
 
 Both maps are views of the same repository, and **Git is what synchronizes them**. Every intervention, by a human or by an agent acting for them, lands as a commit.
 
-- **The technical map needs no tags**: its tree is the tree of directories and files.
+- **The technical map needs almost no tags**: its tree is the tree of directories and files. Only a file stored outside the directory of its zone needs a tag giving that directory, for instance `// @technicalMap src/domain/approval` for a question about the approval code kept in `docs/questions`.
 - **Every file carries a functional tag**: which feature or journey it serves. Code, tests, docs, decisions, questions and assumptions are all tagged. The tag is a path in the functional tree, written as a comment in the file, for instance `// @functionalMap approveLeave.twoStepApproval`. Each segment is a level of the hierarchy, so the tags alone are enough to build the tree of zones.
 - **Statuses are recorded the same way**, as a word after the tag: `underReview` or `validated`. A file without a status is *to validate*. The comment states neither who validated nor when: the commit that adds it already records the author and the date. The agent commits in the name of the person who validated, outside specialists included, so the author is always a human.
 - **Review depths too**, with a dedicated tag giving the depth of the file's zone on each map, for instance `// @reviewDepth functional:standard technical:deep`. When the files of a zone disagree, the deepest wins, so a single critical file is enough to raise the whole zone.
 - **Dependencies between zones are computed from the code**: if a zone relies on code that belongs to another zone, the map links the two. Some dependencies do not show in the code, for instance two features reading the same data. The agent spots them, or a participant points them out, and they are declared with a tag, for instance `// @dependsOn approveLeave.twoStepApproval`.
+- **Input requests are tagged too**: a question waiting for someone's answer names that person, for instance `// @waitingFor Product Owner: Jane Doe` (see [Input requests](06-coordination.md#input-requests)).
 - **A script or an agent regenerates both maps** from any state of the repository: the technical map from the file tree, the functional map from the tags, the statuses and review depths of both from the other tags, and the links between zones from the dependencies. It takes a few seconds.
 
 For example, the header of a file in the two-step approval zone, after both its owners validated it:
@@ -105,19 +106,23 @@ For instance, the developer validated the approval workflow component; since the
 
 Functional drift looks only at the behavior tests and business rules tagged on the zone, since a functional validation holds as long as the behavior holds (see [Converging](04-process.md#converging)). A refactoring makes the technical map drift, not the functional one.
 
-The two maps share the dependency graph and the validation states. A file tagged with a feature links the two: changing it can call into question both the technical validation of its component and the functional validation of its feature (see [Dependencies and propagation](06-coordination.md#dependencies-and-propagation)).
+A file tagged with a feature links the two maps: changing it can call into question both the technical validation of its component and the functional validation of its feature.
 
-> **How Git computes the drift.** The commit that added a validation comment marks the validated state; `git blame` or `git log -S` finds it. The drift of a zone is the diff between that commit and the current state, restricted to the files of the zone: the files carrying its tag on the functional map, the files of its directory on the technical map. The lines of the map tags themselves are ignored, so that changing a status on one map does not make the other drift. Changed lines over the size of the zone give the percentage; the authors and messages of the commits in between say who changed it and why. A file that joined the zone after its validation has no validation comment, which is how it shows as unvalidated.
+**A change can also affect zones it does not touch**, through [dependencies](#built-from-the-repository). For instance, the balance calculation relies on the holiday calendar: if the calendar changes, the calculation can become wrong without any of its files changing. Its drift stays at zero, so the map flags the zone separately, with the change that may affect it. As with drift, the functional map reacts only to changes in behavior.
+
+A drift or a flag never cancels a validation. The owner reads what changed, then keeps the validation or sends the zone back to *to validate*. Dependencies do not impose an order of work either: a zone can be validated before the zones it relies on.
+
+> **How Git computes the drift.** The commit that added a validation comment marks the validated state; `git blame` or `git log -S` finds it. The drift of a zone is the diff between that commit and the current state, restricted to the files of the zone: the files carrying its tag on the functional map, the files of its directory, or tagged with it, on the technical map. The lines of the map tags themselves are ignored, so that changing a status on one map does not make the other drift. Changed lines over the size of the zone give the percentage; the authors and messages of the commits in between say who changed it and why. A file that joined the zone after its validation has no validation comment, which is how it shows as unvalidated.
 
 ## Visualization
 
-The method does not impose the form of the maps, nor the tool that builds and hosts them. What it requires is the data behind them: tags, statuses, review depths, drift, dependencies. Any rendering that makes this data readable will do.
+The method does not impose the form of the maps, nor the tool that builds and hosts them. What it requires is the data behind them: tags, statuses, review depths, drift, dependencies, input requests. Any rendering that makes this data readable will do.
 
 > **Proposal — interactive treemap.** One possible rendering, the one used in the pictures above.
 
 - **One tile per zone**, nested along the hierarchy of the map: journeys and features on the functional map, directories on the technical map.
 - **Tile area from the review depth**, which is the zone's estimated comprehension effort, not from lines of code or generation cost.
-- **Color for the status**, and hatching for a zone with an open blocker (see [Coordination](06-coordination.md)).
-- **Drift on validated tiles**: each one shows how much it changed since its validation, and on demand who changed it and why. A validated tile with no drift stays quiet.
+- **Color for the status**, and hatching for a zone with an open input request (see [Input requests](06-coordination.md#input-requests)).
+- **Drift on validated tiles**: each one shows how much it changed since its validation, and on demand who changed it and why. A validated tile with no drift and no flag stays quiet.
 - **Dependencies on selection**: selecting a tile highlights the zones it depends on and those that depend on it, which shows the blast radius of a change. Direct dependencies stand out, indirect ones fade with graph distance.
 - **Projection on the other map**: from a tile, see the zones of the other map that share its files.

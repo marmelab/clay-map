@@ -15,7 +15,7 @@ The method is still being designed: it is not final yet.
 3. [Roles and responsibilities](spec/03-roles.md) — Product Owner, product engineer, developer, agents, outside specialists, end users
 4. [Process](spec/04-process.md) — from framing to consolidation, time-boxed cycles, zone-by-zone comprehension work with experiments and outside expertise, planned user testing, acceptance one cycle behind, deployment, steering loop
 5. [Comprehension map](spec/05-comprehension-map.md) — the core of the method: two maps, one repository, and their visualization
-6. [Coordination and blockers](spec/06-coordination.md) — input requests, per-role views, propagation
+6. [Coordination](spec/06-coordination.md) — no reviews, input requests, who is waiting for whom
 7. [Progress and forecasting](spec/07-progress-and-forecasting.md) — remaining effort, time spent, burndown/burnup, completion date
 8. [Knowledge capital and safeguards](spec/08-knowledge-capital-and-safeguards.md) — durable artifacts, human controls and attention economics
 9. [Comparison with classic methods](spec/09-comparison.md)

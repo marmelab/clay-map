@@ -1,84 +1,57 @@
-# 6. Coordination and blockers
+# 6. Coordination
 
-The map takes over the backlog's coordination function. It makes blockers, blocking dependencies and input requests between participants visible. The code repository serves as the central source of truth for the project's state and progress.
+The map takes over the backlog's coordination function. It shows what each person needs from the others through input requests. The code repository serves as the central source of truth for the project's state and progress.
 
 ## No Reviews, No Pull Requests
 
-Although the core coordination channel is the code itself, the Product Engineer and the developer do not seek approval of the other party for their changes. They push their changes directly once they're confident that it improves the alignment of the zone they're working on. 
+Although the core coordination channel is the code itself, the Product Engineer and the developer do not seek approval of the other party for their changes. They push their changes directly once they're confident that it improves the alignment of the zone they're working on.
 
 They may require a second opinion on complex or uncertain changes, or decisions that have significant impact on the project. In this case, they can call outside specialists to assist them.
 
 So the git workflow is more akin to trunk-based development, where changes are integrated directly into the main branch, than to a traditional pull request-based workflow.
 
-## Two views per role
+## Input requests
 
-Each participant identifies themselves as a person with an active role — Product Owner, product engineer or developer — and has two complementary views over the same data:
+The maps show each owner the state of their own zones. They do not show what one person needs from another: a business rule, an access, a specialist's opinion. **Input requests** do.
 
-- **"I'm blocked by others"**: elements they want to move forward on but where a specific action is prevented; the cause, the expected counterpart, the required intervention and the condition to resume are visible.
-- **"Others are waiting on me"**: questions, decisions, reviews, accesses or validations they are responsible for, with the people and features waiting, and the direct or indirect impact of their intervention.
+An input request is a question file, tagged on its zone like any other, with one more tag naming the person expected to answer. For example, the product engineer reviews leave cancellation and cannot tell whether an employee may cancel a leave that is already approved. The brief does not say, so they tell their agent to ask the Product Owner. The agent writes this file and pushes it right away, so that everyone can see it:
 
-Assignment rules:
+```md
+<!-- in docs/questions/cancel-approved-leave.md -->
+<!-- @functionalMap requestLeave.cancellation -->
+<!-- @waitingFor Product Owner: Jane Doe -->
 
-- A role routes a request; an **identified person** owns it.
-- If the owner is not known yet, the request remains visible as "to be assigned".
-- A request addressed to a silo, a supplier, an outside specialist or end users includes a contact or an internal relay.
-- A person holding several roles can check each of them or a consolidated view, without duplicating requests.
-- The views are **pull-based**: people consult them during their decision windows. Only explicitly urgent requests interrupt (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).
-
-The views show what awaits whom; they are not a messaging channel. The method adds no communication tool: people settle requests by talking to each other.
-
-## Examples of expected interventions
-
-These examples illustrate the responsibilities described in [Roles](03-roles.md); they do not make every role mandatory on every topic.
-
-| Active role | "I'm blocked by others" | "Others are waiting on me" |
-| --- | --- | --- |
-| Product Owner | Waiting for a demo from the product engineer, a feasibility study from the developer, or user feedback in order to decide | Run the acceptance of the previous cycle, clarify a business rule, settle an edge case, grant access to users, review the business decisions made without them |
-| Product engineer | Waiting for a business decision from the PO, a technical conclusion from the developer, or evidence needed for a review | Prepare an explorable journey and a comprehension diff, phrase a decidable question, coordinate a review, explicitly validate a test change |
-| Developer | Waiting for a rule to be clarified, a reference scenario from the product engineer, an access or an external decision | Review an architecture, resolve a technical uncertainty, provide an experiment or evidence, validate an important technical conclusion |
-
-## Input request record
-
-> **Proposal to be tested.**
-
-Each request is attached to the map, with a stable identifier and:
-
-- **the element and the prevented action**, the dimension involved (functional, technical, validation, access, etc.) and the concrete reason;
-- **the requester and the blocked participants**, the role solicited, the person responsible for the answer and any contributors;
-- **the expected intervention**, phrased as a verifiable action, with links to the question, decision, test or evidence;
-- **the release condition**, and the person entitled to confirm it is met;
-- **the state**, the opening date, the last update and, if useful, a desired or announced date with its reliability;
-- **the dependencies involved and their impacts**: direct blocker, indirect chain, elements still accessible despite the blocker;
-- **the history** of answers, owner changes, resolutions, cancellations and reopenings.
-
-A single request shared by several features remains one request linked to several elements. The map derives intervention lists from these relations: it does not create a second, independent backlog to maintain.
-
-## Coordination states
-
-> **Proposal to be tested**, distinct from comprehension states.
-
-```text
-open / to be assigned
-  → assigned, awaiting input
-  → in progress
-  → answer provided, to be reviewed
-  → released
+Can an employee cancel a leave that is already approved?
+The brief doesn't say. The V0 allows it until the first day of the leave.
 ```
 
-A request can also become **obsolete** (with an explicit reason, e.g. the need was withdrawn) or be **reopened** if its condition is no longer met.
+The product engineer moves on to another zone. The Product Owner finds the question at their next decision window and answers it. The agent adds the answer to the file and removes the `@waitingFor` tag: the request is closed, and the file stays in the repository as the record of the decision. The product engineer can now validate the zone.
 
-- "Answer provided" is not enough to release a blocker: the requester or the entitled validator checks the resume condition.
-- An agent can prepare the answer and propose an update; it does not grant human validation in place of the PO, the product engineer or the developer.
-- A released request does not automatically make the feature validated.
+### Who is waiting for whom
 
-**A blocker is a coordination state layered on top of the comprehension dimensions.** A feature can be business-validated, still technically uncertain, and awaiting a technical review. The map states precisely what is prevented; it avoids making the whole feature unavailable when another exploration can continue.
+Nobody maintains a list of requests. It is generated from the `@waitingFor` tags, like the maps, and gives each person two views:
 
-## Dependencies and propagation
+- **What I'm waiting for**: my open requests, who should answer each one, and which zones I can't validate until then.
+- **What others expect from me**: the open requests addressed to me, who is waiting, which zones can't be validated until I answer, and which features can't be [ready](04-process.md#ready-state) as a result.
 
-- A dependency is not always blocking. Each relation states **which prerequisite is needed for which action or validation**.
-- If A depends on B, the interface shows both directions: "A waits for B" and "B holds A back". It shows the root cause and indirect chains with the fading highlight of the [map](05-comprehension-map.md#visualization), plus a readable list of impacts.
-- A resolution triggers a recomputation of induced blockers; a change can conversely reopen a request or flag a validated zone, whose owner then keeps the validation or sends the zone back to *to validate*.
-- Propagation flags potentially affected elements, without blindly invalidating every neighbor in the graph. Final validation remains human.
-- Waiting cycles and requests without an owner are visible so they can be arbitrated.
+The method does not impose the form of these views. Nobody has to open the repository to use them, the Product Owner in particular: they read the questions on a page or through their agent, which commits their answers.
 
-Still to be designed: see [Open questions — Blocker workflow](10-open-questions.md#blocker-workflow).
+### Alone or together
+
+Requests are settled in one of two ways, and each person is free to choose:
+
+- **Alone, without a meeting.** Each person goes through the questions waiting for them when they have time, during a decision window, and answers them one by one. This protects deep work, and suits questions with a short answer.
+- **Together, in a meeting.** Anyone can book a meeting with another person to go through all the questions pending between them, in both directions. Talking is more productive than writing as soon as a question needs context, examples or a debate, and one conversation often settles several questions at once.
+
+A meeting needs little preparation: the agent lists the pending questions, grouped by topic. It then records the answers in the question files, as it does for written ones. A question left unsettled stays open.
+
+Neither way is the default: a team that only writes to each other loses the benefit of direct collaboration, and a team that only meets loses its time for deep work. What the method avoids is the in-between: chat messages sent throughout the day, which interrupt like a meeting and are as slow as writing.
+
+### Rules
+
+- **A request holds back the validation of a zone, not a person.** Its author works on other zones while waiting. If the Product Owner has not answered by the end of the cycle, the product engineer decides provisionally (see [Business decisions](04-process.md#alignment-work-zone-by-zone)).
+- **A request names one person.** If nobody is identified yet, it shows as *to be assigned*. When the answer must come from outside the team, such as a supplier or an end user, the request names the team member who relays it.
+- **The answer comes from a human.** An agent can prepare it, not give it in place of the person named. If the answer is not enough, the author asks again.
+- **A request still unanswered comes up at the [checkpoint](04-process.md#checkpoint).** The team reassigns it, books a meeting, decides provisionally, or leaves the zone out of the next scope. Some requests cannot be decided provisionally, such as an access or a specialist's opinion on a deep zone: until they are answered, the zone stays out of the [acceptance](04-process.md#acceptance) batch.
+- **The agent points out circular waits.** For instance, the product engineer waits for a rule from the Product Owner, who waits for a cost estimate from the developer, who needs the rule to make it. Each person only sees their own requests, so the agent spots the loop and suggests a meeting between the three.
+- **The views do not notify anyone.** People read them during their decision windows or go through them in a meeting, booked outside [protected focus blocks](08-knowledge-capital-and-safeguards.md#mechanisms). Only explicitly urgent requests interrupt (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)).

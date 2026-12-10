@@ -86,7 +86,7 @@ Framing ends with a capacity check, once the V0 exists. Agents propose an order 
 
 Within the cycle's scope, each role works on its own map, one zone at a time. The product engineer and the developer do not wait for each other.
 
-**Choosing a zone.** Each role picks its next zone freely, guided by uncertainty, structural risk and dependencies. Starting with the foundations (data, authentication, infrastructure) usually pays off, since everything else rests on them. Each role also looks at the zones the other role changed since their validation (see [Validation and drift](05-comprehension-map.md#validation-and-drift)), then at blockers and expected interventions (see [Coordination](06-coordination.md)), to pick work that is actually accessible, or an action that unblocks others.
+**Choosing a zone.** Each role picks its next zone freely, guided by uncertainty, structural risk and dependencies. Starting with the foundations (data, authentication, infrastructure) usually pays off, since everything else rests on them. Each role also looks at the zones the other role changed since their validation (see [Validation and drift](05-comprehension-map.md#validation-and-drift)), then at open [input requests](06-coordination.md#input-requests), to pick a zone that isn't waiting for an answer, or to answer a request that others are waiting for.
 
 **Working on a zone.** Both roles follow the same steps:
 
@@ -145,7 +145,7 @@ The goal of a cycle is that its entire scope is ready, leaving no zone uncertain
 
 The checkpoint closes the cycle. The team looks at three things.
 
-**What is ready.** Ready features form the [acceptance](#acceptance) batch. Before the batch is frozen, an adversarial agent goes over it as a whole, hunting for what zone-by-zone work cannot see: interactions between features and inconsistencies across journeys. The other zones are not carried over automatically: they stay out of the batch, keep their state, and return to the next scope decision with their remaining effort. The team then decides whether to finish, rethink or drop them. This is the **circuit breaker**.
+**What is ready.** Ready features form the [acceptance](#acceptance) batch. Before the batch is frozen, an adversarial agent goes over it as a whole, hunting for what zone-by-zone work cannot see: interactions between features and inconsistencies across journeys. The other zones are not carried over automatically: they stay out of the batch, keep their state, and return to the next scope decision with their remaining effort. The team then decides whether to finish, rethink or drop them. This is the **circuit breaker**. The team also settles what to do with the [requests still unanswered](06-coordination.md#rules).
 
 **The previous batch.** The team reads the acceptance results: accepted features, minor fixes made along the way, comprehension gaps and overturned decisions.
 
@@ -173,7 +173,7 @@ The cooldown is not the right moment to fix bugs.
 Any participant can start an experiment or call in outside expertise when a zone needs it, without waiting for the end of the cycle.
 
 - **Disposable prototypes** test an architecture, a performance hypothesis, an integration or an interaction, for instance in a fork of the V0. Lessons are kept even when the experimental code is abandoned.
-- **Outside specialists** (UX designer, security expert, architect, accessibility or legal expert) are not part of the team. They are called on occasionally, on a precise issue. The request goes through the usual [input request](06-coordination.md#input-request-record) with a named person. Agents prepare a briefing so that the specialist's time goes to judgment, not to discovering the project.
+- **Outside specialists** (UX designer, security expert, architect, accessibility or legal expert) are not part of the team. They are called on occasionally, on a precise issue. The request goes through the usual [input request](06-coordination.md#input-requests) with a named person. Agents prepare a briefing so that the specialist's time goes to judgment, not to discovering the project.
 
 Their conclusions land in the repository like any other work: decisions, evidence, tests and tags. A specialist can validate a zone in their field. That validation is recorded on the zone and can be reopened like the others.
 

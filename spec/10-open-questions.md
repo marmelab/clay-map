@@ -82,9 +82,9 @@ Should the functional map show that a zone was tested with end users, for instan
 
 How to brief a specialist who does not know the project, within a short time budget? How much weight does their validation carry, and who confirms it is in their field? How to keep their contribution from becoming an unplanned bottleneck?
 
-## Blocker workflow
+## Unanswered requests
 
-Confirm the request schema, the proposed states, release conditions, assignment to a person, external relays, deadlines, delegation, and notification, escalation and reopening rules. How to distinguish informative dependencies from truly blocking prerequisites? How to detect and handle cycles and indirect blockers? What final vocabulary for the states?
+An [input request](06-coordination.md#rules) still unanswered at the end of the cycle comes up at the checkpoint. Is that soon enough, or do some requests need to be escalated during the cycle, for instance an access that holds back several zones? Who can reassign a request when the person named is absent?
 
 ## Progress measurement
 
@@ -112,7 +112,7 @@ Goal: check at once the usefulness of the map, the human workload and whether it
 
 - **Map element**: identifier, type, functional and technical classification, dependencies, uncertainties, validations and validation criteria, comprehension effort (reference and remaining per role), links to documentation and tests.
 - **Participants and roles.**
-- **Input request**: request for input and release condition.
+- **Input request**: question, zone, author, person expected to answer.
 - **Time log entry.**
 - **Scope version**, per cycle.
 - **Validation record**: zone, participant, repository state it applied to.
@@ -121,11 +121,11 @@ Goal: check at once the usefulness of the map, the human workload and whether it
 
 Every event takes place inside a cycle whose scope the PO and the product engineer chose at its start; both maps are restricted to that scope.
 
-1. **V0 map creation**: automatic tagging of every file of the cycle's V0 and generation of both maps, with every element in the uncertain state.
+1. **V0 map creation**: automatic tagging of every file of the cycle's V0 and generation of both maps, with every zone *to validate*.
 2. **Validation after a session**: business and technical validation of a feature after a session with the PO.
 3. **Cross-cutting rule change**: several validations called into question, with a comprehension diff.
-4. **Crossed wait**: the product engineer is waiting for a rule from the PO; the PO is waiting for a demo prepared by the product engineer. Check how it shows in both views, cycle detection and the decision needed.
-5. **Indirect dependency**: a study by the developer blocks a technical validation that holds back several features. Check the root cause, affected participants, actions still possible, and that only actually resolved blockers are released.
+4. **Circular wait**: the product engineer waits for a rule from the PO, who waits for a cost estimate from the developer, who needs the rule to make it. Check that each request shows in both views, that the agent spots the loop and suggests a meeting, and that the three can keep working on other zones in the meantime.
+5. **Request with a wide impact**: a technical zone that several features rest on waits for a specialist's opinion. Check that the specialist's view shows which features can't be ready until they answer, and that work continues on the other zones.
 6. **Time invested without validation**: a session consumes time and reveals a new uncertainty. Check that time spent increases without artificial burnup progress, and that remaining effort can increase.
 7. **Reopened achievement**: a cross-cutting rule changes. Check the review of affected validations, the reintroduced work and the explained change in the forecast.
 8. **Scope and capacity changes**: add a feature, remove a need and reduce the PO's availability. Check that the charts distinguish these effects from validations and that the new completion window reflects the bottleneck.
@@ -135,5 +135,5 @@ Every event takes place inside a cycle whose scope the PO and the product engine
 
 - A minimal model of the maps, of file tags and of input requests.
 - A prototype of the script that regenerates both maps and the drift of each zone from a Git state.
-- A mockup of the two views per role.
+- A mockup of the two views per person.
 - A worked numerical example of progress and forecasting.
