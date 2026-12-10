@@ -1,6 +1,14 @@
 # 6. Coordination and blockers
 
-The map takes over the backlog's coordination function. It makes blockers, blocking dependencies and input requests between participants visible.
+The map takes over the backlog's coordination function. It makes blockers, blocking dependencies and input requests between participants visible. The code repository serves as the central source of truth for the project's state and progress.
+
+## No Reviews, No Pull Requests
+
+Although the core coordination channel is the code itself, the Product Engineer and the developer do not seek approval of the other party for their changes. They push their changes directly once they're confident that it improves the alignment of the zone they're working on. 
+
+They may require a second opinion on complex or uncertain changes, alignment reports, or decisions that have significant impact on the project. In this case, they can call outside specialists to assist them.
+
+So the git workflow is more akin to trunk-based development, where changes are integrated directly into the main branch, than to a traditional pull request-based workflow.
 
 ## Two views per role
 

@@ -1,148 +1,182 @@
 # 4. Process
 
+> **TL;DR** — Agents draft the whole scope at once; humans spend the cycle understanding and validating it.
+>
+> - **Cycle:** work runs in fixed cycles of two or three weeks. Time is fixed, and the scope is sized to human capacity: it can shrink, never grow.
+> - **Framing and V0:** a short framing sets assumptions and open choices, then agents generate a first draft of the whole scope, with a functional map and a technical map.
+> - **Alignment:** for the rest of the cycle, which is most of its duration, the product engineer and the developer each refine the V0 zone by zone on their own map, without waiting for each other, at a review depth proportional to the cost of an error.
+> - **Validation:** a zone is validated on evidence (reviewed tests, recorded decisions, adversarial pass), not on confidence. A feature is ready when it is validated on both maps.
+> - **Acceptance:** the client accepts each cycle's ready features as a batch during the next cycle. Gaps return to the next scope decision.
+> - **Users and production:** user testing happens when enough hypotheses are waiting, and deployment is not continuous.
+>
+> A cycle ends on what was understood and validated, not on a promised increment.
+
 ## Comprehension cycles
 
-Work runs in **comprehension cycles** of two or three weeks (the team picks one length at the start of the project and keeps it). This rhythm sets how often the team agrees on a new draft, aligns it, holds a retrospective and meets as a whole. It fixes the ratio between meetings and production. It also allows continuous improvement just like in Agile methodologies, as each cycle ends with a retrospective. 
+Work runs in **comprehension cycles** of two or three weeks. The team picks one length at the start of the project and keeps it. The cycle sets the rhythm of drafts, alignment, retrospectives and team meetings, and so fixes the ratio between meetings and production. As in Agile methods, each cycle ends with a retrospective, which allows continuous improvement.
 
 A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
 
-Each cycle starts with a V0 of its scope, which the team then refines zone by zone until it is understood and validated. 
+Every cycle follows the same steps. The first four take a day or two at most; alignment work (step 5) takes up most of the cycle.
 
-- **Priority is decided before the cycle.** At the start of each cycle, the Product Owner and the product engineer, with the developer, choose the scope: which features, journeys and technical topics the cycle will cover. That is where business value, deadlines, budget and dependencies are weighed, along with the acceptance the Product Owner will run during the cycle. The cycle's limited human capacity gives back the argument to say "no" that cheap code took away.
-- **Every cycle begins with a framing and a v0.** The framing clarifies the initial understanding and assumptions, while the v0 is the first draft of the cycle's scope, generated based on that understanding.
-- **The progress is monitored via a functional and a technical map.** Two maps of the scope are generated at the start of the cycle and continuously updated as understanding progresses.
-- **During the cycle, all tasks share the same priority.** Priorities decide what goes into the next cycle and what doesn't. It does not mandate the order in which features are implemented within the cycle. Participants pick their topics freely inside it.
-- **An urgent matter that cannot wait for the next cycle is taken immediately**.
-- **The end of the cycle is a meeting point.** It brings a review of what was understood and validated, the results of the previous cycle's [acceptance](#acceptance), a retrospective on the way of working, and the next scope decision.
-- **A cooldown period after each cycle.** Its length is chosen by the team: one day in a two-week cycle, for instance. With agents, everything moves too fast, and the cooldown gives people room to breathe. Each person explores related topics of their choice. For example, a developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests and do not generate the next draft before the scope decision. What the cooldown teaches feeds that decision. The cooldown is not the right moment to fix bugs. 
+1. **Scope decision.** The Product Owner and the product engineer, with the developer, choose the features, journeys and technical topics the cycle will cover. They weigh business value, deadlines, budget and dependencies, along with the acceptance the Product Owner will run during the cycle. They also state what goes first if the scope must shrink.
+2. **[Framing](#framing).** The team clarifies its initial understanding, its assumptions and the choices left open.
+3. **[V0 generation](#v0-generation).** Agents produce a first draft of the whole scope, together with a functional map and a technical map of that scope. Both maps are updated continuously as understanding progresses.
+4. **Capacity check.** Each role estimates the comprehension effort of each zone at its [review depth](#review-depth) and compares the total with its available capacity in the cycle (see [Progress and forecasting](07-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand.
+5. **[Alignment work](#alignment-work-zone-by-zone).** This is the bulk of the cycle. Each role refines the V0 zone by zone, until each zone is understood and [validated](#validating-a-zone).
+6. **[Stabilization](#converging).** The last days of the cycle are reserved for closing zones.
+7. **Checkpoint.** At the end of the cycle, the team meets to review what was understood and validated, look at the results of the previous cycle's [acceptance](#acceptance), hold a retrospective on the way of working, and make the next scope decision.
+8. **Cooldown.** The team chooses its length, for instance one day in a two-week cycle. With agents, everything moves too fast, and the cooldown gives people room to breathe. Each person explores related topics of their choice: a developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests and do not generate the next draft before the scope decision, which the cooldown's lessons feed. The cooldown is not the right moment to fix bugs.
+
+Three rules hold throughout the cycle:
+
+- **Time is fixed, scope is variable.** The scope fits human capacity, not agent capacity. It can shrink during the cycle, never grow. The cycle's limited human capacity gives back the argument to say "no" that cheap code took away.
+- **All topics share the same priority.** Priorities decide what goes into the next cycle and what doesn't. They do not set the order of work within the cycle: participants pick their topics freely.
+- **An urgent matter that cannot wait for the next cycle is taken immediately.**
+
+Drift, acceptance gaps and user testing results send zones back to "uncertain / to revisit", and they re-enter this loop. Every scope or validation change stays recorded in history.
 
 ## Framing
 
-Clients often arrive with a detailed requirements document, sometimes AI-generated and barely proofread. It is **good raw material**, but it contains useless details, ambiguities, unverified assumptions and sometimes wrong directions. Treating it as a fixed truth would reproduce some of the waterfall's flaws. Others arrive with a vague brief that says little about the solution.
+Some clients arrive with a detailed requirements document, sometimes AI-generated and barely proofread. It is **good raw material**, but it contains useless details, ambiguities, unverified assumptions and sometimes wrong directions. Treating it as a fixed truth would reproduce some of the waterfall's flaws. Other clients arrive with a vague brief that says little about the solution.
 
-Before starting a project, it is important to clarify the initial understanding and assumptions with the client and the team. This ensures that everyone is aligned on the goals, constraints, and open choices that will guide the first V0 generation.
+Framing aligns the client and the team on the goals, constraints and open choices that will guide the V0 generation.
 
 - **Inputs:** requirements document or brief, known business goals, initial constraints.
-- **Work:** the product engineer and the developer each hold a conversation with an agent, whoever leads it, to understand the project and sketch its main directions: actors, main rules, ambiguities and the **solution choices the brief leaves open** on the business side; architecture and main risks on the technical side. Nothing is frozen before seeing the product. They compare their conclusions, and optionally ask the Product Owner to fix any major conflicts or uncertainties.
-- **Output:** functional and technical assumptions sufficient to start generation, with their uncertainties, and the open choices the V0 must not settle alone.
+- **Work:** the Product Owner, the product engineer and the developer meet to understand the project and sketch its main directions. On the business side: actors, main rules, ambiguities and the **solution choices the brief leaves open**. On the technical side: architecture and main risks. The Product Owner clarifies the context and makes an initial decision on any major uncertainty.
+- **Output:** functional and technical assumptions sufficient to start the V0 generation, with their uncertainties, and the open choices the V0 must not settle alone.
 
-This phase routinely takes half a day and ends with a 1-hour meeting between the product engineer, the developer, and the Product Owner. 
+Framing usually takes two to four hours. The Product Owner may skip the meeting when the inputs are clear enough, but their presence is recommended.
 
-This phase does not aim to get a precise description of all requirements or the final solution. Just like Lean Startup, the Product Atlas postpones decisions until there is enough evidence and understanding to make them reliably. So the initial requirements or brief are considered good enough to start the project, even if they are incomplete or partially incorrect.
+Framing does not aim at a precise description of all requirements or of the final solution. Like Lean Startup, Product Atlas postpones decisions until there is enough evidence and understanding to make them reliably. The initial requirements or brief are good enough to start, even if they are incomplete or partially incorrect.
 
 ## V0 generation
 
-At the start of each cycle, one or more agents broadly implement its scope based on the framing. This work probably takes a long time but needs no human presence, so it can run overnight. It produces:
+One or more agents broadly implement the cycle's scope based on the framing. This work takes a long time but needs no human presence, so it can run overnight. It produces:
 
-- A first explorable application, not presumed production-ready;
-- A first set of tests whose expectations do not yet count as human validation.
-- A list of questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies);
-- Both comprehension maps for that scope: every file tagged functionally and technically, every known element initially marked as uncertain and unvalidated;
-- Ideally, several variants where the brief leaves the solution open, so that the V0 does not anchor the discussion on the agent's first choice;
+- an explorable application, complete but not presumed production-ready;
+- a first set of automated tests, whose expectations do not yet count as human validation;
+- a list of questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies);
+- both comprehension maps for that scope, with every known element marked as uncertain and unvalidated;
+- a proposed review depth for each zone, which the map owner confirms or corrects;
+- ideally, several variants where the brief leaves the solution open, so that the V0 does not anchor the discussion on the agent's first choice.
 
-The goal is to get a **discussion surface** early and a more concrete view of the project's difficulties.
+The V0 is a concrete basis for discussion, not a finished product. It gives an early view of the project's difficulties. It does not need to be polished, but it must cover the whole scope of the cycle well enough to allow meaningful exploration and feedback. It is usually populated with fake data to simulate real scenarios.
 
-V0 shouldn't be high-fidelity or polished; its purpose is to provide a concrete basis for discussion and exploration rather than a finished product. Yet, it should cover the entire scope of the cycle sufficiently to allow meaningful comprehension and feedback.
+## Review depth
 
-## Comprehension work, zone by zone
+Nobody can read everything agents produce, so human attention goes where an error costs the most. Each zone carries a **review depth**, recorded on the map:
 
-Within the cycle's scope, each participant works on their own map, one zone at a time. The product engineer and the developer do not wait for each other.
+- **Light:** the zone has little consequence (styling, wording, internal tooling). The map owner reads an agent-prepared summary and the zone's behavior tests, checks the findings of an adversarial agent, and samples the result.
+- **Standard:** the map owner walks through every behavior of the zone (through the UI or through the code) and reviews its tests and decisions.
+- **Deep:** the zone touches data, money, permissions, security, infrastructure, an irreversible action or a large number of dependents. The map owner reviews it exhaustively, possibly with an outside specialist.
 
-**Choosing a zone.** Each participant picks their next zone primarily by uncertainty, structural risk and dependencies. They should also look at the zones that drifted since their validation (see [Two maps, one repository](05-comprehension-map.md#two-maps-one-repository)), then at blockers and expected interventions (see [Coordination](06-coordination.md)), to pick work that is actually accessible, or an action that unblocks others.
+Agents propose a depth at V0 generation, from the zone's criticality and the number of zones that depend on it. The map owner decides. A depth can be raised at any time, and lowered only with a recorded reason. The depth sets both the effort estimate and the evidence required to validate the zone.
 
-**Working on a zone of the functional map** (a feature or a journey):
+## Alignment work, zone by zone
 
-1. The product engineer explores the zone thoroughly and confronts its behavior with the real need.
-2. For important or uncertain zones, they invite the Product Owner to "pair-review" with them.
-3. They test and question implicit choices, edge cases, journeys, ergonomics, value and alternatives. They can use agents to assist them (e.g. simulate user scenario on a browser). 
-4. When they detect alignment problems:
-   - For quick fixes, they ask the agent to implement them immediately.
-   - For more complex issues, they document the problem and plan a more thorough resolution in a written report.
-6. They pass the report to the agent to let them modify the application, the relevant documentation, the proposed tests and the functional map. 
-7. Once the agent has implemented the changes, the product engineer reviews them to ensure they align with the report and the intended behavior of the zone.
+Within the cycle's scope, each role works on its own map, one zone at a time. The product engineer and the developer do not wait for each other.
 
-**Working on a zone of the technical map** (a module or a component):
+**Choosing a zone.** Each role picks its next zone primarily by uncertainty, structural risk and dependencies. It also looks at the zones that drifted since their validation (see [Two maps, one repository](05-comprehension-map.md#two-maps-one-repository)), then at blockers and expected interventions (see [Coordination](06-coordination.md)), to pick work that is actually accessible, or an action that unblocks others.
 
-1. The developer and their agents examine the architecture, performance, security and maintainability of the zone.
-2. When they detect an alignment problem or a deviation from the intended architecture or quality standards:
-   - For quick fixes, they ask the agent to implement them immediately.
-   - For more complex issues, they document the problem and plan a more thorough resolution in a written report.
-3. They pass the report to the agent to let them modify the code, the technical documentation, the tests and the technical map.
-4. Once the agent has implemented the changes, the developer reviews them to ensure they align with the report and the intended architecture and quality standards.
+**Working on a zone.** Both roles follow the same steps:
 
-**Closing a zone**, on either map:
+1. **Explore** the zone at its review depth.
+2. **Challenge** what the agent produced, with the help of agents if needed.
+3. **Fix** alignment problems. A quick fix is asked of the agent immediately. A more complex issue is documented in a written **alignment report**, which the agent uses to modify the application, the documentation, the tests and the map.
+4. **Review** the agent's changes against the report and the intended result.
 
-- Once humans are confident with a zone, they record the alignment of the zone with the requirements and constraints.
-- Time spent is logged and remaining effort re-estimated if needed (see [Progress and forecasting](07-progress-and-forecasting.md)).
-- This status change is recorded in the code repository.
-- The maps, indicators and forecast are regenerated from the repository, without any ceremony.
-- A decision can also send it back to "uncertain / to revisit".
+What differs is the entry point and the questions asked:
 
-A zone is never done once and for all: the other role's work can make it drift, and the drift brings it back to its owner's attention. The cycle ends on what was understood and validated, not on a promised increment.
+| | Product engineer | Developer |
+| --- | --- | --- |
+| **Zone** | A feature or a journey of the functional map | A module or a component of the technical map |
+| **Explores** | The user interface, like a real user, comparing each behavior with the actual need | The code: its structure, dependencies and behavior |
+| **Challenges** | Implicit choices, edge cases, journeys, ergonomics, value, compliance, alternatives, generated documentation | Architecture, performance, security, maintainability, test coverage, complexity, technical debt |
+| **Agents can help by** | Simulating a user scenario in a browser | Exploiting a spotted vulnerability |
 
-A section of the software is considered ready when both roles have reviewed and validated it.
+For important or uncertain zones, the product engineer invites the Product Owner to review the zone with them.
 
-### Experiments and outside expertise
+## Validating a zone
 
-Both happen **continuously**, on either map: any participant can start one when a zone needs it, without waiting for the end of the cycle.
+Feeling confident is not enough: a tired person validates without understanding, and that validation looks just like a real one. Validating a zone requires evidence, in proportion to its review depth:
+
+- **Tests:** the map owner reviews the zone's behavior tests and confirms they check the right expectations. Tests that express a business rule are confirmed by the Product Owner (see [Human controls](08-knowledge-capital-and-safeguards.md#human-controls)).
+- **Decisions:** the choices made in the zone and the questions still open are recorded.
+- **Adversarial pass:** an adversarial agent has hunted for inconsistencies, regressions and hidden impacts. Each finding is fixed or explicitly accepted.
+
+Once this evidence is gathered:
+
+- The map owner records the alignment of the zone with the requirements and constraints, with a reference to its evidence. A decision can also send the zone back to "uncertain / to revisit".
+- Time spent is logged, and the remaining effort is re-estimated if needed (see [Progress and forecasting](07-progress-and-forecasting.md)).
+- The status change is recorded in the code repository. The maps, indicators and forecast are regenerated from it, without any ceremony.
+
+A zone is never validated once and for all: the other role's work can make it drift, and the drift brings it back to its owner's attention. The cycle ends on what was understood and validated, not on a promised increment.
+
+> **Suggestion — explain-back.** Before validating a standard or deep zone, the map owner states, in their own words and without looking, what the zone does, its rules, its limits and its risks. An agent compares that account with the code, the tests and the decisions, and flags the gaps. A gap reopens the review on that point.
+
+## Converging
+
+Working out of sync has a risk: each fix on one map drifts zones on the other, and the cycle never settles. Two rules make the work converge.
+
+- **Drift tolerance.** A validated zone keeps its validation when its drift stays below a threshold and touches none of its behavior tests, business rules or deep-review files. Its owner acknowledges the change from an agent-prepared summary in their next decision window (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)). Above the threshold, the zone goes back to "uncertain / to revisit".
+- **Stabilization.** The last days of the cycle (for instance the last two days of a two-week cycle) are reserved for closing zones. Changes that would drift a zone validated by the other role are limited to fixing defects. Anything else is recorded and enters the next scope decision.
+
+## Ready state
+
+A feature is **ready** when it is validated on the functional map and the technical zones it rests on are validated too, each at its review depth and with the required evidence, and no validation has drifted beyond tolerance since. It is the "definition of done" of Product Atlas.
+
+Features become ready in no particular order, as a result of the functional and technical work combined. A zone can be validated without any change from the V0 if the agent's work was properly aligned. It can also be rebuilt from scratch, from the validated specifications, the map, the decisions and the behavior tests, if the code quality is insufficient or the architecture needs improvement.
+
+The goal of a cycle is that its entire scope is ready, leaving no zone uncertain or incomplete.
+
+**Circuit breaker.** A zone that is not ready at the checkpoint is not carried over automatically. It stays out of the acceptance batch, keeps its state and evidence on the maps, and returns to the next scope decision like any other topic, with its remaining effort. The team then decides whether to finish it, rethink it or drop it. Repeated overflows are a topic for the retrospective: the scope was too large for the cycle's human capacity, or the review depths were misjudged.
+
+## Experiments and outside expertise
+
+Any participant can start an experiment or call in outside expertise when a zone needs it, without waiting for the end of the cycle.
 
 - **Disposable prototypes** test an architecture, a performance hypothesis, an integration or an interaction, for instance in a fork of the V0. Lessons are kept even when the experimental code is abandoned.
-- **Outside specialists** (UX designer, security expert, architect, accessibility or legal expert) are called on occasionally, on a precise zone, although they are not part of the project team. The request goes through the usual [input request](06-coordination.md#input-request-record) with a named person; agents prepare a briefing so that the specialist's time goes to judgment, not to discovering the project.
-- Their conclusions land in the repository like any other work: decisions, evidence, tests and tags. A specialist can validate a zone in their field; that validation is recorded on the zone and can drift like the others.
+- **Outside specialists** (UX designer, security expert, architect, accessibility or legal expert) are not part of the team. They are called on occasionally, on a precise issue. The request goes through the usual [input request](06-coordination.md#input-request-record) with a named person. Agents prepare a briefing so that the specialist's time goes to judgment, not to discovering the project.
 
-## User testing
-
-User testing is **planned, not continuous**. End users' time is scarce, and a session is only worth it when there is enough to learn from it.
-
-- **The map tracks user hypotheses**: assumptions about usage, value or ergonomics that only end users can confirm. Neither the Product Owner nor the team can validate them in their place.
-- **A session is justified when enough user hypotheses are waiting**, on journeys coherent and mature enough to be tested. The map shows how many are pending and on which journeys, so that the decision rests on evidence rather than habit.
-- **The session is decided with a cycle's scope**, like any other priority (see [Comprehension cycles](#comprehension-cycles)). Its preparation (recruiting users, writing scenarios, stabilizing the tested journeys) is part of the cycle.
-- **Its results update the map**: hypotheses confirmed or refuted, zones marked user-tested or sent back to "uncertain / to revisit", rules and tests revised.
+Their conclusions land in the repository like any other work: decisions, evidence, tests and tags. A specialist can validate a zone in their field. That validation is recorded on the zone and can drift like the others.
 
 ## Acceptance
 
-**Acceptance runs one cycle behind.** At the end of each cycle, the features validated twice form a batch, frozen by a Git tag. During the next cycle, the client accepts that batch on the frozen state, at its own rhythm, while the team works on the new scope. The Product Owner leads the acceptance and involves whoever it requires: internal testers, stakeholders, management.
+Acceptance is not continuous as in Scrum. It is **delayed and batched**: at the end of each cycle, the ready features form a batch, frozen by a Git tag. During the next cycle, the client accepts that batch on the frozen state, at its own rhythm, while the team works on the new scope.
 
 ```text
-Team:        [ cycle 1 ][ cycle 2 ][ cycle 3 ]
-Acceptance:             [ batch 1  ][ batch 2  ]
+Team:     [ cycle 1 ][ cycle 2 ][ cycle 3 ]
+Acceptance:          [ batch 1 ][ batch 2 ][ batch 3 ]
 ```
 
-**Its results arrive in one batch, at the end.** Accepted features are ready for production. Each **comprehension gap** sends the zones concerned back to "uncertain / to revisit", with the gap explained, and enters the next scope decision like any other topic. Nothing reaches the team during its cycle.
+The Product Owner leads the acceptance and involves whoever it requires: internal testers, stakeholders, management.
 
-**Validation and acceptance are distinct.** The product engineer and the developer validate during the cycle; the client accepts after it. During the cycle, the Product Owner accepts nothing: they work on comprehension with the product engineer, which is where most gaps surface early.
+Accepted features are marked ready for production. The others are marked with a **comprehension gap**: the zones concerned go back to "uncertain / to revisit", with the gap explained, and enter the next scope decision like any other topic.
+
+The product engineer and the developer see the acceptance results arrive at the end of the batch. Nothing reaches them during their cycle.
+
+**Validation and acceptance are distinct.** The product engineer and the developer *validate* during the cycle. The client *accepts* after it. Most acceptance gaps come from misunderstandings of the context.
 
 When the context requires it, for contractual or regulatory reasons, acceptance can cover several cycles at once, as a release acceptance, with the same offset.
 
+## User testing
+
+End users' time is scarce, so user testing is not continuous. A session is only worth it when there is enough to learn from it.
+
+- The map tracks **user hypotheses**: assumptions about usage, value or ergonomics that only end users can confirm. Neither the Product Owner nor the team can validate them in their place.
+- A session is justified when enough user hypotheses are waiting, on journeys coherent and mature enough to be tested. The map shows how many are pending and on which journeys, so that the decision rests on evidence rather than habit.
+- A session is decided with a cycle's scope, like any other priority (see [Comprehension cycles](#comprehension-cycles)). Its preparation (recruiting users, writing scenarios, stabilizing the tested journeys) is part of the cycle, and the responsibility of the whole team.
+- The results update the map: hypotheses confirmed or refuted, zones marked user-tested or sent back to "uncertain / to revisit", rules and tests revised.
+
 ## Deployment
 
-**An accepted feature is ready for production**, provided its validations still hold: a drift that later calls one of them into question makes the feature wait for a new validation.
+Product Atlas does not mandate a release strategy, but it discourages continuous deployment, for three reasons:
 
-**Production requirements** (security, performance, observability, compliance, reliability) are part of the developer's validation criteria. Cross-cutting ones are technical zones of their own: a feature that depends on a production zone not yet validated is not deployable.
+- An agent-assisted team is so productive that the software would change many times a day, which harms end users.
+- Continuous deployment means continuous acceptance, which contradicts acceptance in batches.
+- Regressions in production interrupt the team's flow.
 
-**The method does not set how accepted features reach production.** The team chooses what suits the project: continuous deployment, a release per cycle or a release after a multi-cycle acceptance.
+Production requirements (security, performance, observability, compliance, reliability) are part of the developer's validation criteria. Cross-cutting ones are technical zones of their own: a feature that depends on a production zone not yet validated is not deployable.
 
-**Suggestion: feature flags.** If every feature ships behind a flag, code can reach production continuously while only accepted features are active. The flag state can then be derived from the map, which becomes the list of active features. Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing).
-
-## Consolidation and possible rebuild
-
-Once comprehension is stable enough, the team decides whether the V0 is a maintainable base or whether to **rebuild from scratch** with agents, from the validated specifications, the map, decisions and behavior tests. A rebuilt zone must be validated again before its feature is deployed.
-
-## Steering loop
-
-```text
-framing (once)
-  → cycle scope
-  → V0 of the scope and its maps
-  → regenerated maps + drift of each zone since its validation
-  → "I'm blocked" / "others are waiting on me" views
-  → zone work: explore, or plan before building; unblocking actions
-  → human validations
-  → features validated twice: tagged for acceptance during the next cycle
-  → time spent and revised remaining effort
-  → burndown/burnup and completion window
-  → new topic selection
-  → end of cycle: cooldown, review, previous cycle's acceptance results, retrospective, next scope
-```
-
-Every scope or validation change goes back into this loop and stays recorded in history.
+> **Suggestion — feature flags.** If every feature ships behind a flag, code can reach production continuously while only accepted features are active. The flag state can then be derived from the map, which becomes the list of active features. Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing).
