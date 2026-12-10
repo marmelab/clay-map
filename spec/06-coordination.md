@@ -6,7 +6,7 @@ The map takes over the backlog's coordination function. It makes blockers, block
 
 Although the core coordination channel is the code itself, the Product Engineer and the developer do not seek approval of the other party for their changes. They push their changes directly once they're confident that it improves the alignment of the zone they're working on. 
 
-They may require a second opinion on complex or uncertain changes, alignment reports, or decisions that have significant impact on the project. In this case, they can call outside specialists to assist them.
+They may require a second opinion on complex or uncertain changes, or decisions that have significant impact on the project. In this case, they can call outside specialists to assist them.
 
 So the git workflow is more akin to trunk-based development, where changes are integrated directly into the main branch, than to a traditional pull request-based workflow.
 

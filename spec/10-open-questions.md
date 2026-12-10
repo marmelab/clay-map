@@ -14,7 +14,7 @@ Settings of the [attention mechanisms](08-knowledge-capital-and-safeguards.md#at
 
 ## Deliberate slowing down
 
-[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a zone](04-process.md#alignment-work-zone-by-zone) and the [cooldown](04-process.md#comprehension-cycles) that ends each cycle are first answers. How long should the cooldown last? Does the Product Owner take it too, and can an urgent matter interrupt it? Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a zone moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
+[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a zone](04-process.md#alignment-work-zone-by-zone) and the [cooldown](04-process.md#cooldown) that ends each cycle are first answers. How long should the cooldown last? Does the Product Owner take it too, and can an urgent matter interrupt it? Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a zone moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
 
 ## Test validation
 
@@ -38,7 +38,15 @@ What vocabulary for functional and technical tags, and who owns it? Where does a
 
 ## Drift since validation
 
-How to measure how much a zone changed since its validation: changed lines, changed files, changed behavior tests, an agent's assessment? Above what drift does a validation become questionable, and does it depend on the kind of change? How to summarize a change for the other role (a list of files, a comprehension diff, an agent summary)? How to tell a change that requires attention from a cosmetic one?
+The method sets no numeric threshold: a functional validation holds while behavior tests and business rules are unchanged, and the developer decides on technical validations from an agent summary (see [Converging](04-process.md#converging)). Still open: how to display how much a zone changed since its validation (changed lines, changed files, an agent's assessment)? What makes a good summary of a change for the developer? How to tell a change that requires attention from a cosmetic one? What if behavior tests do not cover a behavior that changed?
+
+## Explain-back
+
+[Validating a zone](04-process.md#validating-a-zone) rests on the owner's account and the agent's comparison. How detailed must the account be at each review depth? How to keep the agent from being lenient, or from coaching the owner toward the expected answer? Is a spoken account better than a written one?
+
+## After the first release
+
+The process describes building a product. It does not yet say how it runs once users are in production. Where do non-urgent production bugs and small evolutions go, when the scope of a cycle cannot grow? How does a hotfix go through acceptance? How does actual usage feed scope decisions, and what happens to features nobody uses?
 
 ## Reliability of the knowledge capital
 

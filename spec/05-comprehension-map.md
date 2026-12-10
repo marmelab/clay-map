@@ -51,7 +51,7 @@ At minimum, the map distinguishes:
 - **technical maturity**: do we understand and master the implementation and its constraints?
 - **validation status**: Product Owner, developer, outside specialists, end users, depending on the kind of evidence. User hypotheses stay pending until a user test settles them.
 
-These dimensions do not collapse into a single "done". A feature can be clear on the business side yet technically fragile. A technical decision can be validated while usage remains poorly understood. Only their conjunction makes a feature ready for [acceptance](04-process.md#acceptance): validated on the functional map, and resting on technical zones validated without drift (see [Deployment](04-process.md#deployment)).
+These dimensions do not collapse into a single "done". A feature can be clear on the business side yet technically fragile. A technical decision can be validated while usage remains poorly understood. Only their conjunction makes a feature ready for [acceptance](04-process.md#acceptance): validated on the functional map, and resting on technical zones whose validations still hold (see [Converging](04-process.md#converging)).
 
 > **Proposal — statuses:** generated in V0 / to explore / under review / functionally validated / technically validated / accepted / user-tested / called into question. Validation is not necessarily monotonic.
 
