@@ -47,7 +47,7 @@ The same goes for the questions, assumptions and choices the V0 raised (see [V0 
 
 Both maps use the same statuses:
 
-- ***to validate***: nobody vouches for the zone. Every zone of the V0 starts there. A zone also returns there when its validation no longer holds: its owner sends it back after reading its drift, the Product Owner rejects the feature, or a user test refutes a hypothesis. No separate status is needed for a second validation: the Git history already shows the zone was validated before.
+- ***to validate***: nobody vouches for the zone. Every zone of the V0 starts there. A zone also returns there when its validation no longer holds: its owner sends it back after reading its drift, the Product Owner rejects the feature, a user test refutes a hypothesis, or its owner leaves and the new one [must explain it back](08-knowledge-capital.md#handing-over-a-zone). No separate status is needed for a second validation: the Git history already shows the zone was validated before.
 - ***under review***: the owner is working on the zone. The status tells them, and the other role, what is in progress.
 - ***validated***: the owner explained the zone back and vouches for it (see [Validating a zone](04-process.md#validating-a-zone)). An outside specialist can validate a zone in their field the same way. A validated zone shows its drift since the validation.
 

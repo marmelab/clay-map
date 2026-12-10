@@ -28,7 +28,7 @@ Three rules hold throughout the cycle:
 
 - **Time is fixed, scope is variable.** The scope fits human capacity, not agent capacity. It can shrink during the cycle, never grow. The cycle's limited human capacity gives back the argument to say "no" that cheap code took away.
 - **All topics share the same priority.** Priorities decide what goes into the next cycle and what doesn't. They do not set the order of work within the cycle: participants pick their topics freely.
-- **An urgent matter that cannot wait for the next cycle is taken immediately.** It must meet the urgency criterion agreed by the team (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)), and its use is tracked.
+- **An urgent matter that cannot wait for the next cycle is taken immediately.** It must meet the team's [urgency criterion](06-coordination.md#urgency), and the agent records it.
 
 Changes by the other role, acceptance gaps and user testing results can send zones back to *to validate*, and they re-enter this loop. Every scope or validation change stays recorded in history.
 
@@ -114,7 +114,7 @@ The map owner tells the agent, in their own words and without looking, what the 
 
 - it compares the account with the code, the tests and the decisions, and flags the gaps: a behavior the owner did not mention, a test that checks something else, a question tagged on the zone and still open;
 - it runs an adversarial pass, hunting for inconsistencies, regressions and hidden impacts;
-- it records the decisions the account reveals, links the tests that express a business rule to the decision behind it (see [Human controls](08-knowledge-capital-and-safeguards.md#human-controls)), and writes down what the owner knows and the repository does not, so that another person or an agent could take the zone over.
+- it records the decisions the account reveals, links the tests that express a business rule to the decision behind it (see [Protecting behavior tests](08-knowledge-capital.md#protecting-behavior-tests)), and writes down what the owner knows and the repository does not, so that another person or an agent could take the zone over.
 
 Each gap reopens the review on that point: the owner goes back to the zone, fixes it, or explicitly accepts the gap. **The zone is validated when no gap remains and its owner vouches for it.** The agent records the validation with the account and the repository state it applies to. The maps, indicators and forecast (see [Progress and forecasting](07-progress-and-forecasting.md)) are regenerated from the repository, without any ceremony.
 
@@ -129,7 +129,7 @@ A zone is never validated once and for all: the other role's work can change it 
 Working out of sync has a risk: each fix on one map touches zones on the other, and the cycle never settles. The method sets no numeric drift threshold. Two rules, applied by the agent, are enough.
 
 - **A functional validation holds as long as the behavior holds.** If the behavior tests and business rules of a feature are unchanged and the tests pass, the product engineer's validation stands, however much the code moved underneath. Refactoring costs the product engineer nothing.
-- **A technical validation is the developer's call.** When a validated technical zone changes, the agent summarizes what changed and why. The developer reads the summary in their next decision window (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)) and either keeps the validation or sends the zone back to *to validate*.
+- **A technical validation is the developer's call.** When a validated technical zone changes, the agent summarizes what changed and why. The developer reads the summary in their next decision window (see [Protecting attention](06-coordination.md#protecting-attention)) and either keeps the validation or sends the zone back to *to validate*.
 
 Many teams will also want a **stabilization** habit: in the last days of the cycle, changes that would reopen a zone validated by the other role are limited to fixing defects, and anything else waits for the next scope decision.
 
@@ -137,7 +137,7 @@ Many teams will also want a **stabilization** habit: in the last days of the cyc
 
 A feature is **ready** when it is validated on the functional map, the technical zones it rests on are validated too, each at its review depth, and every one of these validations still holds. It is the "definition of done" of Product Atlas.
 
-Features become ready in no particular order, as a result of the functional and technical work combined. A zone can be validated without any change from the V0 if the agent's work was properly aligned. It can also be rebuilt from scratch, from the validated specifications, the map, the decisions and the behavior tests, if the code quality is insufficient or the architecture needs improvement. Agents do not regenerate the same behavior twice, so a rebuilt zone loses its validations and must be validated again on both maps.
+Features become ready in no particular order, as a result of the functional and technical work combined. A zone can be validated without any change from the V0 if the agent's work was properly aligned. It can also be reworked in depth if the code quality is insufficient or the architecture needs improvement. The agent then starts from the existing code, not from the documentation, because the code holds rules and edge cases [written nowhere else](08-knowledge-capital.md#what-the-repository-holds). When most of a zone is rewritten, the behavior tests cannot prove that nothing was lost, so the zone loses its validations and must be validated again on both maps.
 
 The goal of a cycle is that its entire scope is ready, leaving no zone uncertain or incomplete.
 
@@ -158,7 +158,7 @@ The checkpoint closes the cycle. The team looks at three things.
 | Acceptance gaps on lightly reviewed zones | Review depths are misjudged |
 | Business decisions overturned at acceptance | The product engineer decides too much alone |
 | Many provisional decisions | The Product Owner is not available enough |
-| Frequent urgent interruptions or topic switches | Attention is fragmented (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)) |
+| Frequent urgent interruptions, old open requests, or many zones *under review* at once | Attention is fragmented (see [Protecting attention](06-coordination.md#protecting-attention)) |
 
 ## Cooldown
 

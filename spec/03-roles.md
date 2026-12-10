@@ -34,7 +34,7 @@ Owns the functional side of the software and drives agents to build and transfor
 - Propose each cycle's scope based on risks and uncertainties, and confront it with business dependencies and priorities alongside the Product Owner.
 - Validate that features and documentation match the cycle scope.
 - Settle business questions when the answer follows from a source (brief, framing, earlier decision, user test); ask the Product Owner otherwise, without blocking the build (see [Business decisions](04-process.md#alignment-work-zone-by-zone)).
-- Maintain the [functional map](05-comprehension-map.md) without waiting for the developer; oversee updates to the map, decisions and tests, and explicitly validate every change to tests.
+- Maintain the [functional map](05-comprehension-map.md) without waiting for the developer. When a decision or a [behavior test](08-knowledge-capital.md#protecting-behavior-tests) changes on a validated zone, decide whether the validation still holds.
 - Prepare human decisions so they don't require reading tons of Markdown.
 
 ## Developer — provider side
@@ -60,8 +60,9 @@ Instrumented collaborators that prepare updates and computations; humans remain 
 - Update the maps according to changes in the code.
 - Surface assumptions and decisions; propose targeted experiments, tests and map updates.
 - For some, play an adversarial role: hunt for inconsistencies, reasoning gaps, regressions and hidden impacts. Their agreement is not proof: they may share the same biases.
-- Prepare concise comprehension diffs and re-entry briefings for humans.
-- Adapt to the human rhythm: deliver requests in batches for decision windows, grouped by topic; keep working on documented assumptions rather than waiting; respect attention budgets and focus blocks.
+- Prepare short summaries of changes and [re-entry briefings](06-coordination.md#protecting-attention) for humans.
+- Adapt to the human rhythm: publish questions without notifying anyone, and interrupt only for [urgent matters](06-coordination.md#urgency).
+- When nobody is there to answer a question, weigh the cost of a wrong guess. If it is easy to correct, such as the date of a reminder, guess, write the assumption down on the zone and continue. If other zones or existing data depend on it, such as counting leave in days or in hours, write the question down and continue with the rest.
 
 ## Outside specialists
 
