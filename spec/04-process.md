@@ -15,7 +15,7 @@
 
 Work runs in **comprehension cycles** of two or three weeks. The team picks one length at the start of the project and keeps it. The cycle sets the rhythm of drafts, alignment, retrospectives and team meetings, and so fixes the ratio between meetings and production. As in Agile methods, each cycle ends with a retrospective, which allows continuous improvement.
 
-A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization (see [Open questions](10-open-questions.md#prioritization-and-planning-without-a-backlog)).
+A small project may need a single cycle. A large requirements document must first be split into several cycles, and that split is already a prioritization.
 
 Every cycle goes through the same moments:
 
