@@ -48,6 +48,12 @@ A functional validation holds while behavior tests and business rules are unchan
 
 [Validating a zone](04-process.md#validating-a-zone) rests on the owner's account and the agent's comparison. How to keep the agent from being lenient, or from coaching the owner toward the expected answer? Is a spoken account better than a written one? When an outside specialist validates a zone, who confirms that it is in their field?
 
+## Acceptance delay
+
+[Acceptance](04-process.md#acceptance) runs one cycle behind, which protects the team's focus but makes the correction loop long. A gap in the work of cycle 1 is found during cycle 2, fixed in cycle 3 and accepted during cycle 4. With two-week cycles, the corrected feature reaches production about eight weeks after the work started. Meanwhile, the next V0 builds on features the client has not accepted yet, and may reject.
+
+This delay weighs on the [ambition](02-principles.md#ambition) to deliver sooner and at lower cost. How to shorten the loop without interrupting the team? Should a rejection that affects the current scope reach the team at its next [decision window](06-coordination.md#protecting-attention), instead of the checkpoint? Can the Product Owner accept the riskiest features before the end of the cycle? How to limit the rework when a rejected feature already has others built on it?
+
 ## After the first release
 
 The process describes building a product. It does not yet say how it runs once users are in production. Non-urgent bugs and small evolutions wait for the next scope decision, like any other topic. But how does a hotfix go through acceptance, when acceptance runs one cycle behind? How does actual usage feed scope decisions, and what happens to features nobody uses?

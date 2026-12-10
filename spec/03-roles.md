@@ -1,6 +1,6 @@
 # 3. Roles and responsibilities
 
-> **TL;DR** — A small human team owns the comprehension; agents do the rest of the work.
+> **TL;DR** — A two-person team, working with a Product Owner on the client side, owns the comprehension; agents do the rest of the work.
 >
 > - **Product Owner (client side):** carries the business and the users' voice, decides scope and priorities, leads acceptance.
 > - **Product engineer (provider side):** owns the functional side without reading the code, and maintains the functional map.

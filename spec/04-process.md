@@ -27,7 +27,7 @@ Every cycle goes through the same moments:
 Three rules hold throughout the cycle:
 
 - **Time is fixed, scope is variable.** The scope fits human capacity, not agent capacity. It can shrink during the cycle, never grow. The cycle's limited human capacity gives back the argument to say "no" that cheap code took away.
-- **All topics share the same priority.** Priorities decide what goes into the next cycle and what doesn't. They do not set the order of work within the cycle: participants pick their topics freely.
+- **Priorities set the scope, not the order of work.** They decide what goes into the next cycle, and what is dropped first if the scope must shrink. Within the cycle, participants pick their topics freely.
 - **An urgent matter that cannot wait for the next cycle is taken immediately.** It must meet the team's [urgency criterion](06-coordination.md#urgency), and the agent records it.
 
 Changes by the other role, acceptance gaps and user testing results can send zones back to *to validate*, and they re-enter this loop. Every scope or validation change stays recorded in history.
@@ -39,7 +39,7 @@ Some clients arrive with a detailed requirements document, sometimes AI-generate
 Framing opens the cycle. It starts with a session that aligns the client and the team on the scope, goals, constraints and open choices that will guide the V0 generation.
 
 - **Inputs:** requirements document or brief, known business goals, initial constraints.
-- **Scope decision:** the Product Owner and the product engineer, with the developer, choose the features, journeys and technical topics the cycle will cover. They weigh business value, deadlines, budget and dependencies, along with the acceptance the Product Owner will run during the cycle. They also state what goes first if the scope must shrink.
+- **Scope decision:** the Product Owner and the product engineer, with the developer, choose the features, journeys and technical topics the cycle will cover. They weigh business value, deadlines, budget and dependencies, along with the acceptance the Product Owner will run during the cycle. They also state what is dropped first if the scope must shrink.
 - **Assumptions:** the three of them sketch the main directions of that scope. On the business side: actors, main rules, ambiguities and the **solution choices the brief leaves open**. On the technical side: architecture and main risks. The Product Owner clarifies the context and makes an initial decision on any major uncertainty.
 - **Output:** a scope, functional and technical assumptions sufficient to start the V0 generation, with their uncertainties, and the open choices the V0 must not settle alone.
 

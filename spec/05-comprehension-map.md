@@ -28,7 +28,7 @@ The technical map of the same application groups components by directory: `src/u
 
 ![Technical map of a leave management application](assets/technical-map.png)
 
-Each tile in the pictures is a [zone](04-process.md#alignment-work-zone-by-zone), colored according to its status. The two maps do not progress together: the request form is already validated on the functional side, while the balance calculation is still to validate on the technical side.
+Each tile in the pictures is a [zone](04-process.md#alignment-work-zone-by-zone), colored according to its status. The two maps do not progress together: the request form is already validated on the functional side, while the balance calculation is still under review on the technical side.
 
 ## What a zone carries
 
@@ -90,7 +90,7 @@ For example, the product engineer has finished reviewing the two-step approval:
 >
 > **Agent:** One gap: the code also skips the manager when the requester is the manager. You didn't mention it. Is that intended?
 >
-> **Product engineer:** Yes.
+> **Product engineer:** Yes, the Product Owner said so during framing.
 >
 > **Agent:** Recorded as a decision. Two-step approval is validated: I updated the validation tags in the six files of the zone, committed, and regenerated the functional map.
 

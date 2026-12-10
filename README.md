@@ -11,7 +11,7 @@ The method is still being designed: it is not final yet.
 ## Contents
 
 1. [Diagnosis](spec/01-diagnosis.md) — why a new method
-2. [Ambition and principles](spec/02-principles.md) — ambition, founding ideas and working rules
+2. [Product Atlas in a nutshell](spec/02-principles.md) — ambition, values and principles
 3. [Roles and responsibilities](spec/03-roles.md) — Product Owner, product engineer, developer, agents, outside specialists, end users
 4. [Process](spec/04-process.md) — time-boxed cycles from framing to cooldown, zone-by-zone alignment and validation, experiments and outside expertise, acceptance one cycle behind, planned user testing, deployment
 5. [Comprehension map](spec/05-comprehension-map.md) — the core of the method: two maps, one repository, and their visualization
@@ -21,19 +21,11 @@ The method is still being designed: it is not final yet.
 9. [Comparison with classic methods](spec/09-comparison.md)
 10. [Open questions](spec/10-open-questions.md) — what remains to be designed
 
-## Maturity levels
-
-The spec distinguishes three levels, flagged in the text:
-
-- **Principle**: a direction adopted by the method. It can be challenged, but it shapes everything else.
-- **Proposal**: a concrete mechanism (schema, states, formula, visualization) to be tested on real cases before being settled.
-- **Open question**: a topic identified but not designed yet, listed in [Open questions](spec/10-open-questions.md).
-
 ## Contributing
 
 Git carries the history of decisions: the spec describes the current state of thinking, without a changelog.
 
 - Changing a principle goes through an argued pull request.
-- A proposal that has been tested is updated with what the trial taught.
+- A mechanism that has been tested on a real project is updated with what the trial taught.
 - A new open question is added to [Open questions](spec/10-open-questions.md); once settled, it is removed from there and folded into the relevant chapter.
 - Avoid speed vocabulary (fast, quickly, sprint, velocity) when describing human work (see [Comparison](spec/09-comparison.md)).
