@@ -56,12 +56,12 @@ Instrumented collaborators that prepare updates and computations; humans remain 
 
 ## Outside specialists
 
-UX designers, security experts, lead developers, architects or other specialists are not part of the project team. They are called on occasionally on a precise block (see [Experiments and outside expertise](04-process.md#experiments-and-outside-expertise)) when the product engineer or the developer requires their expertise.
+UX designers, security experts, lead developers, architects or other specialists are not part of the project team. They are called on occasionally on a precise zone (see [Experiments and outside expertise](04-process.md#experiments-and-outside-expertise)) when the product engineer or the developer requires their expertise.
 
 **Responsibilities:**
 
 - Answer a briefing and a precise question with decisions, evidence or tests committed to the repository.
-- Validate a block in their field of expertise when asked; that validation is recorded like the others.
+- Validate a zone in their field of expertise when asked; that validation is recorded like the others.
 
 ## End users
 

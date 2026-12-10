@@ -14,7 +14,7 @@ Settings of the [attention mechanisms](08-knowledge-capital-and-safeguards.md#at
 
 ## Deliberate slowing down
 
-[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a block](04-process.md#comprehension-work-block-by-block) and the [cooldown](04-process.md#comprehension-cycles) that ends each cycle are first answers. How long should the cooldown last? Does the Product Owner take it too, and can an urgent matter interrupt it? Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a block moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
+[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a zone](04-process.md#comprehension-work-zone-by-zone) and the [cooldown](04-process.md#comprehension-cycles) that ends each cycle are first answers. How long should the cooldown last? Does the Product Owner take it too, and can an urgent matter interrupt it? Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a zone moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
 
 ## Test validation
 
@@ -38,7 +38,7 @@ What vocabulary for functional and technical tags, and who owns it? Where does a
 
 ## Drift since validation
 
-How to measure how much a block changed since its validation: changed lines, changed files, changed behavior tests, an agent's assessment? Above what drift does a validation become questionable, and does it depend on the kind of change? How to summarize a change for the other role (a list of files, a comprehension diff, an agent summary)? How to tell a change that requires attention from a cosmetic one?
+How to measure how much a zone changed since its validation: changed lines, changed files, changed behavior tests, an agent's assessment? Above what drift does a validation become questionable, and does it depend on the kind of change? How to summarize a change for the other role (a list of files, a comprehension diff, an agent summary)? How to tell a change that requires attention from a cosmetic one?
 
 ## Reliability of the knowledge capital
 
@@ -95,7 +95,7 @@ Goal: check at once the usefulness of the map, the human workload and whether it
 - **Input request**: request for input and release condition.
 - **Time log entry.**
 - **Scope version**, per cycle.
-- **Validation record**: block, participant, repository state it applied to.
+- **Validation record**: zone, participant, repository state it applied to.
 
 ## Events to simulate
 
@@ -109,11 +109,11 @@ Every event takes place inside a cycle whose scope the PO and the product engine
 6. **Time invested without validation**: a session consumes time and reveals a new uncertainty. Check that time spent increases without artificial burnup progress, and that remaining effort can increase.
 7. **Reopened achievement**: a cross-cutting rule changes. Check the review of affected validations, the reintroduced work and the explained change in the forecast.
 8. **Scope and capacity changes**: add a feature, remove a need and reduce the PO's availability. Check that the charts distinguish these effects from validations and that the new completion window reflects the bottleneck.
-9. **Out-of-sync work**: the developer refactors a component while the product engineer reworks a feature that uses it. Check that each one's map shows the drift of the affected blocks since their validation, and only those, and which validations are called into question.
+9. **Out-of-sync work**: the developer refactors a component while the product engineer reworks a feature that uses it. Check that each one's map shows the drift of the affected zones since their validation, and only those, and which validations are called into question.
 
 ## Expected deliverables
 
 - A minimal model of the maps, of file tags and of input requests.
-- A prototype of the script that regenerates both maps and the drift of each block from a Git state.
+- A prototype of the script that regenerates both maps and the drift of each zone from a Git state.
 - A mockup of the two views per role.
 - A worked numerical example of progress and forecasting.
