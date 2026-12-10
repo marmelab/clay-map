@@ -22,11 +22,11 @@ How to tell a simple selector or UI change apart from a change in business expec
 
 ## Comprehension effort
 
-How to estimate tile area without false precision, then re-estimate it as uncertainties are resolved? Fixed area (reference effort) or evolving area (remaining effort)?
+Tile area comes from the review depth, the zone's estimated effort on a coarse scale, so the geometry of the map stays stable (see [What a zone carries](05-comprehension-map.md#what-a-zone-carries)). Still open: are three levels enough to size a cycle and forecast its end? How to show the remaining effort of a zone without changing the geometry?
 
 ## Impact propagation
 
-How to represent direct and indirect links, technical and business dependencies, invalidated validations and side effects?
+Dependencies are computed from the import graph of the code, plus `@dependsOn` tags for those it cannot see (see [Built from the repository](05-comprehension-map.md#built-from-the-repository)). Still open: the import graph is noisy, since a shared low-level utility makes every zone depend on every other. Which modules should be ignored, and who decides? How to make sure hidden dependencies (shared data, events, external APIs) get declared? How to represent invalidated validations and side effects along a chain?
 
 ## Prioritization and planning without a backlog
 
@@ -34,11 +34,13 @@ Priority is set per [comprehension cycle](04-process.md#comprehension-cycles), o
 
 ## File tagging
 
-What vocabulary for functional and technical tags, and who owns it? Where does a tag live (file header, sidecar file, central index)? How to tag a file that serves several features, shared code, configuration and generated files? How to detect missing or stale tags, and should a commit without tags be refused? How fine-grained must tags be for the drift measure to be useful without becoming noise?
+What vocabulary for functional tags, and who owns it? How to tag files that cannot hold a comment (JSON, images, binaries)? How to tag a file that serves several features, shared code, configuration and generated files? How to detect missing or stale tags, and should a commit without tags be refused? How fine-grained must tags be for the drift measure to be useful without becoming noise?
+
+Validating a technical zone currently writes a validation comment in every file of its directory, which gets heavy for a large zone. Would one validation file per directory be lighter, with the commit that changes it as the marker of the validated state?
 
 ## Drift since validation
 
-The method sets no numeric threshold: a functional validation holds while behavior tests and business rules are unchanged, and the developer decides on technical validations from an agent summary (see [Converging](04-process.md#converging)). Still open: how to display how much a zone changed since its validation (changed lines, changed files, an agent's assessment)? What makes a good summary of a change for the developer? How to tell a change that requires attention from a cosmetic one? What if behavior tests do not cover a behavior that changed?
+The method sets no numeric threshold: a functional validation holds while behavior tests and business rules are unchanged, and the developer decides on technical validations from an agent summary (see [Converging](04-process.md#converging)). Git computes the drift as the lines changed since the validation commit (see [Validation and drift](05-comprehension-map.md#validation-and-drift)). Still open: are changed lines a good enough measure, or should an agent's assessment weigh them? What makes a good summary of a change for the developer? How to tell a change that requires attention from a cosmetic one? What if behavior tests do not cover a behavior that changed?
 
 ## Explain-back
 
@@ -73,6 +75,8 @@ The method makes comprehension the core of the work, which limits the learning l
 ## User testing triggers and format
 
 How many user hypotheses, on which journeys, justify a session? How to tell a user hypothesis from a question the Product Owner can settle? Which journeys to pick, at what maturity? How to turn feedback into validated decisions and tests?
+
+Should the functional map show that a zone was tested with end users, for instance with a *user-tested* status? It would tell which validations rest on user evidence, but it comes after the owner's validation, and the maps deliberately stop there (see [Statuses](05-comprehension-map.md#statuses)). Is the count of confirmed and pending user hypotheses per journey enough?
 
 ## Outside specialists
 

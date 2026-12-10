@@ -22,7 +22,7 @@ For each feature, humans revise **the comprehension and validation effort still 
 
 Aggregation rules:
 
-- Total remaining effort is the sum of the remaining effort of non-redundant elements in the scope. A parent tile and its children are never summed together.
+- Total remaining effort is the sum of the remaining effort of non-redundant elements in the scope. A parent zone and its children are never summed together.
 - A shared cross-cutting topic is counted once, either as its own element or according to an explicit allocation rule.
 - A two-hour session with the PO and the product engineer amounts to four person-hours; it also requires a shared two-hour slot in the calendar.
 
@@ -63,7 +63,7 @@ progress = weight of elements with all their required validations
 
 ### Actual validation rate
 
-The rate measures elements or reference weight validated per period, also showing validations called into question and the **net rate**. It is measured on comparable elements and over an explicit window. This prevents slicing into small tiles, removing scope or arbitrarily lowering an estimate from creating an illusion of acceleration.
+The rate measures elements or reference weight validated per period, also showing validations called into question and the **net rate**. It is measured on comparable elements and over an explicit window. This prevents slicing into small zones, removing scope or arbitrarily lowering an estimate from creating an illusion of acceleration.
 
 ## Completion date forecast
 

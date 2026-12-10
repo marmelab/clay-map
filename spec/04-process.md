@@ -30,7 +30,7 @@ Three rules hold throughout the cycle:
 - **All topics share the same priority.** Priorities decide what goes into the next cycle and what doesn't. They do not set the order of work within the cycle: participants pick their topics freely.
 - **An urgent matter that cannot wait for the next cycle is taken immediately.** It must meet the urgency criterion agreed by the team (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)), and its use is tracked.
 
-Changes by the other role, acceptance gaps and user testing results can send zones back to "uncertain / to revisit", and they re-enter this loop. Every scope or validation change stays recorded in history.
+Changes by the other role, acceptance gaps and user testing results can send zones back to *to validate*, and they re-enter this loop. Every scope or validation change stays recorded in history.
 
 ## Framing
 
@@ -58,7 +58,7 @@ One or more agents broadly implement the cycle's scope based on the framing. Thi
 - an explorable application, complete but not presumed production-ready;
 - a first set of automated tests, whose expectations do not yet count as human validation;
 - a list of questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies), each tagged on the zone it concerns, or on the one with the most dependents when it spans several;
-- both comprehension maps for that scope, with every known element marked as uncertain and unvalidated;
+- both comprehension maps for that scope, with every known element marked *to validate*;
 - a proposed review depth for each zone, which the map owner confirms or corrects;
 - ideally, several variants where the brief leaves the solution open, so that the V0 does not anchor the discussion on the agent's first choice.
 
@@ -86,7 +86,7 @@ Framing ends with a capacity check, once the V0 exists. Agents propose an order 
 
 Within the cycle's scope, each role works on its own map, one zone at a time. The product engineer and the developer do not wait for each other.
 
-**Choosing a zone.** Each role picks its next zone freely, guided by uncertainty, structural risk and dependencies. Starting with the foundations (data, authentication, infrastructure) usually pays off, since everything else rests on them. Each role also looks at the zones the other role changed since their validation (see [Two maps, one repository](05-comprehension-map.md#two-maps-one-repository)), then at blockers and expected interventions (see [Coordination](06-coordination.md)), to pick work that is actually accessible, or an action that unblocks others.
+**Choosing a zone.** Each role picks its next zone freely, guided by uncertainty, structural risk and dependencies. Starting with the foundations (data, authentication, infrastructure) usually pays off, since everything else rests on them. Each role also looks at the zones the other role changed since their validation (see [Validation and drift](05-comprehension-map.md#validation-and-drift)), then at blockers and expected interventions (see [Coordination](06-coordination.md)), to pick work that is actually accessible, or an action that unblocks others.
 
 **Working on a zone.** Both roles follow the same steps:
 
@@ -129,7 +129,7 @@ A zone is never validated once and for all: the other role's work can change it 
 Working out of sync has a risk: each fix on one map touches zones on the other, and the cycle never settles. The method sets no numeric drift threshold. Two rules, applied by the agent, are enough.
 
 - **A functional validation holds as long as the behavior holds.** If the behavior tests and business rules of a feature are unchanged and the tests pass, the product engineer's validation stands, however much the code moved underneath. Refactoring costs the product engineer nothing.
-- **A technical validation is the developer's call.** When a validated technical zone changes, the agent summarizes what changed and why. The developer reads the summary in their next decision window (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)) and either keeps the validation or sends the zone back to "uncertain / to revisit".
+- **A technical validation is the developer's call.** When a validated technical zone changes, the agent summarizes what changed and why. The developer reads the summary in their next decision window (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)) and either keeps the validation or sends the zone back to *to validate*.
 
 Many teams will also want a **stabilization** habit: in the last days of the cycle, changes that would reopen a zone validated by the other role are limited to fixing defects, and anything else waits for the next scope decision.
 
@@ -193,11 +193,13 @@ So that acceptance does not shrink to "does it work?", an agent prepares a short
 Each piece of feedback takes one of two paths, the same as during alignment:
 
 - **Minor fix.** If the fix changes neither a rule nor a behavior, the Product Owner asks the agent, which fixes it right away and lists it for the team's next checkpoint.
-- **Comprehension gap.** Otherwise, the feature is rejected or the decision overturned: the zones concerned go back to "uncertain / to revisit", with the gap explained, and enter the next scope decision like any other topic.
+- **Comprehension gap.** Otherwise, the feature is rejected or the decision overturned: the zones concerned go back to *to validate*, with the gap explained, and enter the next scope decision like any other topic.
 
 Accepted features are marked ready for production.
 
 Acceptance results reach the product engineer and the developer at the checkpoint, not during their cycle. This protects the team's focus; it does not restrict what the Product Owner can see or ask. The offset has a cost: a gap found during acceptance is handled in the following scope decision, one to two cycles after the work was done.
+
+The Product Owner hands over the results as a **test report**, in whatever form suits them. At the checkpoint, the product engineer or the developer gives it to an agent, which applies it to the repository. An accepted feature changes nothing there, since the maps stop at validation (see [Statuses](05-comprehension-map.md#statuses)). A rejected feature or an overturned decision sends the files of the zones concerned back to *to validate*, and the agent writes the gap down in a file tagged on the zone. When the report leaves it unclear whether a feature is rejected, the agent asks the Product Owner instead of deciding: rejecting is their call.
 
 **Validation and acceptance are distinct.** The product engineer and the developer *validate* during the cycle. The client *accepts* after it.
 
@@ -210,13 +212,13 @@ End users' time is scarce, so user testing is not continuous. A session is only 
 - The map tracks **user hypotheses**: assumptions about usage, value or ergonomics that only end users can confirm. Neither the Product Owner nor the team can validate them in their place.
 - A session is justified when enough user hypotheses are waiting, on journeys coherent and mature enough to be tested. The map shows how many are pending and on which journeys, so that the decision rests on evidence rather than habit.
 - A session is decided with a cycle's scope, like any other priority (see [Comprehension cycles](#comprehension-cycles)). Its preparation (recruiting users, writing scenarios, stabilizing the tested journeys) is part of the cycle, and the responsibility of the whole team.
-- The results update the map: hypotheses confirmed or refuted, zones marked user-tested or sent back to "uncertain / to revisit", rules and tests revised.
+- The results update the map: hypotheses confirmed or refuted, zones sent back to *to validate* when a hypothesis is refuted, rules and tests revised.
 
 ## Deployment
 
 Product Atlas sets one rule for production: **only accepted features are active**. A feature whose behavior changed since its acceptance goes back through acceptance before the change is active.
 
-The default way to hold that rule is **feature flags**. Code reaches production with the trunk, and each feature stays inactive until it is accepted. The flag state is derived from the map, which becomes the list of active features. A rejected feature in a batch then blocks nothing: it simply stays off. Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing). A team may choose another means, such as deploying the accepted tag.
+The default way to hold that rule is **feature flags**. Code reaches production with the trunk, and each feature stays inactive until it is accepted. The flag state follows acceptance, not the maps: the list of accepted features is the list of active ones. A rejected feature in a batch then blocks nothing: it simply stays off. Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing). A team may choose another means, such as deploying the accepted tag.
 
 What the method discourages is continuous release, for three reasons:
 

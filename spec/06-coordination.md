@@ -77,7 +77,7 @@ A request can also become **obsolete** (with an explicit reason, e.g. the need w
 
 - A dependency is not always blocking. Each relation states **which prerequisite is needed for which action or validation**.
 - If A depends on B, the interface shows both directions: "A waits for B" and "B holds A back". It shows the root cause and indirect chains with the fading highlight of the [map](05-comprehension-map.md#visualization), plus a readable list of impacts.
-- A resolution triggers a recomputation of induced blockers; a change can conversely reopen a request or put a validation back under review.
+- A resolution triggers a recomputation of induced blockers; a change can conversely reopen a request or flag a validated zone, whose owner then keeps the validation or sends the zone back to *to validate*.
 - Propagation flags potentially affected elements, without blindly invalidating every neighbor in the graph. Final validation remains human.
 - Waiting cycles and requests without an owner are visible so they can be arbitrated.
 
