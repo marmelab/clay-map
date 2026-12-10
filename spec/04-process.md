@@ -158,7 +158,7 @@ The batch also lists the business decisions the product engineer made without th
 
 Accepted features are marked ready for production. Rejected features and overturned decisions are marked with a **comprehension gap**: the zones concerned go back to "uncertain / to revisit", with the gap explained, and enter the next scope decision like any other topic.
 
-The product engineer and the developer see the acceptance results arrive at the end of the batch. Nothing reaches them during their cycle.
+The product engineer and the developer see the acceptance results arrive at the end of the batch. Nothing reaches them during their cycle. The offset has a cost: a gap found during acceptance is handled in the following scope decision, one to two cycles after the work was done.
 
 **Validation and acceptance are distinct.** The product engineer and the developer *validate* during the cycle. The client *accepts* after it.
 
@@ -180,6 +180,8 @@ Product Atlas does not mandate a release strategy, but it discourages continuous
 - An agent-assisted team is so productive that the software would change many times a day, which harms end users.
 - Continuous deployment means continuous acceptance, which contradicts acceptance in batches.
 - Regressions in production interrupt the team's flow.
+
+Whatever the strategy, what reaches production must be what was accepted: a feature whose zones drifted beyond tolerance since its acceptance goes back through acceptance. Deploying the accepted tag, using feature flags or any other means is the team's choice.
 
 Production requirements (security, performance, observability, compliance, reliability) are part of the developer's validation criteria. Cross-cutting ones are technical zones of their own: a feature that depends on a production zone not yet validated is not deployable.
 
