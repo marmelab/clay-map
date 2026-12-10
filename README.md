@@ -1,4 +1,4 @@
-# Comprehension-Driven Development
+# Product Atlas
 
 > In the age of coding agents, producing code becomes relatively cheap. The scarce resource is human comprehension of the product. A project moves at the pace of features that are **understood, discussed and validated**, not at the pace of generated lines of code.
 
