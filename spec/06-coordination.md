@@ -1,5 +1,12 @@
 # 6. Coordination
 
+> **TL;DR** — The repository coordinates the team: everyone pushes directly, and open questions show who is waiting for whom.
+>
+> - **No reviews, no pull requests:** the product engineer and the developer push to the main branch without each other's approval.
+> - **Input requests:** a question is a file in the repository, tagged with its zone and the person who should answer.
+> - **Alone or together:** people answer when they have time or in a meeting, not through chat all day.
+> - **No idle waiting:** a request holds back the validation of a zone, not a person.
+
 The map takes over the backlog's coordination function. It shows what each person needs from the others through input requests. The code repository serves as the central source of truth for the project's state and progress.
 
 ## No Reviews, No Pull Requests
