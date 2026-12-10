@@ -85,7 +85,7 @@ Within the cycle's scope, each role works on its own map, one zone at a time. Th
 
 1. **Explore** the zone at its review depth, including the questions, assumptions and variants the V0 tagged on it.
 2. **Challenge** what the agent produced, with the help of agents if needed.
-3. **Fix** alignment problems. A quick fix is asked of the agent immediately; if it changes a behavior or a rule, the agent records it as a decision. A more complex issue is documented in a written **alignment report**, which the agent uses to modify the application, the documentation, the tests and the map.
+3. **Fix** alignment problems. A quick fix is asked of the agent immediately; if it changes a behavior or a rule, the agent records it as a decision. A more complex issue is documented in a written **alignment report**, which the agent uses to modify the application, the documentation, the tests and the map. When the same agent error keeps coming back, the lasting fix is often a rule in the agent harness.
 4. **Review** the agent's changes against the report and the intended result.
 
 What differs is the entry point and the questions asked:
@@ -106,6 +106,7 @@ Feeling confident is not enough: a tired person validates without understanding,
 - **Tests:** the map owner reviews the zone's behavior tests and confirms they check the right expectations. Tests that express a business rule are linked to the decision behind that rule (see [Human controls](08-knowledge-capital-and-safeguards.md#human-controls)).
 - **Decisions:** the choices made in the zone are recorded, and every question tagged on it is settled or explicitly left open.
 - **Adversarial pass:** an adversarial agent has hunted for inconsistencies, regressions and hidden impacts. Each finding is fixed or explicitly accepted.
+- **Takeover:** what the map owner learned about the zone is in the repository (code, tests, documentation, decisions or agent harness), so that another person or an agent could take it over.
 
 Once this evidence is gathered:
 

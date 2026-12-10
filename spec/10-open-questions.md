@@ -54,6 +54,14 @@ Define explicit criteria for security, performance, observability, accessibility
 
 How to deploy technical changes that sit behind no flag (refactoring, migrations, dependency upgrades)? When to remove a flag once the feature is stable? How to handle a feature that depends on another one not yet active? How to size acceptance so that it fits in one cycle, and what to do when it does not?
 
+## Agent-specific security
+
+The method covers vulnerabilities in generated code through the developer's validation, deep review and the adversarial pass. It does not yet address the breaches agents open themselves ([diagnosis](01-diagnosis.md#security-cannot-keep-pace)). How to protect agents from instructions hidden in the pages, issues and documents they read? How to check that every dependency they add exists and is trustworthy? Which permissions should an agent hold, and which actions require a human? How to keep up with automated attackers when reviews remain human?
+
+## Training junior developers
+
+The method makes comprehension the core of the work, which limits the learning loss of developers who delegate. It does not say where juniors fit ([diagnosis](01-diagnosis.md#the-value-of-software-engineering-disappears)). Can a junior hold the developer or product engineer role, and under what supervision? How does someone learn a craft they no longer practice by writing code? Which practices from the method (explain-back, cooldown, experiments) could serve as training?
+
 ## User testing triggers and format
 
 How many user hypotheses, on which journeys, justify a session? How to tell a user hypothesis from a question the Product Owner can settle? Which journeys to pick, at what maturity? How to turn feedback into validated decisions and tests?
