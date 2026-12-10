@@ -25,7 +25,7 @@ Every cycle follows the same steps. The first four take a day or two at most; al
 4. **Capacity check.** Each role estimates the comprehension effort of each zone at its [review depth](#review-depth) and compares the total with its available capacity in the cycle (see [Progress and forecasting](07-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand.
 5. **[Alignment work](#alignment-work-zone-by-zone).** This is the bulk of the cycle. Each role refines the V0 zone by zone, until each zone is understood and [validated](#validating-a-zone).
 6. **[Stabilization](#converging).** The last days of the cycle are reserved for closing zones.
-7. **Checkpoint.** At the end of the cycle, the team meets to review what was understood and validated, look at the results of the previous cycle's [acceptance](#acceptance), and hold a retrospective on the way of working.
+7. **[Checkpoint](#checkpoint).** At the end of the cycle, the team meets to review what was understood and validated, look at the results of the previous cycle's [acceptance](#acceptance), and hold a retrospective on the way of working.
 8. **Cooldown.** The team chooses its length, for instance one day in a two-week cycle. With agents, everything moves too fast, and the cooldown gives people room to breathe. Each person explores related topics of their choice: a developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests. The cooldown is not the right moment to fix bugs.
 
 Three rules hold throughout the cycle:
@@ -85,7 +85,7 @@ Within the cycle's scope, each role works on its own map, one zone at a time. Th
 
 1. **Explore** the zone at its review depth, including the questions, assumptions and variants the V0 tagged on it.
 2. **Challenge** what the agent produced, with the help of agents if needed.
-3. **Fix** alignment problems. A quick fix is asked of the agent immediately. A more complex issue is documented in a written **alignment report**, which the agent uses to modify the application, the documentation, the tests and the map.
+3. **Fix** alignment problems. A quick fix is asked of the agent immediately; if it changes a behavior or a rule, the agent records it as a decision. A more complex issue is documented in a written **alignment report**, which the agent uses to modify the application, the documentation, the tests and the map.
 4. **Review** the agent's changes against the report and the intended result.
 
 What differs is the entry point and the questions asked:
@@ -132,7 +132,23 @@ Features become ready in no particular order, as a result of the functional and 
 
 The goal of a cycle is that its entire scope is ready, leaving no zone uncertain or incomplete.
 
-**Circuit breaker.** A zone that is not ready at the checkpoint is not carried over automatically. It stays out of the acceptance batch, keeps its state and evidence on the maps, and returns to the next scope decision like any other topic, with its remaining effort. The team then decides whether to finish it, rethink it or drop it. Repeated overflows are a topic for the retrospective: the scope was too large for the cycle's human capacity, or the review depths were misjudged.
+## Checkpoint
+
+The checkpoint closes the cycle. The team looks at three things.
+
+**What is ready.** Ready features form the [acceptance](#acceptance) batch. The other zones are not carried over automatically: they stay out of the batch, keep their state and evidence, and return to the next scope decision with their remaining effort. The team then decides whether to finish, rethink or drop them. This is the **circuit breaker**.
+
+**The previous batch.** The team reads the acceptance results: accepted features, comprehension gaps and overturned decisions.
+
+**The way of working.** The retrospective relies on what the method records, not only on impressions:
+
+| Signal | What it suggests |
+| --- | --- |
+| Zones often not ready at the checkpoint | The scope exceeds human capacity |
+| Acceptance gaps on lightly reviewed zones | Review depths are misjudged |
+| Business decisions overturned at acceptance | The product engineer decides too much alone |
+| Many provisional decisions | The Product Owner is not available enough |
+| Frequent urgent interruptions or topic switches | Attention is fragmented (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)) |
 
 ## Experiments and outside expertise
 
