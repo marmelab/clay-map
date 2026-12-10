@@ -19,7 +19,7 @@ The method is still being designed: it is not final yet.
 7. [Progress and forecasting](spec/07-progress-and-forecasting.md) — validated weight per map, sizing a cycle, how many cycles remain
 8. [Knowledge capital](spec/08-knowledge-capital.md) — code as the main source of knowledge and what completes it, which source tells the truth, protected behavior tests, handing over a zone
 9. [Comparison with classic methods](spec/09-comparison.md)
-10. [Open questions](spec/10-open-questions.md) — what remains to be designed, and the next simulation
+10. [Open questions](spec/10-open-questions.md) — what remains to be designed
 
 ## Maturity levels
 

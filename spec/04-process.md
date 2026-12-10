@@ -145,7 +145,7 @@ The goal of a cycle is that its entire scope is ready, leaving no zone uncertain
 
 The checkpoint closes the cycle. The team looks at three things.
 
-**What is ready.** Ready features form the [acceptance](#acceptance) batch. Before the batch is frozen, an adversarial agent goes over it as a whole, hunting for what zone-by-zone work cannot see: interactions between features and inconsistencies across journeys. The other zones are not carried over automatically: they stay out of the batch, keep their state, and return to the next scope decision with their remaining effort. The team then decides whether to finish, rethink or drop them. This is the **circuit breaker**. The team also settles what to do with the [requests still unanswered](06-coordination.md#rules).
+**What is ready.** Ready features form the [acceptance](#acceptance) batch. Before the batch is frozen, an adversarial agent goes over it as a whole, hunting for what zone-by-zone work cannot see: interactions between features and inconsistencies across journeys. The other zones are not carried over automatically: they stay out of the batch, keep their state, and return to the next scope decision. The team then decides whether to finish, rethink or drop them. This is the **circuit breaker**. The team also settles what to do with the [requests still unanswered](06-coordination.md#rules).
 
 **The previous batch.** The team reads the acceptance results: accepted features, minor fixes made along the way, comprehension gaps and overturned decisions.
 
