@@ -14,7 +14,7 @@ Settings of the [attention mechanisms](08-knowledge-capital-and-safeguards.md#at
 
 ## Deliberate slowing down
 
-[Human slowness is a feature](02-principles.md#founding-ideas), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a zone](04-process.md#alignment-work-zone-by-zone) and the [cooldown](04-process.md#cooldown) that ends each cycle are first answers. How long should the cooldown last? Does the Product Owner take it too, and can an urgent matter interrupt it? Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a zone moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
+[Human slowness is a feature](02-principles.md#principles), but the method does not yet say how to build useful slowness in. Reviewing a plan before [consolidating a zone](04-process.md#alignment-work-zone-by-zone) and the [cooldown](04-process.md#cooldown) that ends each cycle are first answers. How long should the cooldown last? Does the Product Owner take it too, and can an urgent matter interrupt it? Which mechanisms give problems time to surface and solutions time to mature: a delay between discovering a topic and deciding on it, going back over a validation before granting it, working without agent summaries on some topics? Where is slowing down worth it, and where is it mere waiting? How to keep it from reading as a bottleneck in the [forecast](07-progress-and-forecasting.md), and how to keep agents from pushing humans back toward their own pace? How to tell when a zone moves from exploration to consolidation? How many variants can the V0 offer before they saturate the Product Owner's attention?
 
 ## Test validation
 
@@ -86,17 +86,9 @@ How to brief a specialist who does not know the project, within a short time bud
 
 An [input request](06-coordination.md#rules) still unanswered at the end of the cycle comes up at the checkpoint. Is that soon enough, or do some requests need to be escalated during the cycle, for instance an access that holds back several zones? Who can reassign a request when the person named is absent?
 
-## Progress measurement
+## Progress and forecasting
 
-Define the required validations per element type, their reference weighting and how to handle cross-cutting topics without double counting. Which global indicator to keep, while keeping the functional and technical dimensions readable?
-
-## Tracking load and capacity
-
-Choose the effort unit, the granularity of lightweight logging, the re-estimation cadence, and how to represent per-role availability and shared sessions. Check that tracking improves decisions without becoming a documentation burden.
-
-## Forecasting and history
-
-Test the model on remaining effort, actual validation rate and dependencies; choose the observation window, uncertainty scenarios, rebaselining rules and handling of insufficient history. Under what conditions can a date probability be announced? How to present a date change without hiding a scope change?
+Progress is measured by the validated weight of each map, and the forecast is a range of cycles (see [Progress and forecasting](07-progress-and-forecasting.md)). Still open: how should a team choose its scale of weights, and does the rate stay reliable when the mix of light and deep zones changes from one cycle to the next? Does splitting a zone distort the measure, since two small zones can weigh more than a large one? How many cycles of history does a team need, and what to tell the client of a project too short to have any? How reliable is the comparison used for scope not drafted yet, especially on a first project? Under what conditions could the forecast announce a probability? Can a validation rate stay a sizing tool when each map has a single owner?
 
 ## Testing the founding diagnosis
 
@@ -110,10 +102,9 @@ Goal: check at once the usefulness of the map, the human workload and whether it
 
 ## Minimal model to define
 
-- **Map element**: identifier, type, functional and technical classification, dependencies, uncertainties, validations and validation criteria, comprehension effort (reference and remaining per role), links to documentation and tests.
+- **Map element**: identifier, type, functional and technical classification, dependencies, uncertainties, validations and validation criteria, review depth on each map, links to documentation and tests.
 - **Participants and roles.**
 - **Input request**: question, zone, author, person expected to answer.
-- **Time log entry.**
 - **Scope version**, per cycle.
 - **Validation record**: zone, participant, repository state it applied to.
 
@@ -126,7 +117,7 @@ Every event takes place inside a cycle whose scope the PO and the product engine
 3. **Cross-cutting rule change**: several validations called into question, with a comprehension diff.
 4. **Circular wait**: the product engineer waits for a rule from the PO, who waits for a cost estimate from the developer, who needs the rule to make it. Check that each request shows in both views, that the agent spots the loop and suggests a meeting, and that the three can keep working on other zones in the meantime.
 5. **Request with a wide impact**: a technical zone that several features rest on waits for a specialist's opinion. Check that the specialist's view shows which features can't be ready until they answer, and that work continues on the other zones.
-6. **Time invested without validation**: a session consumes time and reveals a new uncertainty. Check that time spent increases without artificial burnup progress, and that remaining effort can increase.
+6. **Time invested without validation**: a session ends on a new uncertainty instead of a validation. Check that the validated weight does not move, and that the total scope can increase.
 7. **Reopened achievement**: a cross-cutting rule changes. Check the review of affected validations, the reintroduced work and the explained change in the forecast.
 8. **Scope and capacity changes**: add a feature, remove a need and reduce the PO's availability. Check that the charts distinguish these effects from validations and that the new completion window reflects the bottleneck.
 9. **Out-of-sync work**: the developer refactors a component while the product engineer reworks a feature that uses it. Check that each one's map shows the drift of the affected zones since their validation, and only those, and which validations are called into question.

@@ -16,7 +16,7 @@ The method is still being designed: it is not final yet.
 4. [Process](spec/04-process.md) — from framing to consolidation, time-boxed cycles, zone-by-zone comprehension work with experiments and outside expertise, planned user testing, acceptance one cycle behind, deployment, steering loop
 5. [Comprehension map](spec/05-comprehension-map.md) — the core of the method: two maps, one repository, and their visualization
 6. [Coordination](spec/06-coordination.md) — no reviews, input requests, who is waiting for whom
-7. [Progress and forecasting](spec/07-progress-and-forecasting.md) — remaining effort, time spent, burndown/burnup, completion date
+7. [Progress and forecasting](spec/07-progress-and-forecasting.md) — validated weight per map, sizing a cycle, how many cycles remain
 8. [Knowledge capital and safeguards](spec/08-knowledge-capital-and-safeguards.md) — durable artifacts, human controls and attention economics
 9. [Comparison with classic methods](spec/09-comparison.md)
 10. [Open questions](spec/10-open-questions.md) — what remains to be designed, and the next simulation

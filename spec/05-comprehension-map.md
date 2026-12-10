@@ -37,7 +37,7 @@ The map measures how far comprehension has progressed. Each zone has two dimensi
 - **status**: how far its owner understands and vouches for the zone (see [Statuses](#statuses)). The maps above show it as color.
 - **review depth**: light, standard or deep, depending on the cost of an error (see [Review depth](04-process.md#review-depth)). The review depth is the zone's estimated comprehension effort, on a deliberately coarse scale: a deep zone takes more of its owner's time than a light one. The maps above show it as tile size.
 
-Around them, the map adds the links between zones (dependencies, drift since validation), open input requests (see [Input requests](06-coordination.md#input-requests)), and the remaining and spent comprehension effort (see [Progress and forecasting](07-progress-and-forecasting.md)).
+Around them, the map adds the links between zones (dependencies, drift since validation), open input requests (see [Input requests](06-coordination.md#input-requests)), and the weight validated so far (see [Progress and forecasting](07-progress-and-forecasting.md)).
 
 The map is not a specification. A zone holds none of what a user story usually holds: no persona, problem, solution, constraints or acceptance tests. Specs live in the repository, committed with the code they describe, in whatever format the team prefers, and tagged like any other file. A team can build an application with Product Atlas without ever writing a user story.
 

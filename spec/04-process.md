@@ -80,7 +80,7 @@ Agents propose a depth at V0 generation, from the zone's criticality and the num
 
 ## Capacity check
 
-Framing ends with a capacity check, once the V0 exists. Agents propose an order of magnitude of comprehension effort for each zone, from its review depth. Each role corrects it and compares the total with its available capacity in the cycle (see [Progress and forecasting](07-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand. What is trimmed stays inactive, unvalidated V0 material until a later scope takes it up.
+Framing ends with a capacity check, once the V0 exists. The review depth of each zone gives its weight. Each role compares the total weight of its zones with what it can validate in a cycle (see [Progress and forecasting](07-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand. What is trimmed stays inactive, unvalidated V0 material until a later scope takes it up.
 
 ## Alignment work, zone by zone
 
@@ -116,7 +116,7 @@ The map owner tells the agent, in their own words and without looking, what the 
 - it runs an adversarial pass, hunting for inconsistencies, regressions and hidden impacts;
 - it records the decisions the account reveals, links the tests that express a business rule to the decision behind it (see [Human controls](08-knowledge-capital-and-safeguards.md#human-controls)), and writes down what the owner knows and the repository does not, so that another person or an agent could take the zone over.
 
-Each gap reopens the review on that point: the owner goes back to the zone, fixes it, or explicitly accepts the gap. **The zone is validated when no gap remains and its owner vouches for it.** The agent records the validation with the account and the repository state it applies to, logs the time spent and proposes a new estimate of the remaining effort (see [Progress and forecasting](07-progress-and-forecasting.md)). The maps, indicators and forecast are regenerated from the repository, without any ceremony.
+Each gap reopens the review on that point: the owner goes back to the zone, fixes it, or explicitly accepts the gap. **The zone is validated when no gap remains and its owner vouches for it.** The agent records the validation with the account and the repository state it applies to. The maps, indicators and forecast (see [Progress and forecasting](07-progress-and-forecasting.md)) are regenerated from the repository, without any ceremony.
 
 The account grows with the review depth. A light zone needs none: the owner vouches from the summary and the sample. A standard zone needs a short one. A deep zone needs a detailed one, covering every rule and every way the zone can fail.
 

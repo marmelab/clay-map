@@ -52,7 +52,7 @@ Owns the technical side of the software and drives agents to correct implementat
 
 ## AI agents
 
-Instrumented collaborators that prepare updates and computations; humans remain responsible for the estimates and validations that commit them.
+Instrumented collaborators that prepare updates and computations; humans remain responsible for the review depths and validations that commit them.
 
 **Responsibilities:**
 

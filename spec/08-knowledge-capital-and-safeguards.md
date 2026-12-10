@@ -43,6 +43,6 @@ Humans see decision-oriented summaries first:
 - **Attention budgets.** Each person has a cap on topics in progress and on requests per window. Once it is reached, agents stop producing items to validate for that person and work elsewhere, or the excess becomes visible as a bottleneck in the [forecast](07-progress-and-forecasting.md).
 - **Protected focus blocks.** People can block uninterrupted time. These blocks appear as unavailability in the map and are respected by agents and humans alike.
 - **Pull-based coordination views.** The "what others expect from me" view is consulted during decision windows; it does not push continuous notifications (see [Input requests](06-coordination.md#input-requests)).
-- **Measuring fragmentation.** Requests received, topic switches, urgent interruptions and overflowing windows are recorded alongside the [lightweight time logging](07-progress-and-forecasting.md#lightweight-time-logging). They are a team health indicator, never an individual productivity measure.
+- **Measuring fragmentation.** Requests received, topic switches, urgent interruptions and overflowing windows are recorded by the agents. They are a team health indicator, never an individual productivity measure.
 
 Remaining questions: see [Open questions — Attention management](10-open-questions.md#attention-management).
