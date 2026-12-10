@@ -20,19 +20,19 @@ A small project may need a single cycle. A large requirements document must firs
 Every cycle follows the same steps. The first four take a day or two at most; alignment work (step 5) takes up most of the cycle.
 
 1. **Scope decision.** The Product Owner and the product engineer, with the developer, choose the features, journeys and technical topics the cycle will cover. They weigh business value, deadlines, budget and dependencies, along with the acceptance the Product Owner will run during the cycle. They also state what goes first if the scope must shrink.
-2. **[Framing](#framing).** The team clarifies its initial understanding, its assumptions and the choices left open.
+2. **[Framing](#framing).** The team clarifies its understanding, its assumptions and the choices left open.
 3. **[V0 generation](#v0-generation).** Agents produce a first draft of the whole scope, together with a functional map and a technical map of that scope. Both maps are updated continuously as understanding progresses.
 4. **Capacity check.** Each role estimates the comprehension effort of each zone at its [review depth](#review-depth) and compares the total with its available capacity in the cycle (see [Progress and forecasting](07-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand.
 5. **[Alignment work](#alignment-work-zone-by-zone).** This is the bulk of the cycle. Each role refines the V0 zone by zone, until each zone is understood and [validated](#validating-a-zone).
 6. **[Stabilization](#converging).** The last days of the cycle are reserved for closing zones.
-7. **Checkpoint.** At the end of the cycle, the team meets to review what was understood and validated, look at the results of the previous cycle's [acceptance](#acceptance), hold a retrospective on the way of working, and make the next scope decision.
-8. **Cooldown.** The team chooses its length, for instance one day in a two-week cycle. With agents, everything moves too fast, and the cooldown gives people room to breathe. Each person explores related topics of their choice: a developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests and do not generate the next draft before the scope decision, which the cooldown's lessons feed. The cooldown is not the right moment to fix bugs.
+7. **Checkpoint.** At the end of the cycle, the team meets to review what was understood and validated, look at the results of the previous cycle's [acceptance](#acceptance), and hold a retrospective on the way of working.
+8. **Cooldown.** The team chooses its length, for instance one day in a two-week cycle. With agents, everything moves too fast, and the cooldown gives people room to breathe. Each person explores related topics of their choice: a developer who lacks the background to decide on real-time features may take a day to explore those technologies. Agents hold their requests. The cooldown is not the right moment to fix bugs.
 
 Three rules hold throughout the cycle:
 
 - **Time is fixed, scope is variable.** The scope fits human capacity, not agent capacity. It can shrink during the cycle, never grow. The cycle's limited human capacity gives back the argument to say "no" that cheap code took away.
 - **All topics share the same priority.** Priorities decide what goes into the next cycle and what doesn't. They do not set the order of work within the cycle: participants pick their topics freely.
-- **An urgent matter that cannot wait for the next cycle is taken immediately.**
+- **An urgent matter that cannot wait for the next cycle is taken immediately.** It must meet the urgency criterion agreed by the team (see [Attention economics](08-knowledge-capital-and-safeguards.md#attention-economics)), and its use is tracked.
 
 Drift, acceptance gaps and user testing results send zones back to "uncertain / to revisit", and they re-enter this loop. Every scope or validation change stays recorded in history.
 
@@ -49,6 +49,8 @@ Framing aligns the client and the team on the goals, constraints and open choice
 Framing usually takes two to four hours. The Product Owner may skip the meeting when the inputs are clear enough, but their presence is recommended.
 
 Framing does not aim at a precise description of all requirements or of the final solution. Like Lean Startup, Product Atlas postpones decisions until there is enough evidence and understanding to make them reliably. The initial requirements or brief are good enough to start, even if they are incomplete or partially incorrect.
+
+In later cycles, framing is shorter and follows the scope decision in the same session. It starts from what the project has learned rather than from the brief: the state of the maps, acceptance gaps, user testing results and open questions. Besides assumptions and open choices, it lists the ready zones the new scope will touch. The V0 may modify only those; it builds on the others without changing them.
 
 ## V0 generation
 
@@ -126,7 +128,7 @@ Working out of sync has a risk: each fix on one map drifts zones on the other, a
 
 A feature is **ready** when it is validated on the functional map and the technical zones it rests on are validated too, each at its review depth and with the required evidence, and no validation has drifted beyond tolerance since. It is the "definition of done" of Product Atlas.
 
-Features become ready in no particular order, as a result of the functional and technical work combined. A zone can be validated without any change from the V0 if the agent's work was properly aligned. It can also be rebuilt from scratch, from the validated specifications, the map, the decisions and the behavior tests, if the code quality is insufficient or the architecture needs improvement.
+Features become ready in no particular order, as a result of the functional and technical work combined. A zone can be validated without any change from the V0 if the agent's work was properly aligned. It can also be rebuilt from scratch, from the validated specifications, the map, the decisions and the behavior tests, if the code quality is insufficient or the architecture needs improvement. Agents do not regenerate the same behavior twice, so a rebuilt zone loses its validations and must be validated again on both maps.
 
 The goal of a cycle is that its entire scope is ready, leaving no zone uncertain or incomplete.
 
@@ -156,7 +158,7 @@ Accepted features are marked ready for production. The others are marked with a 
 
 The product engineer and the developer see the acceptance results arrive at the end of the batch. Nothing reaches them during their cycle.
 
-**Validation and acceptance are distinct.** The product engineer and the developer *validate* during the cycle. The client *accepts* after it. Most acceptance gaps come from misunderstandings of the context.
+**Validation and acceptance are distinct.** The product engineer and the developer *validate* during the cycle. The client *accepts* after it.
 
 When the context requires it, for contractual or regulatory reasons, acceptance can cover several cycles at once, as a release acceptance, with the same offset.
 
