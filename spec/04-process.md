@@ -58,7 +58,7 @@ One or more agents broadly implement the cycle's scope based on the framing. Thi
 
 - an explorable application, complete but not presumed production-ready;
 - a first set of automated tests, whose expectations do not yet count as human validation;
-- a list of questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies);
+- a list of questions, assumptions and choices to challenge (business, data, architecture, interfaces, dependencies), each tagged on the zone it concerns, or on the one with the most dependents when it spans several;
 - both comprehension maps for that scope, with every known element marked as uncertain and unvalidated;
 - a proposed review depth for each zone, which the map owner confirms or corrects;
 - ideally, several variants where the brief leaves the solution open, so that the V0 does not anchor the discussion on the agent's first choice.
@@ -83,7 +83,7 @@ Within the cycle's scope, each role works on its own map, one zone at a time. Th
 
 **Working on a zone.** Both roles follow the same steps:
 
-1. **Explore** the zone at its review depth.
+1. **Explore** the zone at its review depth, including the questions, assumptions and variants the V0 tagged on it.
 2. **Challenge** what the agent produced, with the help of agents if needed.
 3. **Fix** alignment problems. A quick fix is asked of the agent immediately. A more complex issue is documented in a written **alignment report**, which the agent uses to modify the application, the documentation, the tests and the map.
 4. **Review** the agent's changes against the report and the intended result.
@@ -104,7 +104,7 @@ What differs is the entry point and the questions asked:
 Feeling confident is not enough: a tired person validates without understanding, and that validation looks just like a real one. Validating a zone requires evidence, in proportion to its review depth:
 
 - **Tests:** the map owner reviews the zone's behavior tests and confirms they check the right expectations. Tests that express a business rule are linked to the decision behind that rule (see [Human controls](08-knowledge-capital-and-safeguards.md#human-controls)).
-- **Decisions:** the choices made in the zone and the questions still open are recorded.
+- **Decisions:** the choices made in the zone are recorded, and every question tagged on it is settled or explicitly left open.
 - **Adversarial pass:** an adversarial agent has hunted for inconsistencies, regressions and hidden impacts. Each finding is fixed or explicitly accepted.
 
 Once this evidence is gathered:
