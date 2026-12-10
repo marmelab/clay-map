@@ -1,6 +1,15 @@
 # 5. Comprehension map
 
-The comprehension map is the main artifact of the method. It replaces the traditional backlog as the central representation of progress and understanding within the project.
+> **TL;DR** — Two maps replace the backlog. They show what humans have understood and vouch for, zone by zone, not what agents have produced.
+>
+> - **Two maps:** the product engineer owns the functional map (journeys, features), the developer owns the technical map (the code tree). Each works on their own map without waiting for the other.
+> - **Zones:** each tile is a zone with a status (*to validate*, *under review*, *validated*) and a review depth, which is the human effort it needs.
+> - **Built from Git:** files carry their functional tag, statuses and review depth as comments. A script or an agent regenerates both maps from the repository in seconds.
+> - **Updated by the agent:** nobody edits a map by hand. Participants tell their agent what happened; the agent checks the explain-back, updates the tags and commits.
+> - **Drift:** each validated zone shows how much it changed since its validation, by whom and why, computed from the Git history.
+> - **Limits:** the maps stop at validation. Readiness, acceptance and priorities are decided elsewhere.
+>
+> The maps hold no specification: they show how far comprehension has progressed over what the repository holds.
 
 Within a [comprehension cycle](04-process.md#comprehension-cycles), actions to take are derived from the zones the map shows as *to validate*, drifted or blocked in the cycle's scope. Deciding what enters that scope is not the map's job.
 
@@ -50,7 +59,7 @@ Both maps are views of the same repository, and **Git is what synchronizes them*
 
 - **The technical map needs no tags**: its tree is the tree of directories and files.
 - **Every file carries a functional tag**: which feature or journey it serves. Code, tests, docs, decisions, questions and assumptions are all tagged. The tag is a path in the functional tree, written as a comment in the file, for instance `// @functionalMap approveLeave.twoStepApproval`. Each segment is a level of the hierarchy, so the tags alone are enough to build the tree of zones.
-- **Statuses are recorded the same way**, as a word after the tag: `underReview` or `validated`. A file without a status is *to validate*. The comment states neither who validated nor when: the commit that adds it already records the author and the date.
+- **Statuses are recorded the same way**, as a word after the tag: `underReview` or `validated`. A file without a status is *to validate*. The comment states neither who validated nor when: the commit that adds it already records the author and the date. The agent commits in the name of the person who validated, outside specialists included, so the author is always a human.
 - **Review depths too**, with a dedicated tag giving the depth of the file's zone on each map, for instance `// @reviewDepth functional:standard technical:deep`. When the files of a zone disagree, the deepest wins, so a single critical file is enough to raise the whole zone.
 - **Dependencies between zones are computed from the code**: if a zone relies on code that belongs to another zone, the map links the two. Some dependencies do not show in the code, for instance two features reading the same data. The agent spots them, or a participant points them out, and they are declared with a tag, for instance `// @dependsOn approveLeave.twoStepApproval`.
 - **A script or an agent regenerates both maps** from any state of the repository: the technical map from the file tree, the functional map from the tags, the statuses and review depths of both from the other tags, and the links between zones from the dependencies. It takes a few seconds.
@@ -84,7 +93,7 @@ For example, the product engineer has finished reviewing the two-step approval:
 >
 > **Agent:** Recorded as a decision. Two-step approval is validated: I updated the validation tags in the six files of the zone, committed, and regenerated the functional map.
 
-The product engineer spent a minute explaining the zone (see [Validating a zone](04-process.md#validating-a-zone)) and none filling in a form. The same goes for any other change: "I'm starting on reminders", "the reminder rules are wrong, send reminders back to validate", "what changed in balance calculation since I validated it?". Humans review the commits that record comprehension and validations; the agent does the rest.
+The product engineer spent a minute explaining the zone (see [Validating a zone](04-process.md#validating-a-zone)) and none filling in a form. The same goes for any other change: "I'm starting on reminders", "the reminder rules are wrong, send reminders back to validate", "what changed in balance calculation since I validated it?". Each owner reads the commits their own agent makes to record their comprehension and validations; the agent does the rest. This is not a review by the other role, which the method does without (see [No Reviews, No Pull Requests](06-coordination.md#no-reviews-no-pull-requests)).
 
 ## Validation and drift
 
@@ -98,7 +107,7 @@ Functional drift looks only at the behavior tests and business rules tagged on t
 
 The two maps share the dependency graph and the validation states. A file tagged with a feature links the two: changing it can call into question both the technical validation of its component and the functional validation of its feature (see [Dependencies and propagation](06-coordination.md#dependencies-and-propagation)).
 
-> **How Git computes the drift.** The commit that added a validation comment marks the validated state; `git blame` or `git log -S` finds it. The drift of a zone is the diff between that commit and the current state, restricted to the files of the zone: the files carrying its tag on the functional map, the files of its directory on the technical map. Changed lines over the size of the zone give the percentage; the authors and messages of the commits in between say who changed it and why. A file that joined the zone after its validation has no validation comment, which is how it shows as unvalidated.
+> **How Git computes the drift.** The commit that added a validation comment marks the validated state; `git blame` or `git log -S` finds it. The drift of a zone is the diff between that commit and the current state, restricted to the files of the zone: the files carrying its tag on the functional map, the files of its directory on the technical map. The lines of the map tags themselves are ignored, so that changing a status on one map does not make the other drift. Changed lines over the size of the zone give the percentage; the authors and messages of the commits in between say who changed it and why. A file that joined the zone after its validation has no validation comment, which is how it shows as unvalidated.
 
 ## Visualization
 
