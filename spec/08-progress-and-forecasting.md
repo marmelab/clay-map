@@ -1,4 +1,4 @@
-# 7. Progress and forecasting
+# 8. Progress and forecasting
 
 > **TL;DR** — Progress is what humans vouch for. The forecast is a range of cycles, not a date.
 >
@@ -15,14 +15,14 @@ A V0 looks finished on day two (see [Diagnosis](01-diagnosis.md#the-value-of-sof
 
 **A zone counts when it is validated, and not before.** Time spent on it proves nothing: two hours of work can settle a question, or uncover a bigger one.
 
-A login workflow takes more effort to understand than a page footer. The [review depth](04-process.md#review-depth) already expresses that difference, so it gives each zone its **weight**: for example, 1 for light, 3 for standard and 8 for deep. Each team picks its own scale, and keeps it so that cycles remain comparable. The numbers express proportions, not hours. Two zones of the same depth rarely take the same time, but the differences even out over a cycle. A zone far heavier than the others is usually several zones, and should be split.
+A login workflow takes more effort to understand than a page footer. The [review depth](05-process.md#review-depth) already expresses that difference, so it gives each zone its **weight**: for example, 1 for light, 3 for standard and 8 for deep. Each team picks its own scale, and keeps it so that cycles remain comparable. The numbers express proportions, not hours. Two zones of the same depth rarely take the same time, but the differences even out over a cycle. A zone far heavier than the others is usually several zones, and should be split.
 
 Two figures describe the state of the project:
 
 - **The validated weight of each map**, compared with the total weight of the scope. Each map keeps its own percentage. With 80% validated on the functional map and 20% on the technical one, an average of 50% would look healthy, while few features can be ready and the developer's work sets the end date.
-- **The number of [ready](04-process.md#ready-state) features**, which combines both maps. It moves late, since a feature needs all its zones validated, but it is the figure the client understands.
+- **The number of [ready](05-process.md#ready-state) features**, which combines both maps. It moves late, since a feature needs all its zones validated, but it is the figure the client understands.
 
-Both are computed from the repository: the weights from the `@reviewDepth` tags, the validated weight at any date from the status tags and their Git history (see [Built from the repository](05-comprehension-map.md#built-from-the-repository)).
+Both are computed from the repository: the weights from the `@reviewDepth` tags, the validated weight at any date from the status tags and their Git history (see [Built from the repository](06-comprehension-map.md#built-from-the-repository)).
 
 Two rules keep these figures honest:
 
@@ -39,7 +39,7 @@ Two rules keep these figures honest:
 
 ## During the cycle: does the scope still fit?
 
-**After the V0**, at the [capacity check](04-process.md#capacity-check), each role compares the weight of the scope on its map with what it usually validates in a cycle. In the first cycle, there is no history yet: each role looks at its zones and judges whether it can understand them all in the time it has. When in doubt, it takes less.
+**After the V0**, at the [capacity check](05-process.md#capacity-check), each role compares the weight of the scope on its map with what it usually validates in a cycle. In the first cycle, there is no history yet: each role looks at its zones and judges whether it can understand them all in the time it has. When in doubt, it takes less.
 
 **Later in the cycle**, the agent compares the weight still to validate with the time left, and reports when the scope no longer fits. The scope then shrinks, in the order decided at framing.
 
@@ -82,14 +82,14 @@ The forecast comes with the state of each feature: not drafted, drafted, ready o
 
 ## Example
 
-Here is how one team applies these principles; another could calculate differently. It has been building the leave management application for three cycles of two weeks. Five features are not drafted yet, so the remaining weight is a range.
+Here is how one team applies these principles; another could calculate differently. It has been building the leave management application for two cycles of two weeks. Fifteen features are not drafted yet, so the remaining weight is a range.
 
 | | Functional map | Technical map |
 | --- | --- | --- |
-| Remaining weight, drafted or not | 50 to 70 | 60 to 80 |
-| Validation rate, per cycle | 25 | 20 |
-| **Cycles needed** | **2 to 3** | **3 to 4** |
+| Remaining weight, drafted or not | 50 to 60 | 50 to 80 |
+| Validation rate, per cycle | 60 | 50 |
+| **Cycles needed** | **1** | **1 to 2** |
 
-The technical map is the slowest: three to four cycles, plus one for the last acceptance. The client reads:
+The technical map is the slowest: one to two cycles, plus one for the last acceptance. The client reads:
 
-> Of 16 features, 6 are accepted, 3 are ready for you to accept, 2 are drafted but not ready, and 5 are not drafted. We expect to finish in 4 to 5 cycles, or 8 to 10 weeks. The technical side sets the pace, and the payroll export is the main unknown.
+> Of 45 features, 11 are accepted, 15 are ready for you to accept, 4 are drafted but not ready, and 15 are not drafted. We expect to finish in 2 to 3 cycles, or 4 to 6 weeks. The technical side sets the pace, and the payroll export is the main unknown.

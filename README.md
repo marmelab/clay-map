@@ -12,14 +12,15 @@ The method is still being designed: it is not final yet.
 
 1. [Diagnosis](spec/01-diagnosis.md) — why a new method
 2. [Product Atlas in a nutshell](spec/02-principles.md) — ambition, values and principles
-3. [Roles and responsibilities](spec/03-roles.md) — Product Owner, product engineer, developer, agents, outside specialists, end users
-4. [Process](spec/04-process.md) — time-boxed cycles from framing to cooldown, zone-by-zone alignment and validation, experiments and outside expertise, acceptance one cycle behind, planned user testing, deployment
-5. [Comprehension map](spec/05-comprehension-map.md) — the core of the method: two maps, one repository, and their visualization
-6. [Coordination](spec/06-coordination.md) — no reviews, input requests, who is waiting for whom, protecting attention
-7. [Progress and forecasting](spec/07-progress-and-forecasting.md) — validated weight per map, sizing a cycle, how many cycles remain
-8. [Knowledge capital](spec/08-knowledge-capital.md) — code as the main source of knowledge and what completes it, which source tells the truth, protected behavior tests, handing over a zone
-9. [Comparison with classic methods](spec/09-comparison.md)
-10. [Open questions](spec/10-open-questions.md) — what remains to be designed
+3. [A cycle, day by day](spec/03-example.md) — the story of a fictional team and its first cycle
+4. [Roles and responsibilities](spec/04-roles.md) — Product Owner, product engineer, developer, agents, outside specialists, end users
+5. [Process](spec/05-process.md) — time-boxed cycles from framing to cooldown, zone-by-zone alignment and validation, experiments and outside expertise, acceptance one cycle behind, planned user testing, deployment
+6. [Comprehension map](spec/06-comprehension-map.md) — the core of the method: two maps, one repository, and their visualization
+7. [Coordination](spec/07-coordination.md) — no reviews, input requests, who is waiting for whom, protecting attention
+8. [Progress and forecasting](spec/08-progress-and-forecasting.md) — validated weight per map, sizing a cycle, how many cycles remain
+9. [Knowledge capital](spec/09-knowledge-capital.md) — code as the main source of knowledge and what completes it, which source tells the truth, protected behavior tests, handing over a zone
+10. [Comparison with classic methods](spec/10-comparison.md)
+11. [Open questions](spec/11-open-questions.md) — what remains to be designed
 
 ## Contributing
 
@@ -27,5 +28,5 @@ Git carries the history of decisions: the spec describes the current state of th
 
 - Changing a principle goes through an argued pull request.
 - A mechanism that has been tested on a real project is updated with what the trial taught.
-- A new open question is added to [Open questions](spec/10-open-questions.md); once settled, it is removed from there and folded into the relevant chapter.
-- Avoid speed vocabulary (fast, quickly, sprint, velocity) when describing human work (see [Comparison](spec/09-comparison.md)).
+- A new open question is added to [Open questions](spec/11-open-questions.md); once settled, it is removed from there and folded into the relevant chapter.
+- Avoid speed vocabulary (fast, quickly, sprint, velocity) when describing human work (see [Comparison](spec/10-comparison.md)).

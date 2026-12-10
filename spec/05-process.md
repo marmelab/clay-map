@@ -1,4 +1,4 @@
-# 4. Process
+# 5. Process
 
 > **TL;DR** — Agents draft the whole scope at once; humans spend the cycle understanding and validating it.
 >
@@ -28,7 +28,7 @@ Three rules hold throughout the cycle:
 
 - **Time is fixed, scope is variable.** The scope fits human capacity, not agent capacity. It can shrink during the cycle, never grow. The cycle's limited human capacity gives back the argument to say "no" that cheap code took away.
 - **Priorities set the scope, not the order of work.** They decide what goes into the next cycle, and what is dropped first if the scope must shrink. Within the cycle, participants pick their topics freely.
-- **An urgent matter that cannot wait for the next cycle is taken immediately.** It must meet the team's [urgency criterion](06-coordination.md#urgency), and the agent records it.
+- **An urgent matter that cannot wait for the next cycle is taken immediately.** It must meet the team's [urgency criterion](07-coordination.md#urgency), and the agent records it.
 
 Changes by the other role, acceptance gaps and user testing results can send zones back to *to validate*, and they re-enter this loop. Every scope or validation change stays recorded in history.
 
@@ -80,13 +80,13 @@ Agents propose a depth at V0 generation, from the zone's criticality and the num
 
 ## Capacity check
 
-Framing ends with a capacity check, once the V0 exists. The review depth of each zone gives its weight. Each role compares the total weight of its zones with what it can validate in a cycle (see [Progress and forecasting](07-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand. What is trimmed stays inactive, unvalidated V0 material until a later scope takes it up.
+Framing ends with a capacity check, once the V0 exists. The review depth of each zone gives its weight. Each role compares the total weight of its zones with what it can validate in a cycle (see [Progress and forecasting](08-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand. What is trimmed stays inactive, unvalidated V0 material until a later scope takes it up.
 
 ## Alignment work, zone by zone
 
 Within the cycle's scope, each role works on its own map, one zone at a time. The product engineer and the developer do not wait for each other.
 
-**Choosing a zone.** Each role picks its next zone freely, guided by uncertainty, structural risk and dependencies. Starting with the foundations (data, authentication, infrastructure) usually pays off, since everything else rests on them. Each role also looks at the zones the other role changed since their validation (see [Validation and drift](05-comprehension-map.md#validation-and-drift)), then at open [input requests](06-coordination.md#input-requests), to pick a zone that isn't waiting for an answer, or to answer a request that others are waiting for.
+**Choosing a zone.** Each role picks its next zone freely, guided by uncertainty, structural risk and dependencies. Starting with the foundations (data, authentication, infrastructure) usually pays off, since everything else rests on them. Each role also looks at the zones the other role changed since their validation (see [Validation and drift](06-comprehension-map.md#validation-and-drift)), then at open [input requests](07-coordination.md#input-requests), to pick a zone that isn't waiting for an answer, or to answer a request that others are waiting for.
 
 **Working on a zone.** Both roles follow the same steps:
 
@@ -114,9 +114,9 @@ The map owner tells the agent, in their own words and without looking, what the 
 
 - it compares the account with the code, the tests and the decisions, and flags the gaps: a behavior the owner did not mention, a test that checks something else, a question tagged on the zone and still open;
 - it runs an adversarial pass, hunting for inconsistencies, regressions and hidden impacts;
-- it records the decisions the account reveals, links the tests that express a business rule to the decision behind it (see [Protecting behavior tests](08-knowledge-capital.md#protecting-behavior-tests)), and writes down what the owner knows and the repository does not, so that another person or an agent could take the zone over.
+- it records the decisions the account reveals, links the tests that express a business rule to the decision behind it (see [Protecting behavior tests](09-knowledge-capital.md#protecting-behavior-tests)), and writes down what the owner knows and the repository does not, so that another person or an agent could take the zone over.
 
-Each gap reopens the review on that point: the owner goes back to the zone, fixes it, or explicitly accepts the gap. **The zone is validated when no gap remains and its owner vouches for it.** The agent records the validation with the account and the repository state it applies to. The maps, indicators and forecast (see [Progress and forecasting](07-progress-and-forecasting.md)) are regenerated from the repository, without any ceremony.
+Each gap reopens the review on that point: the owner goes back to the zone, fixes it, or explicitly accepts the gap. **The zone is validated when no gap remains and its owner vouches for it.** The agent records the validation with the account and the repository state it applies to. The maps, indicators and forecast (see [Progress and forecasting](08-progress-and-forecasting.md)) are regenerated from the repository, without any ceremony.
 
 The account grows with the review depth. A light zone needs none: the owner vouches from the summary and the sample. A standard zone needs a short one. A deep zone needs a detailed one, covering every rule and every way the zone can fail.
 
@@ -129,7 +129,7 @@ A zone is never validated once and for all: the other role's work can change it 
 Working out of sync has a risk: each fix on one map touches zones on the other, and the cycle never settles. The method sets no numeric drift threshold. Two rules, applied by the agent, are enough.
 
 - **A functional validation holds as long as the behavior holds.** If the behavior tests and business rules of a feature are unchanged and the tests pass, the product engineer's validation stands, however much the code moved underneath. Refactoring costs the product engineer nothing.
-- **A technical validation is the developer's call.** When a validated technical zone changes, the agent summarizes what changed and why. The developer reads the summary in their next decision window (see [Protecting attention](06-coordination.md#protecting-attention)) and either keeps the validation or sends the zone back to *to validate*.
+- **A technical validation is the developer's call.** When a validated technical zone changes, the agent summarizes what changed and why. The developer reads the summary in their next decision window (see [Protecting attention](07-coordination.md#protecting-attention)) and either keeps the validation or sends the zone back to *to validate*.
 
 Many teams will also want a **stabilization** habit: in the last days of the cycle, changes that would reopen a zone validated by the other role are limited to fixing defects, and anything else waits for the next scope decision.
 
@@ -137,7 +137,7 @@ Many teams will also want a **stabilization** habit: in the last days of the cyc
 
 A feature is **ready** when it is validated on the functional map, the technical zones it rests on are validated too, each at its review depth, and every one of these validations still holds. It is the "definition of done" of Product Atlas.
 
-Features become ready in no particular order, as a result of the functional and technical work combined. A zone can be validated without any change from the V0 if the agent's work was properly aligned. It can also be reworked in depth if the code quality is insufficient or the architecture needs improvement. The agent then starts from the existing code, not from the documentation, because the code holds rules and edge cases [written nowhere else](08-knowledge-capital.md#what-the-repository-holds). When most of a zone is rewritten, the behavior tests cannot prove that nothing was lost, so the zone loses its validations and must be validated again on both maps.
+Features become ready in no particular order, as a result of the functional and technical work combined. A zone can be validated without any change from the V0 if the agent's work was properly aligned. It can also be reworked in depth if the code quality is insufficient or the architecture needs improvement. The agent then starts from the existing code, not from the documentation, because the code holds rules and edge cases [written nowhere else](09-knowledge-capital.md#what-the-repository-holds). When most of a zone is rewritten, the behavior tests cannot prove that nothing was lost, so the zone loses its validations and must be validated again on both maps.
 
 The goal of a cycle is that its entire scope is ready, leaving no zone uncertain or incomplete.
 
@@ -145,7 +145,7 @@ The goal of a cycle is that its entire scope is ready, leaving no zone uncertain
 
 The checkpoint closes the cycle. The team looks at three things.
 
-**What is ready.** Ready features form the [acceptance](#acceptance) batch. Before the batch is frozen, an adversarial agent goes over it as a whole, hunting for what zone-by-zone work cannot see: interactions between features and inconsistencies across journeys. The other zones are not carried over automatically: they stay out of the batch, keep their state, and return to the next scope decision. The team then decides whether to finish, rethink or drop them. This is the **circuit breaker**. The team also settles what to do with the [requests still unanswered](06-coordination.md#rules).
+**What is ready.** Ready features form the [acceptance](#acceptance) batch. Before the batch is frozen, an adversarial agent goes over it as a whole, hunting for what zone-by-zone work cannot see: interactions between features and inconsistencies across journeys. The other zones are not carried over automatically: they stay out of the batch, keep their state, and return to the next scope decision. The team then decides whether to finish, rethink or drop them. This is the **circuit breaker**. The team also settles what to do with the [requests still unanswered](07-coordination.md#rules).
 
 **The previous batch.** The team reads the acceptance results: accepted features, minor fixes made along the way, comprehension gaps and overturned decisions.
 
@@ -158,7 +158,7 @@ The checkpoint closes the cycle. The team looks at three things.
 | Acceptance gaps on lightly reviewed zones | Review depths are misjudged |
 | Business decisions overturned at acceptance | The product engineer decides too much alone |
 | Many provisional decisions | The Product Owner is not available enough |
-| Frequent urgent interruptions, old open requests, or many zones *under review* at once | Attention is fragmented (see [Protecting attention](06-coordination.md#protecting-attention)) |
+| Frequent urgent interruptions, old open requests, or many zones *under review* at once | Attention is fragmented (see [Protecting attention](07-coordination.md#protecting-attention)) |
 
 ## Cooldown
 
@@ -173,7 +173,7 @@ The cooldown is not the right moment to fix bugs.
 Any participant can start an experiment or call in outside expertise when a zone needs it, without waiting for the end of the cycle.
 
 - **Disposable prototypes** test an architecture, a performance hypothesis, an integration or an interaction, for instance in a fork of the V0. Lessons are kept even when the experimental code is abandoned.
-- **Outside specialists** (UX designer, security expert, architect, accessibility or legal expert) are not part of the team. They are called on occasionally, on a precise issue. The request goes through the usual [input request](06-coordination.md#input-requests) with a named person. Agents prepare a briefing so that the specialist's time goes to judgment, not to discovering the project.
+- **Outside specialists** (UX designer, security expert, architect, accessibility or legal expert) are not part of the team. They are called on occasionally, on a precise issue. The request goes through the usual [input request](07-coordination.md#input-requests) with a named person. Agents prepare a briefing so that the specialist's time goes to judgment, not to discovering the project.
 
 Their conclusions land in the repository like any other work: decisions, evidence, tests and tags. A specialist can validate a zone in their field. That validation is recorded on the zone and can be reopened like the others.
 
@@ -199,7 +199,7 @@ Accepted features are marked ready for production.
 
 Acceptance results reach the product engineer and the developer at the checkpoint, not during their cycle. This protects the team's focus; it does not restrict what the Product Owner can see or ask. The offset has a cost: a gap found during acceptance is handled in the following scope decision, one to two cycles after the work was done.
 
-The Product Owner hands over the results as a **test report**, in whatever form suits them. At the checkpoint, the product engineer or the developer gives it to an agent, which applies it to the repository. An accepted feature changes nothing there, since the maps stop at validation (see [Statuses](05-comprehension-map.md#statuses)). A rejected feature or an overturned decision sends the files of the zones concerned back to *to validate*, and the agent writes the gap down in a file tagged on the zone. When the report leaves it unclear whether a feature is rejected, the agent asks the Product Owner instead of deciding: rejecting is their call.
+The Product Owner hands over the results as a **test report**, in whatever form suits them. At the checkpoint, the product engineer or the developer gives it to an agent, which applies it to the repository. An accepted feature changes nothing there, since the maps stop at validation (see [Statuses](06-comprehension-map.md#statuses)). A rejected feature or an overturned decision sends the files of the zones concerned back to *to validate*, and the agent writes the gap down in a file tagged on the zone. When the report leaves it unclear whether a feature is rejected, the agent asks the Product Owner instead of deciding: rejecting is their call.
 
 **Validation and acceptance are distinct.** The product engineer and the developer *validate* during the cycle. The client *accepts* after it.
 

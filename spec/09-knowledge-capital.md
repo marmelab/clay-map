@@ -1,4 +1,4 @@
-# 8. Knowledge capital
+# 9. Knowledge capital
 
 > **TL;DR** — The code holds most of what the team knows about the product. Everything else in the repository says what the code cannot.
 >
@@ -19,16 +19,16 @@ But the code does not say everything. It shows that a manager's own request skip
 
 | Source | What it adds to the code |
 | --- | --- |
-| **Decisions** | Why a rule exists, which alternatives were dismissed, and what follows from it. Answered [input requests](06-coordination.md#input-requests) are decisions too. |
+| **Decisions** | Why a rule exists, which alternatives were dismissed, and what follows from it. Answered [input requests](07-coordination.md#input-requests) are decisions too. |
 | **Behavior tests** | Which behaviors are intended and must survive a change in the code. |
 | **Documentation** | The need, the external constraints and the vocabulary. |
-| **Validation accounts** | What a person understood and vouched for when [validating a zone](04-process.md#validating-a-zone), including what they knew and the repository did not. |
+| **Validation accounts** | What a person understood and vouched for when [validating a zone](05-process.md#validating-a-zone), including what they knew and the repository did not. |
 | **Results** | What experiments, user tests and acceptance taught, failures and gaps included. |
 | **Agentic harness** | The context, rules, scripts and checks that keep agents from repeating past mistakes. |
 
-All of it lives in the repository with the code, tagged on the zones it concerns (see [Built from the repository](05-comprehension-map.md#built-from-the-repository)). The Git history ties it together: it tells who decided or validated what, when, and on which state of the code. Maps, forecasts and briefings are computed from it, so nobody maintains them.
+All of it lives in the repository with the code, tagged on the zones it concerns (see [Built from the repository](06-comprehension-map.md#built-from-the-repository)). The Git history ties it together: it tells who decided or validated what, when, and on which state of the code. Maps, forecasts and briefings are computed from it, so nobody maintains them.
 
-**Validated code is not disposable.** A V0 that nobody has validated can be thrown away, because it holds only the agent's assumptions. Once a zone is validated, its code holds rules that people have understood and settled, and that no document lists in full. Writing it again from the documentation would lose them. A zone that needs a deep technical overhaul is therefore reworked from its existing code (see [Ready state](04-process.md#ready-state)).
+**Validated code is not disposable.** A V0 that nobody has validated can be thrown away, because it holds only the agent's assumptions. Once a zone is validated, its code holds rules that people have understood and settled, and that no document lists in full. Writing it again from the documentation would lose them. A zone that needs a deep technical overhaul is therefore reworked from its existing code (see [Ready state](05-process.md#ready-state)).
 
 ## Which source tells the truth
 
@@ -42,7 +42,7 @@ Specifications and documentation help to read the other three. When they contrad
 
 A rule that appears only in the code needs no document of its own: most rules are in that case, and the owner meets them while reviewing the zone. The agent records a decision when someone changes a rule, or settles one that was in doubt.
 
-**When decisions, tests and code disagree, the agent does not choose.** Suppose a decision says that a leave longer than five days goes to HR, while the code sends it there after three. The code may be wrong, or someone may have changed the rule without recording it. The agent flags the gap on the zone, and its owner settles it, with the Product Owner if no source gives the answer (see [Business decisions](04-process.md#alignment-work-zone-by-zone)).
+**When decisions, tests and code disagree, the agent does not choose.** Suppose a decision says that a leave longer than five days goes to HR, while the code sends it there after three. The code may be wrong, or someone may have changed the rule without recording it. The agent flags the gap on the zone, and its owner settles it, with the Product Owner if no source gives the answer (see [Business decisions](05-process.md#alignment-work-zone-by-zone)).
 
 When they all agree, it is not proof either: the same agents may have written all three from the same misunderstanding. This is why a zone is validated by a person who can explain it, and why some hypotheses are left to end users.
 
@@ -60,13 +60,13 @@ Agents can document everything, which is how documentation becomes unusable. Fiv
 
 Agents write both the code and the tests, so an agent facing a failing test can make it pass by changing the test. The rule it expressed disappears without anyone noticing.
 
-The protection covers **behavior tests**: those linked to the decision they express. The agent makes that link when the zone is [validated](04-process.md#validating-a-zone). Before that, the zone is still *to validate*, and its tests are part of the review. The other tests belong to the developer, and agents can rewrite them freely.
+The protection covers **behavior tests**: those linked to the decision they express. The agent makes that link when the zone is [validated](05-process.md#validating-a-zone). Before that, the zone is still *to validate*, and its tests are part of the review. The other tests belong to the developer, and agents can rewrite them freely.
 
 - **An agent never changes a behavior test to make it pass.** If a technical change breaks one, the agent restores the behavior. If it cannot, it leaves the test as it is and reports the conflict as a question on the zone.
 - **The expectation changes only with the rule.** A decision comes first, and the test follows. The agent can still adapt how a test runs, for instance after a button is renamed, as long as it checks the same thing.
-- **Nobody approves the change beforehand.** It is pushed like any other, and shows as [drift](05-comprehension-map.md#validation-and-drift) on the functional map. The agent explains in plain words what the test expected before, what it expects now and which decision justifies it. The product engineer then keeps the validation or sends the zone back to *to validate*.
+- **Nobody approves the change beforehand.** It is pushed like any other, and shows as [drift](06-comprehension-map.md#validation-and-drift) on the functional map. The agent explains in plain words what the test expected before, what it expects now and which decision justifies it. The product engineer then keeps the validation or sends the zone back to *to validate*.
 
-The Product Owner reviews the business decisions behind these changes at [acceptance](04-process.md#acceptance).
+The Product Owner reviews the business decisions behind these changes at [acceptance](05-process.md#acceptance).
 
 ## Handing over a zone
 
@@ -81,4 +81,4 @@ Each map has a single owner, and that person may be absent or leave the project.
 
 The other zones stay validated, and the new owner discovers them when needed. The map flags those whose author has left, so that nobody mistakes them for zones the current team understands. Features already accepted stay active in production in every case.
 
-The zones sent back use the same capacity as any [returning zone](07-progress-and-forecasting.md#at-the-checkpoint-how-much-to-take-next), so the forecast grows and the client is told why. If possible, the new owner explains these zones to the former one, who corrects: one conversation passes on more than the files alone.
+The zones sent back use the same capacity as any [returning zone](08-progress-and-forecasting.md#at-the-checkpoint-how-much-to-take-next), so the forecast grows and the client is told why. If possible, the new owner explains these zones to the former one, who corrects: one conversation passes on more than the files alone.

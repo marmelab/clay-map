@@ -4,7 +4,7 @@
 >
 > - **Values:** comprehension, human pace and personal accountability come before the raw output of agents.
 > - **Principles:** alignment with the client's goals is the aim, and comprehension is the means. Only humans validate, their attention goes where errors cost the most, and uncertainty stays visible.
-> - **In practice:** [a product engineer and a developer](03-roles.md) work out of sync on [two maps](05-comprehension-map.md) computed from Git. Each [cycle](04-process.md) starts with a draft made by agents, and the client accepts the result one cycle later.
+> - **In practice:** [a product engineer and a developer](04-roles.md) work out of sync on [two maps](06-comprehension-map.md) computed from Git. Each [cycle](05-process.md) starts with a draft made by agents, and the client accepts the result one cycle later.
 
 ## Ambition
 
