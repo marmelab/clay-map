@@ -1,6 +1,14 @@
 # 3. Roles and responsibilities
 
-A typical team consists of a Product Owner on the client side, a Product Engineer and Developer on the provider side, and AI agents as instrumented collaborators. Experts may be consulted as needed for specialized knowledge or guidance. Work is organized in cycles (typically 2-3 weeks). 
+> **TL;DR** — A small human team owns the comprehension; agents do the rest of the work.
+>
+> - **Product Owner (client side):** carries the business and the users' voice, decides scope and priorities, leads acceptance.
+> - **Product engineer (provider side):** owns the functional side without reading the code, and maintains the functional map.
+> - **Developer (provider side):** owns the technical side and the agentic harness, and maintains the technical map.
+> - **AI agents:** build the application, update the maps, surface assumptions and challenge the work.
+> - **Outside specialists and end users:** called on when needed, to validate a precise zone or test user hypotheses.
+>
+> An agent's approval never replaces a human validation.
 
 ## Product Owner — client side
 
