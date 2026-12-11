@@ -19,7 +19,7 @@ The method is still being designed: it is not final yet.
 7. [Coordination](spec/07-coordination.md) — no reviews, input requests, who is waiting for whom, protecting attention
 8. [Progress and forecasting](spec/08-progress-and-forecasting.md) — validated weight per map, sizing a cycle, how many cycles remain
 9. [Knowledge capital](spec/09-knowledge-capital.md) — code as the main source of knowledge and what completes it, which source tells the truth, protected behavior tests, handing over a zone
-10. [Comparison with classic methods](spec/10-comparison.md)
+10. [Comparison with other methods](spec/10-comparison.md) — classic methods (V-model, Scrum) and spec-driven methods (Spec Kit, BMad)
 11. [Open questions](spec/11-open-questions.md) — what remains to be designed
 
 ## Contributing
