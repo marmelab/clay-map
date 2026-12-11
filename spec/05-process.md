@@ -21,7 +21,7 @@ Every cycle goes through the same moments:
 
 ```text
 [ framing ][ alignment                              ][ checkpoint ][ cooldown ]
-  1-2 days   most of the cycle
+  1/2 day    most of the cycle
 ```
 
 Three rules hold throughout the cycle:
@@ -80,7 +80,7 @@ Agents propose a depth at V0 generation, from the zone's criticality and the num
 
 ## Capacity check
 
-Framing ends with a capacity check, once the V0 exists. The review depth of each zone gives its weight. Each role compares the total weight of its zones with what it can validate in a cycle (see [Progress and forecasting](08-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand. What is trimmed stays inactive, unvalidated V0 material until a later scope takes it up.
+Once the V0 exists, a capacity check confirms the scope before the alignment starts. The review depth of each zone gives its weight. Each role compares the total weight of its zones with what it can validate in a cycle (see [Progress and forecasting](08-progress-and-forecasting.md)). If it does not fit, the Product Owner and the product engineer trim the scope in the order decided beforehand. What is trimmed stays inactive, unvalidated V0 material until a later scope takes it up.
 
 ## Alignment work, zone by zone
 
