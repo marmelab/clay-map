@@ -37,4 +37,3 @@ These founding ideas reflect the core beliefs that guide our approach to agentic
 10. **Decompose into smaller units only if agents fail to build the whole.** Instead of spending time splitting large epics into small tasks, delegate large, complex tasks to agents and let them discover the specifics by doing. If the result is good enough, build from there. Otherwise, throw it away and split the work into smaller units.
 11. **Allocate human attention according to criticality.** Duplication in CSS files has fewer consequences than a hand-rolled login workflow. Expert review matters most close to the data and the infrastructure. When review capacity is limited, start with the lower layers.
 12. **Validation is explicitly human.** Agents prepare reviews; only humans validate behavior against explicit goals and constraints, with evidence.
-13. **Requests are visible.** Each person sees what they are waiting for and what others expect from them.
