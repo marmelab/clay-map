@@ -8,7 +8,7 @@
 > - **Trusting the result:** a feature is done when people can explain it and vouch for it. The client accepts it one cycle later, and only then is it active in production.
 > - **Spec-driven methods:** Spec Kit and BMad also prepare work for agents, but they mostly ask humans to approve documents. Clay Map asks them to understand the product and its code.
 
-This comparison is **conceptual**: it does not claim that all Scrum or V-model teams work the same way.
+This comparison is **conceptual**: it does not claim that all Scrum or waterfall teams work the same way.
 
 ## What the method keeps
 
@@ -26,7 +26,7 @@ The vocabulary reflects a major shift. The method speaks of cycles rather than s
 
 ### Planning the work
 
-| Dimension | V-model | Agile / Scrum | Spec-driven (Spec Kit, BMad) | Clay Map |
+| Dimension | Waterfall | Agile / Scrum | Spec-driven (Spec Kit, BMad) | Clay Map |
 | --- | --- | --- | --- | --- |
 | Starting point | Detailed specifications, frozen before the build | Evolving backlog | Detailed specification, written with agents | Requirements treated as assumptions, then a [V0](05-process.md#v0-generation) of the whole scope at the start of each cycle |
 | Architecture | Often defined early | Evolving | Documented before the code | What must last is planned and approved before the V0, then challenged through experiments and technical validation |
@@ -39,7 +39,7 @@ The vocabulary reflects a major shift. The method speaks of cycles rather than s
 
 ### Working together
 
-| Dimension | V-model | Agile / Scrum | Spec-driven (Spec Kit, BMad) | Clay Map |
+| Dimension | Waterfall | Agile / Scrum | Spec-driven (Spec Kit, BMad) | Clay Map |
 | --- | --- | --- | --- | --- |
 | Team | Specialists, phase by phase | One cross-functional team | Humans steering specialized agents | A [product engineer and a developer](04-roles.md), assisted by agents; outside specialists called on for a precise zone |
 | Code production | By developers, after the specification | By developers, in increments | By agents, from approved documents | By agents, as a broad draft that humans then reshape with them, zone by zone |
@@ -51,7 +51,7 @@ The vocabulary reflects a major shift. The method speaks of cycles rather than s
 
 ### Trusting the result
 
-| Dimension | V-model | Agile / Scrum | Spec-driven (Spec Kit, BMad) | Clay Map |
+| Dimension | Waterfall | Agile / Scrum | Spec-driven (Spec Kit, BMad) | Clay Map |
 | --- | --- | --- | --- | --- |
 | Source of truth | The specification | Depending on teams: backlog items, acceptance criteria, code | The specification or ticket, [not the code](https://github.com/github/spec-kit/blob/main/spec-driven.md) | [Decisions, behavior tests and code](09-knowledge-capital.md#which-source-tells-the-truth), each for a different question; the owner of the zone settles contradictions |
 | Code review | Formal reviews | Often pull requests or pair programming | By agents; human review is optional | [No approval between roles](07-coordination.md#no-reviews-no-pull-requests); the developer reviews the agents' code at a depth set by the cost of an error |
