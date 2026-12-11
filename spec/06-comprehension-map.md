@@ -39,7 +39,7 @@ The map measures how far comprehension has progressed. Each zone has two dimensi
 
 Around them, the map adds the links between zones (dependencies, drift since validation), open input requests (see [Input requests](07-coordination.md#input-requests)), and the weight validated so far (see [Progress and forecasting](08-progress-and-forecasting.md)).
 
-The map is not a specification. A zone holds none of what a user story usually holds: no persona, problem, solution, constraints or acceptance tests. Specs live in the repository, committed with the code they describe, in whatever format the team prefers, and tagged like any other file. A team can build an application with Product Atlas without ever writing a user story.
+The map is not a specification. A zone holds none of what a user story usually holds: no persona, problem, solution, constraints or acceptance tests. Specs live in the repository, committed with the code they describe, in whatever format the team prefers, and tagged like any other file. A team can build an application with Clay Map without ever writing a user story.
 
 The same goes for the questions, assumptions and choices the V0 raised (see [V0 generation](05-process.md#v0-generation)): they are files like any other, tagged on their zone, and part of its review. A question still open on a zone is a gap at [validation](05-process.md#validating-a-zone). A user hypothesis stays open until a user test settles it.
 

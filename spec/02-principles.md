@@ -1,4 +1,4 @@
-# 2. Product Atlas in a nutshell
+# 2. Clay Map in a nutshell
 
 > **TL;DR** — Agents draft the software; humans reshape it at their own pace, understand it and answer for it.
 >

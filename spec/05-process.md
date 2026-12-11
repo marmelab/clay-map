@@ -45,7 +45,7 @@ Framing opens the cycle. It starts with a session that aligns the client and the
 
 The session usually takes two to four hours. The Product Owner takes part at least in the scope decision; their presence for the rest is recommended, unless the inputs are clear enough.
 
-Framing does not aim at a precise description of all requirements or of the final solution. Like Lean Startup, Product Atlas postpones decisions until there is enough evidence and understanding to make them reliably. The initial requirements or brief are good enough to start, even if they are incomplete or partially incorrect.
+Framing does not aim at a precise description of all requirements or of the final solution. Like Lean Startup, Clay Map postpones decisions until there is enough evidence and understanding to make them reliably. The initial requirements or brief are good enough to start, even if they are incomplete or partially incorrect.
 
 One exception: **what must last is planned before it is built**. From the framing, an agent proposes a plan for the parts the rest will rely on, typically the data model and the architecture. The developer approves it before the generation starts.
 
@@ -84,7 +84,7 @@ Once the V0 exists, a capacity check confirms the scope before the alignment sta
 
 ## Alignment work, zone by zone
 
-Alignment takes up most of the cycle, and it is not proofreading. The V0 is raw material: the product engineer and the developer change the application every day, until it fits the need and rests on sound code. Changing a zone is also the best way to understand it, since people [retain what they produce better than what they read](01-diagnosis.md#the-value-of-software-engineering-disappears).
+Alignment takes up most of the cycle, and it is not proofreading. The V0 is clay, not a finished piece: the product engineer and the developer change the application every day, until it fits the need and rests on sound code. Changing a zone is also the best way to understand it, since people [retain what they produce better than what they read](01-diagnosis.md#the-value-of-software-engineering-disappears).
 
 Within the cycle's scope, each role works on its own map, one zone at a time. The product engineer and the developer do not wait for each other.
 
@@ -142,7 +142,7 @@ Many teams will also want a **stabilization** habit: in the last days of the cyc
 
 ## Ready state
 
-A feature is **ready** when it is validated on the functional map, the technical zones it rests on are validated too, each at its review depth, and every one of these validations still holds. It is the "definition of done" of Product Atlas.
+A feature is **ready** when it is validated on the functional map, the technical zones it rests on are validated too, each at its review depth, and every one of these validations still holds. It is the "definition of done" of Clay Map.
 
 Features become ready in no particular order, as a result of the functional and technical work combined. A zone can be validated without any change from the V0 if the agent's work was properly aligned. It can also be reworked in depth if the code quality is insufficient or the architecture needs improvement. The agent then starts from the existing code, not from the documentation, because the code holds rules and edge cases [written nowhere else](09-knowledge-capital.md#what-the-repository-holds). When most of a zone is rewritten, the behavior tests cannot prove that nothing was lost, so the zone loses its validations and must be validated again on both maps.
 
@@ -223,7 +223,7 @@ End users' time is scarce, so user testing is not continuous. A session is only 
 
 ## Deployment
 
-Product Atlas sets one rule for production: **only accepted features are active**. A feature whose behavior changed since its acceptance goes back through acceptance before the change is active.
+Clay Map sets one rule for production: **only accepted features are active**. A feature whose behavior changed since its acceptance goes back through acceptance before the change is active.
 
 The default way to hold that rule is **feature flags**. Code reaches production with the trunk, and each feature stays inactive until it is accepted. The flag state follows acceptance, not the maps: the list of accepted features is the list of active ones. A rejected feature in a batch then blocks nothing: it simply stays off. Flags also allow activating a feature for a few users only, for instance during a [user test](#user-testing). A team may choose another means, such as deploying the accepted tag.
 
