@@ -42,7 +42,7 @@ The vocabulary reflects a major shift. The method speaks of cycles rather than s
 | Dimension | V-model | Agile / Scrum | Spec-driven (Spec Kit, BMad) | Product Atlas |
 | --- | --- | --- | --- | --- |
 | Team | Specialists, phase by phase | One cross-functional team | Humans steering specialized agents | A [product engineer and a developer](04-roles.md), assisted by agents; outside specialists called on for a precise zone |
-| Code production | By developers, after the specification | By developers, in increments | By agents, from approved documents | By agents, as a broad draft that humans then align zone by zone |
+| Code production | By developers, after the specification | By developers, in increments | By agents, from approved documents | By agents, as a broad draft that humans then reshape with them, zone by zone |
 | Role synchronization | Hand-offs between phases | Shared sprint, daily synchronization | Hand-offs through documents | Roles work out of sync; each sees, zone by zone, how much changed [since their validation](06-comprehension-map.md#validation-and-drift) |
 | Client collaboration | Validations often deferred | Product Owner regularly involved | Through the specification | Product Owner available about half-time, free to explore the work at any time, but never blocking the build |
 | Questions and blockers | Tracked in plans and milestones | Raised at the daily meeting and in work tracking | Settled in the documents, before the code | [Input requests](07-coordination.md#input-requests) tagged in Git, which give each person two views: "what I'm waiting for" and "what others expect from me" |

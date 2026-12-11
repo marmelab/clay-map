@@ -1,10 +1,10 @@
 # 4. Roles and responsibilities
 
-> **TL;DR** — A two-person team, working with a Product Owner on the client side, owns the comprehension; agents do the rest of the work.
+> **TL;DR** — A two-person team, working with a Product Owner on the client side, shapes the application with agents, understands it and answers for it.
 >
 > - **Product Owner (client side):** carries the business and the users' voice, decides scope and priorities, leads acceptance.
-> - **Product engineer (provider side):** owns the functional side without reading the code, and maintains the functional map.
-> - **Developer (provider side):** owns the technical side and the agentic harness, and maintains the technical map.
+> - **Product engineer (provider side):** reshapes what the application does, without reading the code, and vouches for it on the functional map.
+> - **Developer (provider side):** reshapes how the application is built, vouches for it on the technical map, and owns the agentic harness.
 > - **AI agents:** build the application, update the maps, surface assumptions and challenge the work.
 > - **Outside specialists and end users:** called on when needed, to validate a precise zone or test user hypotheses.
 >
@@ -28,9 +28,9 @@ Owns the functional side of the software and drives agents to build and transfor
 
 **Responsibilities:**
 
-- Oversee the build of the initial software draft (V0).
+- Oversee the build of the initial software draft (V0), then reshape it day after day with agents: rethink journeys, merge or remove screens, change rules, until the application answers the need.
 - Uncover the real need, rather than executing the requirements literally.
-- Explore journeys, ergonomics, design, edge cases, accessibility, compliance, missing or useless features; propose improvements.
+- Explore journeys, ergonomics, design, edge cases, accessibility, compliance, missing or useless features, and turn what they find into changes.
 - Propose each cycle's scope based on risks and uncertainties, and confront it with business dependencies and priorities alongside the Product Owner.
 - Validate that features and documentation match the cycle scope.
 - Settle business questions when the answer follows from a source (brief, framing, earlier decision, user test); ask the Product Owner otherwise, without blocking the build (see [Business decisions](05-process.md#alignment-work-zone-by-zone)).
@@ -39,11 +39,12 @@ Owns the functional side of the software and drives agents to build and transfor
 
 ## Developer — provider side
 
-Owns the technical side of the software and drives agents to correct implementation issues and technical debt. Ensures the code is production-ready, without working on production environments directly. Works regularly with the product engineer and other stakeholders to stay aligned with functional changes.
+Owns the technical side of the software and drives agents to restructure, simplify and strengthen the code. Ensures the code is production-ready, without working on production environments directly. Works regularly with the product engineer and other stakeholders to stay aligned with functional changes.
 
 **Responsibilities:**
 
 - Carry out the initial technical study and propose the target architecture.
+- Reshape the code of the draft day after day, with agents or by hand: restructure modules, remove duplication, replace fragile parts, until the team can build on it.
 - Ensure the software is technically solid: layer choices (frontend, backend, database), performance, number of queries, security, technical debt, maintainability, quality and production operability.
 - Review and validate technical choices, non-functional constraints, and the alignment of code and architecture with functional and technical requirements.
 - Detect cross-cutting risks and their impact on features, together with agents.

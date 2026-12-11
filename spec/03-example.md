@@ -3,7 +3,7 @@
 > **TL;DR** — A fictional team builds a leave management application with agents. This chapter follows its first two-week cycle, before the next chapters explain the rules.
 >
 > - **Day 2:** the application looks finished, and nobody can vouch for any of it.
-> - **Days 3 to 8:** two people explore it, fix it, and learn to explain it. One rule resists.
+> - **Days 3 to 8:** two people explore it, reshape it, and learn to explain it. One rule resists.
 > - **Day 9:** the team says what is ready, and what is not.
 > - **Afterwards:** the client has the last word, and gets an application it can trust.
 
@@ -47,9 +47,13 @@ Added up, it is more than they can understand in the days they have. The three f
 
 Alex starts with the foundations: the database, then authentication, then approvals. Reading the approval code, Alex notices that it checks who is logged in, but not whose request is being approved. An agent tries to exploit the flaw, and succeeds: an employee can approve their own leave by changing one number in a web address. No demo would have shown it. Alex has the agent fix it right away and add a test that replays the attack, then reads the change and checks that the attack now fails.
 
+Other parts work, but Alex would not build on them. The agents have written the calculation of public holidays three times, in three places, each with its own exceptions. Alex decides that there will be a single calendar, with a list of holidays for each site, sketches it, and has the agents rebuild the three parts around it. The next rule will have only one place to go.
+
 Sam works on the functional side, without waiting for Alex. Jane joins for an afternoon, and plays the people who bend the rules: one who only wants a Friday afternoon off, one who picks a holiday that exists at a single site, one who gives up halfway through a request. Three things are wrong. Half days can only be mornings, the holiday applies to all three sites, and the abandoned request still reaches the manager. Sam dictates them in a few lines to a [punch list](05-process.md#alignment-work-zone-by-zone), and an agent works through it overnight. The next morning, Sam checks each fix against the list.
 
-Most zones are like the request form: an hour or two of exploring, a few fixes, and Sam can explain them. By the end of day 4, five features are validated. This leaves time for the ones that resist.
+Nothing is broken in the request form, and yet Sam does not like it. The agents followed the document to the letter, and it takes four screens to book one day. Sam has them merged into one, tries it, moves the remaining balance next to the dates, and tries again. By the evening, little is left of the form Jane saw on day 2.
+
+Not every zone needs that much. Most take an hour or two: Sam explores, changes what does not fit, and can explain the result. By the end of day 4, five features are validated. This leaves time for the ones that resist.
 
 Neither Sam nor Alex asks the other for approval. Alex reads the agents' code, Sam tries the result, and both add their changes straight to the shared version, [without pull requests](07-coordination.md#no-reviews-no-pull-requests). The maps will show each of them what the other has touched.
 
@@ -139,7 +143,7 @@ Jane's director wants to replace the expense reports next, with the same team. S
 
 ## What the story shows
 
-The agents wrote the draft in one night. The rest of the cycle went into finding out what they had written, and deciding whether it was right.
+The agents wrote the draft in one night. The rest of the cycle went into finding out what they had written, deciding what was right, and changing the rest.
 
 - **Explaining reveals what using does not.** Sam felt confident, until it was time to describe the zone from memory.
 - **Saying "not yet" is a result.** The balance was left out, and everybody knows why.

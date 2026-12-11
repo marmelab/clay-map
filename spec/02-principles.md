@@ -1,10 +1,10 @@
 # 2. Product Atlas in a nutshell
 
-> **TL;DR** — Agents produce the software; humans set the pace, understand the result and answer for it.
+> **TL;DR** — Agents draft the software; humans reshape it at their own pace, understand it and answer for it.
 >
 > - **Values:** comprehension, human pace and personal accountability come before the raw output of agents.
 > - **Principles:** alignment with the client's goals is the aim, and comprehension is the means. Only humans validate, their attention goes where errors cost the most, and uncertainty stays visible.
-> - **In practice:** [a product engineer and a developer](04-roles.md) work out of sync on [two maps](06-comprehension-map.md) computed from Git. Each [cycle](05-process.md) starts with a draft made by agents, and the client accepts the result one cycle later.
+> - **In practice:** [a product engineer and a developer](04-roles.md) work out of sync on [two maps](06-comprehension-map.md) computed from Git. Each [cycle](05-process.md) starts with a draft made by agents. The two of them work on it until they can vouch for it, and the client accepts the result one cycle later.
 
 ## Ambition
 

@@ -1,15 +1,15 @@
 # 5. Process
 
-> **TL;DR** — Agents draft the whole scope at once; humans spend the cycle understanding and validating it.
+> **TL;DR** — Agents draft the whole scope at once; humans spend the cycle reshaping that draft until it is right and they can vouch for it.
 >
 > - **Cycle:** work runs in fixed cycles of two or three weeks, in three moments (framing, alignment, checkpoint) followed by a cooldown. Time is fixed, and the scope is sized to human capacity: it can shrink, never grow.
 > - **Framing:** a short session sets the scope, assumptions and open choices, then agents generate a first draft of the whole scope, with a functional map and a technical map.
-> - **Alignment:** for most of the cycle, the product engineer and the developer each refine the V0 zone by zone on their own map, without waiting for each other, at a review depth proportional to the cost of an error.
+> - **Alignment:** for most of the cycle, the product engineer and the developer each reshape the V0 zone by zone on their own map, with their agents and without waiting for each other, at a review depth proportional to the cost of an error.
 > - **Validation:** a zone is validated when its owner can explain it and vouches for it. The agent checks the account against the repository and records everything else.
 > - **Acceptance:** the Product Owner can look at the work at any time, but commits only at acceptance, as a batch, during the next cycle. The Product Owner never blocks the build. Gaps return to the next scope decision.
 > - **Users and production:** user testing happens when enough hypotheses are waiting, and only accepted features are active in production.
 >
-> The method asks three things of humans: understand, decide and vouch. Agents take care of everything else, including the records. A cycle ends on what was understood and validated, not on a promised increment.
+> The method asks four things of humans: understand, decide, reshape and vouch. Agents carry out the changes and keep the records. A cycle ends on what was understood and validated, not on a promised increment.
 
 ## Comprehension cycles
 
@@ -84,6 +84,8 @@ Once the V0 exists, a capacity check confirms the scope before the alignment sta
 
 ## Alignment work, zone by zone
 
+Alignment takes up most of the cycle, and it is not proofreading. The V0 is raw material: the product engineer and the developer change the application every day, until it fits the need and rests on sound code. Changing a zone is also the best way to understand it, since people [retain what they produce better than what they read](01-diagnosis.md#the-value-of-software-engineering-disappears).
+
 Within the cycle's scope, each role works on its own map, one zone at a time. The product engineer and the developer do not wait for each other.
 
 **Choosing a zone.** Each role picks its next zone freely, guided by uncertainty, structural risk and dependencies. Starting with the foundations (data, authentication, infrastructure) usually pays off, since everything else rests on them. Each role also looks at the zones the other role changed since their validation (see [Validation and drift](06-comprehension-map.md#validation-and-drift)), then at open [input requests](07-coordination.md#input-requests), to pick a zone that isn't waiting for an answer, or to answer a request that others are waiting for.
@@ -92,8 +94,12 @@ Within the cycle's scope, each role works on its own map, one zone at a time. Th
 
 1. **Explore** the zone at its review depth, including the questions, assumptions and variants the V0 tagged on it.
 2. **Challenge** what the agent produced, with the help of agents if needed.
-3. **Fix** alignment problems, in one of two ways. A small fix is made live with the agent. A larger one would keep its owner waiting on the agent and answering its questions, so it goes on a **punch list** instead: a few lines, typed or dictated, saying what is wrong and what is expected. The agent works through the list in a batch, outside working hours, and modifies the application, the documentation, the tests and the map. In both cases, if a fix changes a behavior or a rule, the agent records it as a decision. When the same agent error keeps coming back, the lasting fix is often a rule in the agent harness.
-4. **Review** the agent's changes against the intended result, and against the punch list when they come from a batch.
+3. **Reshape** the zone until it matches the need and the quality expected. This is the heart of the work: rethinking a journey, removing a useless screen, splitting a module, changing a data structure, correcting a defect. The owner decides what the result should be, and agents usually make the change. The developer can also write code by hand, when it helps to think a problem through.
+   - A small change is made live with the agent.
+   - A larger one would keep its owner waiting on the agent and answering its questions, so it goes on a **punch list** instead: a few lines, typed or dictated, saying what is wrong and what is expected. The agent works through the list in a batch, outside working hours, and modifies the application, the documentation, the tests and the map.
+
+   In every case, if the change affects a behavior or a rule, the agent records it as a decision. When the same agent error keeps coming back, the lasting fix is often a rule in the agent harness.
+4. **Check** the result against the intention, and against the punch list when the changes come from a batch. If it is not right yet, reshape again.
 
 What differs is the entry point and the questions asked:
 
@@ -102,6 +108,7 @@ What differs is the entry point and the questions asked:
 | **Zone** | A feature or a journey of the functional map | A module or a component of the technical map |
 | **Explores** | The user interface, like a real user, comparing each behavior with the actual need | The code: its structure, dependencies and behavior |
 | **Challenges** | Implicit choices, edge cases, journeys, ergonomics, value, compliance, alternatives, generated documentation | Architecture, performance, security, maintainability, test coverage, complexity, technical debt |
+| **Reshapes** | Journeys, screens, business rules, wording; removes what is useless | Module structure, data model, interfaces, duplicated or needlessly complex code |
 | **Agents can help by** | Simulating a user scenario in a browser | Exploiting a spotted vulnerability |
 
 **Business decisions.** The product engineer settles a business question alone when the answer follows from a source: the brief, the framing, an earlier decision or a user test. Otherwise, they ask the Product Owner and move on to other zones while waiting. The Product Owner never blocks the build: if the answer has not come by the end of the cycle, the product engineer decides provisionally and the agent flags the decision for [acceptance](#acceptance).
