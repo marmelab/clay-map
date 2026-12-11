@@ -1,8 +1,6 @@
 # Clay Map
 
-**Work the clay.**
-
-Clay Map is a project management method for teams that build software with coding agents.
+Clay Map is a project management method for teams that build software with coding agents, designed by [Marmelab](https://marmelab.com).
 
 Agents make code cheap. What they cannot guarantee is alignment: software that fits the client's goals, and that a team can answer for. Alignment takes human comprehension, which stays scarce. So the method paces a project on what humans have understood and validated, not on what agents have generated.
 
@@ -27,7 +25,7 @@ This repository is the living specification of the method.
 
 ## Why "Clay Map"
 
-**Clay** — Ward Cunningham, whose ideas inspired much of Extreme Programming, [compared working on a program to working clay](https://www.artima.com/articles/working-the-program). An artist handles the lump before sculpting it, and the more it is worked, the more it yields. Code behaves the same way: a new piece is stiff, and each change makes the next one easier. The draft that agents deliver is such a lump. It becomes the product only once humans have worked it, and working it is how they come to understand it.
+**Clay** — Ward Cunningham, whose ideas inspired much of Extreme Programming, [compared working on a program to working clay](https://www.artima.com/articles/working-the-program). An artist handles the lump before sculpting it, and the more it is worked, the more it yields. Code behaves the same way: a new piece is stiff, and each change makes the next one easier. The draft that agents deliver is such a lump. It becomes the product only once humans have worked it, and working it is how they come to understand it. Hence the motto of the method: **work the clay**.
 
 **Map** — The [oldest known map of the world](https://en.wikipedia.org/wiki/Babylonian_Map_of_the_World), a Babylonian tablet more than 2,500 years old, was drawn in clay. It shows what its makers knew, and marks the regions beyond the ocean as remote and unknown. The maps of the method do the same for a product. With agents, the territory is there on day two: the code exists before anyone understands it. The maps show how much of it the team has explored and vouches for, and they leave the rest visibly blank.
 
